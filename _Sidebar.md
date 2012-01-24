@@ -2,3 +2,4 @@
 
 * [[Home]]
 * [[WhatIsntInTheWiki]]
+* [[ReleaseNotes]]
