@@ -2,7 +2,7 @@ h1. Welcome to the PortAudio Wiki
 
 PortAudio is a portable API for audio I/O. It allows people writing audio programs to easily access the audio devices.
 
-This wiki has the latest information and tutorials. To download PortAudio or for more information visit http://www.portaudio.com
+This wiki has the latest information and tutorials. To download PortAudio or for more information visit [[url:http://www.portaudio.com]]
 
 PortAudio developers are invited to add content to the Wiki (just log in with your existing SVN password). PortAudio users are also invited to contribute to the Wiki (you can request a username/password on the mailing list).
 
@@ -20,11 +20,11 @@ h2. Table of Contents
 
 * [[tips/index| Useful Tips on real-time audio programming with PortAudio]]
 
-* DeveloperGuidelines for using Trac, SVN and Doxygen
+* [[DeveloperGuidelines]] for using Trac, SVN and Doxygen
 
 * [[TestPlan| Test Plan]] and  [[TestStatus| Test Status]] - Unit Tests and QA Strategy
 
-* [[v19_contributers| People Who Contributed to V19]], also see http://www.portaudio.com/people.html
+* [[v19_contributers| People Who Contributed to V19]], also see [[url:http://www.portaudio.com/people.html]]
 
 * [[Win32AudioBackgroundInfo| Win32 Audio Background Information]]
 
