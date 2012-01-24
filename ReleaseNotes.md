@@ -1,6 +1,6 @@
 h1. Release Notes
 
-See [http://www.portaudio.com/trac/timeline timeline] for a list of all check-ins to the subversion repository.
+See [[url:http://www.assembla.com/code/portaudio/subversion/changesets|Changesets]] for a list of all check-ins to the subversion repository.
 
 h2. pa_stable_v19_20111121 (November 21, 2011)
 
@@ -59,4 +59,3 @@ h2. pa_stable_v19_20111121 (November 21, 2011)
 h2. pa_stable_v19_20110326 (March 26, 2011)
 
 There is a full breakdown of what changed between the pa_stable_v19_20071207 and pa_stable_v19_20110326 stable snapshots at [[pa_stable_v19_20110326]].
-
