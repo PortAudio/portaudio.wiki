@@ -1,4 +1,42 @@
+= Welcome to the !PortAudio Wiki =
 
-      <p></p><p>= Welcome to the !PortAudio Wiki =</p><p><br></p><p>PortAudio is a portable API for audio I/O. It allows people writing audio programs to easily access the audio devices.</p><p><br></p><p>This wiki has the latest information and tutorials. To download PortAudio or for more information visit http://www.portaudio.com</p><p><br></p><p>!PortAudio developers are invited to add content to the Wiki (just log in with your existing SVN password). !PortAudio users are also invited to contribute to the Wiki (you can request a username/password on the mailing list).</p><p><br></p><p>== Table of Contents ==</p><p><br></p><p>* [wiki:WhatIsntInTheWiki Links to PortAudio content outside the Wiki]</p><p><br></p><p>* [wiki:UsingThePortAudioSvnRepository Using the PortAudio SVN Repository]</p><p><br></p><p>* [wiki:TutorialDir/TutorialStart Tutorial] '''&lt;== How to compile and call !PortAudio'''</p><p><br></p><p>* [wiki:ReleaseNotes]</p><p><br></p><p>* [wiki:V19ReleasePlan]</p><p><br></p><p>* [wiki:tips/index Useful Tips on real-time audio programming with PortAudio]</p><p><br></p><p>* DeveloperGuidelines for using Trac, SVN and Doxygen</p><p><br></p><p>* [wiki:TestPlan Test Plan] and &nbsp;[wiki:TestStatus Test Status] - Unit Tests and QA Strategy</p><p><br></p><p>* [wiki:v19_contributers People Who Contributed to V19], also see http://www.portaudio.com/people.html</p><p><br></p><p>* [wiki:Win32AudioBackgroundInfo Win32 Audio Background Information]</p><p><br></p><p>* [wiki:V19ConvertersStatus V19 Sample Data Converters Status]</p><p><br></p><p>* [wiki:V19M1ApiChanges Changes to the public API for V19-M1 development milestone]</p><p><br></p><p>* [wiki:BufferingLatencyAndTimingImplementationGuidelines Guidelines for implementing PortAudio buffering, latency and timing]</p><p><br></p><p><br></p><p>* [wiki:pa_stable_v19_20110326 List of changes between pa_stable_v19_20071207 to pa_stable_v19_20110326 stable snapshots]</p><p><br></p><p>If you're a portaudio developer interested in contributing to the Wiki, the following pages have been suggested:</p><p>&nbsp;* Link exchange page</p><p>&nbsp;* A v18 vs v19 page</p><p><br></p><p></p>
+PortAudio is a portable API for audio I/O. It allows people writing audio programs to easily access the audio devices.
 
-    
+This wiki has the latest information and tutorials. To download PortAudio or for more information visit http://www.portaudio.com
+
+!PortAudio developers are invited to add content to the Wiki (just log in with your existing SVN password). !PortAudio users are also invited to contribute to the Wiki (you can request a username/password on the mailing list).
+
+== Table of Contents ==
+
+* [wiki:WhatIsntInTheWiki Links to PortAudio content outside the Wiki]
+
+* [wiki:UsingThePortAudioSvnRepository Using the PortAudio SVN Repository]
+
+* [wiki:TutorialDir/TutorialStart Tutorial] '''<== How to compile and call !PortAudio'''
+
+* [wiki:ReleaseNotes]
+
+* [wiki:V19ReleasePlan]
+
+* [wiki:tips/index Useful Tips on real-time audio programming with PortAudio]
+
+* DeveloperGuidelines for using Trac, SVN and Doxygen
+
+* [wiki:TestPlan Test Plan] and  [wiki:TestStatus Test Status] - Unit Tests and QA Strategy
+
+* [wiki:v19_contributers People Who Contributed to V19], also see http://www.portaudio.com/people.html
+
+* [wiki:Win32AudioBackgroundInfo Win32 Audio Background Information]
+
+* [wiki:V19ConvertersStatus V19 Sample Data Converters Status]
+
+* [wiki:V19M1ApiChanges Changes to the public API for V19-M1 development milestone]
+
+* [wiki:BufferingLatencyAndTimingImplementationGuidelines Guidelines for implementing PortAudio buffering, latency and timing]
+
+
+* [wiki:pa_stable_v19_20110326 List of changes between pa_stable_v19_20071207 to pa_stable_v19_20110326 stable snapshots]
+
+If you're a portaudio developer interested in contributing to the Wiki, the following pages have been suggested:
+ * Link exchange page
+ * A v18 vs v19 page
