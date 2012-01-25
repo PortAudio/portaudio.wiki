@@ -45,6 +45,8 @@ h2. Stuff mainly for PortAudio developers
 
 * [[BufferingLatencyAndTimingImplementationGuidelines| Guidelines for implementing PortAudio buffering, latency and timing]]
 
+* [[AssemblaVsTracWikiMarkup]] - Hints on editing the new Wiki if you're more used to the old Trac markup
+
 If you're interested in contributing to the Wiki, the following pages have been suggested:
  * Link exchange page
  * A v18 vs v19 page
