@@ -34,8 +34,8 @@ h2. Table of Contents
 
 * [[BufferingLatencyAndTimingImplementationGuidelines| Guidelines for implementing PortAudio buffering, latency and timing]]
 
-
 * [[pa_stable_v19_20110326| List of changes between pa_stable_v19_20071207 to pa_stable_v19_20110326 stable snapshots]]
+
 
 If you're a portaudio developer interested in contributing to the Wiki, the following pages have been suggested:
  * Link exchange page
