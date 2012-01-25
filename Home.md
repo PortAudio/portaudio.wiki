@@ -20,6 +20,8 @@ h2. Table of Contents
 
 * [[tips/index| Useful Tips on real-time audio programming with PortAudio]]
 
+* [[TasksForNewContributors|Tasks for New and Casual Contributors]] -- please help out
+
 * [[DeveloperGuidelines]] for using Trac, SVN and Doxygen
 
 * [[TestPlan| Test Plan]] and  [[TestStatus| Test Status]] - Unit Tests and QA Strategy
