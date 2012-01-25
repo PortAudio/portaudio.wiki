@@ -1,4 +1,6 @@
-h2. V19 Development Status
+h1. V19 Development Status
+
+[ *note* this page needs fixing, the links to the ticket reports are broken right now due to our trac=>assembla migration ]
 
 V19 is the branch of PortAudio which was started some years ago to develop the 2.0 PortAudio API. This branch has been extensively developed and is now considered the main line of development by PortAudio developers. V19 is now developed on the svn trunk (the v19-devel branch is obsolete). The 2.0 API definition has been stable for several years, however some new V19 API features are not yet complete on all platforms/host APIs (most notably blocking i/o is not implemented everywhere, nor is the callback buffer time stamping). Version 2.0 API implementation status is documented here: [[url:http://www.portaudio.com/docs/proposals/status.html]]
 
@@ -92,4 +94,3 @@ Please add/remove yourself from this as needed
  * Phil: unit tests
  * Others: quality control, documentation
  * Everyone: list of what isn't implemented
-
