@@ -24,7 +24,7 @@ h2. Table of Contents
 
 * [[TestPlan| Test Plan]] and  [[TestStatus| Test Status]] - Unit Tests and QA Strategy
 
-* [[v19_contributers| People Who Contributed to V19]], also see [[url:http://www.portaudio.com/people.html]]
+* [[V19Contributors| People Who Contributed to V19]], also see [[url:http://www.portaudio.com/people.html]]
 
 * [[Win32AudioBackgroundInfo| Win32 Audio Background Information]]
 
