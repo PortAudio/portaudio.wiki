@@ -11,6 +11,7 @@
 * [[V19ApiChanges]]
 * [[ReleaseNotes]]
   * [[pa_stable_v19_20110326]]
+* [[V19Contributors]]
 * [[Tips]]
   * [[Tips_AudioFiles]]
   * [[Tips_Callbacks]]
