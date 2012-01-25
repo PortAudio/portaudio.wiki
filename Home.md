@@ -22,6 +22,8 @@ h2. Table of Contents
 
 * [[TasksForNewContributors|Tasks for New and Casual Contributors]] -- please help out
 
+* Information about our development process: [[MilestonesAndTickets]] and [[AboutListReviewTickets]]
+
 * [[DeveloperGuidelines]] for using Trac, SVN and Doxygen
 
 * [[TestPlan| Test Plan]] and  [[TestStatus| Test Status]] - Unit Tests and QA Strategy
