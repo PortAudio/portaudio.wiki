@@ -7,4 +7,5 @@
   * [[pa_stable_v19_20110326]]
 * [[Tips]]
   * [[Tips_AudioFiles]]
+  * [[Tips_Callbacks]]
   * [[Tips_CPUUsage]]
