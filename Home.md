@@ -12,7 +12,7 @@ h2. Table of Contents
 
 * [[UsingThePortAudioSvnRepository| Using the PortAudio SVN Repository]]
 
-* [[TutorialDir/TutorialStart| Tutorial]] '''<== How to compile and call PortAudio'''
+* [[url:http://portaudio.com/docs/v19-doxydocs/tutorial_start.html| Tutorial]] *<== How to compile and call PortAudio*
 
 * [[ReleaseNotes]]
 
