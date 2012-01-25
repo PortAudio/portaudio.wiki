@@ -5,5 +5,5 @@ This section contains a variety of tips for working with PortAudio. Many of thes
 * [[Tips_Callbacks|Callbacks]]
 * [[Tips_ClickingNoises|Clicking Noises]]
 * [[Tips_Threading|Threading]]
-* [[Tips_Volume|Volume]]
+* [[Tips_Volume|Changing the Volume of Audio]]
 * [[Tips_CPlusPlus|C++]]
