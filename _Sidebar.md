@@ -8,4 +8,5 @@
 * [[Tips]]
   * [[Tips_AudioFiles]]
   * [[Tips_Callbacks]]
+  * [[Tips_ClickingNoises]]
   * [[Tips_CPUUsage]]
