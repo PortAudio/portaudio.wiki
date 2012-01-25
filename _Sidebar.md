@@ -11,4 +11,5 @@
   * [[Tips_ClickingNoises]]
   * [[Tips_Threading]]
   * [[Tips_Volume]]
+  * [[Tips_CPlusPlus]]
   * [[Tips_CPUUsage]]
