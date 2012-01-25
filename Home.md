@@ -1,3 +1,5 @@
+!http://www.portaudio.com/images/portaudio_logo.png!
+
 h1. Welcome to the PortAudio Wiki
 
 PortAudio is a portable API for audio I/O. It allows people writing audio programs to easily access the audio devices.
