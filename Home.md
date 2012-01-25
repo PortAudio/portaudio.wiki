@@ -2,7 +2,7 @@ h1. Welcome to the PortAudio Wiki
 
 PortAudio is a portable API for audio I/O. It allows people writing audio programs to easily access the audio devices.
 
-This wiki has the latest information and tutorials. To download PortAudio or for more information visit [[url:http://www.portaudio.com]]
+To download PortAudio or for more information visit [[url:http://www.portaudio.com]]
 
 PortAudio developers are invited to add content to the Wiki (just log in with your existing SVN password). PortAudio users are also invited to contribute to the Wiki (you can request a username/password on the mailing list).
 
