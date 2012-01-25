@@ -10,4 +10,5 @@
   * [[Tips_Callbacks]]
   * [[Tips_ClickingNoises]]
   * [[Tips_Threading]]
+  * [[Tips_Volume]]
   * [[Tips_CPUUsage]]
