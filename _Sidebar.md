@@ -2,6 +2,7 @@
 
 * [[Home]]
 * [[WhatIsntInTheWiki]]
+* [[DeveloperGuidelines]]
 * [[TestPlan]]
 * [[TestStatus]]
 * [[V19ReleasePlan]]
