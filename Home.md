@@ -30,7 +30,7 @@ h2. Table of Contents
 
 * [[V19ConvertersStatus| V19 Sample Data Converters Status]]
 
-* [[V19M1ApiChanges| Changes to the public API for V19-M1 development milestone]]
+* [[V19ApiChanges| Changes to the public API for V19-M1 and  V19-M2 development milestones]]
 
 * [[BufferingLatencyAndTimingImplementationGuidelines| Guidelines for implementing PortAudio buffering, latency and timing]]
 
