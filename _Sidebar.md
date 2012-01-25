@@ -20,3 +20,4 @@
   * [[Tips_Volume]]
   * [[Tips_CPlusPlus]]
   * [[Tips_CPUUsage]]
+* [[Win32AudioBackgroundInfo]]
