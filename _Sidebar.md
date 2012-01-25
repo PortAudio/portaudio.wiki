@@ -2,6 +2,7 @@
 
 * [[Home]]
 * [[WhatIsntInTheWiki]]
+* [[TasksForNewContributors]]
 * [[DeveloperGuidelines]]
 * [[TestPlan]]
 * [[TestStatus]]
