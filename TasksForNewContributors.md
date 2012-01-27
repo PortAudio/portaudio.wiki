@@ -1,8 +1,8 @@
 h1. Tasks for New and Casual Contributors
 
-We've tagged tasks that we think are suitable for new and casual PortAudio contributors with the STARTER or  STARTER-PLUS keywords. You can get a list of active tasks here:
+We've tagged tasks that we think are suitable for new and casual PortAudio contributors with the STARTER or  STARTER-PLUS keywords. You can get a list of active starter tasks here:
 
-[[url:http://www.assembla.com/spaces/portaudio/tickets]]
+[[url:http://www.assembla.com/spaces/arhHGeUuSr4k70eJe4gwI3/tickets/report/u165783| Active STARTER tickets]]
 
 * *STARTER* tickets involve a small code or documentation change, or a number of repeated similar code changes. They may also be QA type tasks such as compiling and running a set of tests against a particular host API.
 
