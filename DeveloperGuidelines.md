@@ -19,9 +19,9 @@ h2. Write meaningful SVN commit messages
 
 If you write meaningful SVN commit messages other people can see what you're working on.
 
-h2. Crossreferencing SVN commits and Trac tickets
+h2. Crossreferencing SVN commits and issue tickets
 
-You can crossreference a trac ticket in an SVN commit message simply by including the ticket number with a # before it. You can crossreference an svn changeset in a ticket comment by putting the changeset number between square brackets [ [r:{id}] ]. Keep things crossreferenced whenever you can.
+You can crossreference a ticket in an SVN commit message simply by including the ticket number with a # before it. You can crossreference an svn changeset in a ticket comment by putting the changeset number between square brackets [ [r:{id}] ]. Keep things crossreferenced whenever you can.
 
 
 h2. Post patches to the ticket system
@@ -33,10 +33,9 @@ If someone sends you a patch, but you can't/won't action it, at least create a n
 There are a couple of other things that can be done to help us keep track of where each other is up to (what has been done, what hasn't been done, what we're thinking about doing):
 
 
-h2. Use doxygen @todo comments
+h2. Don't use doxygen @todo comments
 
-The Trac ticket system is great, but sometimes you just want to mark something in the source that you'll get to later. You can put todo items into doxygen comments (doxygen comments start with /**) by placing @todo at the start of the line beginning the todo item. These todo items are automatically published to in the doxygen documentation:
-[[url:http://www.portaudio.com/docs/v19-doxydocs/todo.html]]
+We used to have a guideline to use doxygen @todo tags in the code. Don't do that. If you find things in the code that need doing, please create a ticket.
 
 h2. Don't forget the style guide
 
