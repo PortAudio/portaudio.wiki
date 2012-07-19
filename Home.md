@@ -1,4 +1,4 @@
-!http://www.portaudio.com/images/portaudio_logo.png!
+!<http://www.portaudio.com/images/portaudio_logo.png!
 
 h1. Welcome to the PortAudio Wiki
 
