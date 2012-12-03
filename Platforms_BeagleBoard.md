@@ -10,8 +10,7 @@ It was downloaded from.
 Install the ALSA development packet for the BeagleBoard target into the
 cross compiler toolchain. In Ubuntu Linux enter:
 
-<pre><code>
-su -
+<pre><code>su -
 source /usr/local/angstrom/arm/environment-setup
 opkg-target update
 opkg-target install alsa-dev
