@@ -10,10 +10,12 @@ It was downloaded from.
 Install the ALSA development packet for the BeagleBoard target into the
 cross compiler toolchain. In Ubuntu Linux enter:
 
-   su -
-   source /usr/local/angstrom/arm/environment-setup
-   opkg-target update
-   opkg-target install alsa-dev
+<pre><code>
+su -
+source /usr/local/angstrom/arm/environment-setup
+opkg-target update
+opkg-target install alsa-dev
+</code></pre>
 
 I recommend using the nightly snapshot of PortAudio V19. Download:
 
@@ -23,30 +25,32 @@ to a Work directory in a user account on Ubuntu.
 
 Then I compiled it by entering in Ubuntu Linux:
 
-   cd ~/Work/portaudio
+<pre><code>cd ~/Work/portaudio
+</code></pre>
 
 The following is all on one line:
 
-CFLAGS="-march=armv7-a -mtune=cortex-a8 -mfpu=neon -mfloat-abi=softfp" ./configure --host=arm-angstrom-linux-gnueabi --prefix=/usr/local/angstrom/arm --disable-shared
+<pre><code>CFLAGS="-march=armv7-a -mtune=cortex-a8 -mfpu=neon -mfloat-abi=softfp" ./configure --host=arm-angstrom-linux-gnueabi --prefix=/usr/local/angstrom/arm --disable-shared
 
-   make
-   ls bin
+make
+ls bin
+</code></pre>
 
 You should end up with a bunch of test files in the bin folder.
 I copied a test file from Ubuntu to my BeagleBoard using scp. You will
 need to change the IP address and account name to match your setup.
 
-  scp bin/paex_sine phil@192.168.1.120:/home/phil/.
+<pre><code>scp bin/paex_sine phil@192.168.1.120:/home/phil/.
+</code></pre>
 
 Then on the BeagleBoard, as root, I entered:
 
-  cd ~phil
-  ./paex_sine
+<pre><code>cd ~phil
+./paex_sine
+</code></pre>
 
 If you have speakers hooked up, then you should hear a sine wave play
 for 5 seconds.
 
 For your cross compiled BeagleBoard project, link directly with the
-static library:
-
-   lib/.libs/libportaudio.a
+static library "lib/.libs/libportaudio.a".
