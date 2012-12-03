@@ -6,6 +6,7 @@
 * [[DeveloperGuidelines]]
 * [[TestPlan]]
 * [[TestStatus]]
+  * [[Platforms_BeagleBoard]]
 * [[MilestonesAndTickets]]
 * [[AboutListReviewTickets]]
 * [[V19ReleasePlan]]
