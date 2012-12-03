@@ -16,7 +16,7 @@ h2. Stuff for everyone
 
 * [[url:http://portaudio.com/docs/v19-doxydocs/tutorial_start.html| Tutorial]] (now hosted in the main documentation) *<== How to compile and call PortAudio*
 
-* [[platforms/index| Platforms Specific Notes, eg. BeagleBoard]]
+* [[platforms/index| Platform Specific Notes, eg. BeagleBoard]]
 
 * [[tips/index| Useful Tips on real-time audio programming with PortAudio]]
 
