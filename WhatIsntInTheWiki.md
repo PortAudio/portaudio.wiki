@@ -10,4 +10,4 @@ PortAudio API change proposals: [[url:http://www.portaudio.com/docs/proposals/in
 
 The current non-Wiki documentation page: [[url:http://www.portaudio.com/docs/]]
 
-Source code tarballs are currently linked here: [[url:http://www.portaudio.com/usingsvn.html]]
+Source code tarballs are currently linked here: [[url:http://www.portaudio.com/download.html]]
