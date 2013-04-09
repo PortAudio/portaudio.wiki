@@ -8,7 +8,7 @@ To download PortAudio or for more information visit [[url:http://www.portaudio.c
 
 This is our Wiki. We use it to share information about development and use of PortAudio. You're welcome to contribute. If you'd like an account, please ask on the mailing list.
 
-h2. Stuff for everyone
+h2. Links for everyone
 
 * [[WhatIsntInTheWiki| Links to PortAudio content outside the Wiki]]
 
@@ -27,7 +27,7 @@ h2. Stuff for everyone
 * [[V19Contributors| People Who Contributed to V19]], also see [[url:http://www.portaudio.com/people.html]]
 
 
-h2. Stuff mainly for PortAudio developers
+h2. Links mainly for PortAudio developers
 
 * [[V19ReleasePlan]]
 
