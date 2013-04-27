@@ -16,18 +16,18 @@ opkg-target update
 opkg-target install alsa-dev
 </code></pre>
 
-I recommend using the nightly snapshot of PortAudio V19. Download:
+I recommend using the nightly snapshot of PortAudio V19 from  [[url:http://www.portaudio.com/download.html]]
 
-   [[url:http://www.portaudio.com/download.html]]
-
-to a Work directory in a user account on Ubuntu.
+Copy it to a "Work" directory in a user account on Ubuntu.
 
 Move to the PortAudio directory:
 <pre><code>cd ~/Work/portaudio
 </code></pre>
 
-You will need to pass options to "configure" to tell it to cross-compile for BeagleBoard and not for your desktop Linux.
-The following is all on one line:
+You will need to pass options to "configure" to tell it to cross-compile for BeagleBoard and not for your desktop Linux. 
+The settings below will cause it to link directly with the static library "lib/.libs/libportaudio.a".
+
+The first command below, starting with CFLAGS, is all on one line:
 
 <pre><code>CFLAGS="-march=armv7-a -mtune=cortex-a8 -mfpu=neon -mfloat-abi=softfp" ./configure --host=arm-angstrom-linux-gnueabi --prefix=/usr/local/angstrom/arm --disable-shared
 
@@ -50,6 +50,3 @@ Then on the BeagleBoard, as root, enter:
 
 If you have speakers hooked up, then you should hear a sine wave play
 for 5 seconds.
-
-For your cross compiled BeagleBoard project, link directly with the
-static library "lib/.libs/libportaudio.a".
