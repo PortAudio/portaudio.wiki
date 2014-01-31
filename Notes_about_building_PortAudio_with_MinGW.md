@@ -104,7 +104,7 @@ The MinGW distribution does not appear to ship with the correct headers for buil
 
 h2. MinGW-w64
 
-MinGW-w64 is a fork of mingw that supports compiling both 32 bit and 64 bit applications. The mingw-w64 project has a different policy towards managing proprietary Microsoft header file issues, and ships with a more extensive set of header files from ReactOS and WINE (see [[url:http://sourceforge.net/apps/trac/mingw-w64/wiki/History|http://sourceforge.net/apps/trac/mingw-w64/wiki/History]] for details).
+MinGW-w64 is a fork of mingw that supports compiling both 32 bit and 64 bit applications. The mingw-w64 project has a different policy towards managing proprietary Microsoft header file issues, and ships with a more extensive set of header files sourced in-part from ReactOS and WINE (see [[url:http://sourceforge.net/apps/trac/mingw-w64/wiki/History|http://sourceforge.net/apps/trac/mingw-w64/wiki/History]] for details).
 
 MinGW-w64 can be used for building PortAudio with DirectSound support and may be useful for buidling WASAPI and WDM/KS support (untested at the time of writing).
 
