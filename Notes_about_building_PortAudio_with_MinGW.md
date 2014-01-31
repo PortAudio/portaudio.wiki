@@ -70,7 +70,7 @@ For example, to build PortAudio with support for WMME and DirectSound you could 
 
 bc. $ ./configure --with-winapi=wmme,directx
 
-Although that probably won't work. You need to have valid DirectX headers installed in /usr/local/dx7sdk, or somewhere else referenced by the --with-dxdir flag. This is discussed below.
+Although that probably won't work because you need to have valid DirectX headers installed in /usr/local/dx7sdk, or somewhere else referenced by the --with-dxdir flag. This is discussed below.
 
 *NOTE:* if you decide to reconfigure with different parameters, you should "make clean" prior to invoking "make".
 
