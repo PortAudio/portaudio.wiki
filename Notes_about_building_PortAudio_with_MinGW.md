@@ -78,7 +78,7 @@ Although that probably won't work because you need to have valid DirectX headers
 
 h2. Building the DirectSound host API
 
-To build PortAudio with DirectSound support you need a working set of DirectSound header files. Microsoft distribute these headers in the DirectX SDK, and more recently (since Windows 8) in the platform SDK. However the Microsoft headers probably won't work with MinGW.  *MinGW does not ship with working DirectSound header files*. Furthermore, it is not so easy to find working header files. If you search the web you might get lucky, or you might find headers that do not work (e.g. the mingwdx headers didn't work for us).
+To build PortAudio with DirectSound support you need a working set of DirectSound header files. MinGW does not ship with working DirectSound header files. Microsoft distribute these headers in the DirectX SDK, and more recently (since Windows 8) in the platform SDK. However the Microsoft headers probably won't work with MinGW. Furthermore, it is not so easy to find working header files. If you search the web you might get lucky, or you might find headers that do not work (e.g. the mingwdx headers didn't work for us).
 
 As of this writing, the Allegro game programming library provide a set of DirectX headers that work:
 
