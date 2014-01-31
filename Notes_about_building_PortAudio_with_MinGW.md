@@ -2,7 +2,7 @@ This page contains notes about building PortAudio with MinGW.
 
 MinGW is a port of the gcc compiler toolchain to MS Windows. A related project is MSYS, which provides the Unix basic command line tools such as bash, ls, cp, etc. These are needed for running shell scripts. Note that the mingw project has now forked into two different projects (mingw and mingw-w64), the relevant differences are discussed below.
 
-h2. PortAudio vs. MingGW: status and compatibility
+h2. PortAudio with MingGW: status and compatibility
 
 Compiling PortAudio with MinGW is (mostly) supported (depending on the host API). If you have trouble building PortAudio after reading this page, please let us know on the PortAudio mailing list and we'll try to help.
 
@@ -32,6 +32,47 @@ This is free software; see the source for copying conditions.  There is NO
 warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 
 From that point you should be in a position to build PortAudio.
+
+h2. Basic Build Instructions
+
+To build PortAudio from an MSYS shell prompt, change to the PortAudio directory and run ./configure and make:
+
+bc. bash-3.1$ cd /c/PortAudio/pa_stable_v19_20140121_rc/portaudio/
+bash-3.1$ ./configure
+bash-3.1$ make
+
+This will build the PortAudio library and all of the examples and tests into the bin directory. (NOTE: if you decide to reconfigure with different parameters, you should "make clean" before make.)
+
+Once make has finished you can run the examples, e.g.:
+
+bc. bash-3.1$ bin/pa_devs
+
+Will list the available devices, and 
+
+bc. bash-3.1$ bin/paex_sine
+
+Should play a sine wave. There are a bunch of other examples.
+
+h2. Building in support for other native host audio APIs
+
+By default ./configure will only build in support for the WMME audio API. This is a lowest common denominator audio API that is supported on all versions of Windows and can be reliably built with MinGW without any additional work. But with additional command line flags ./configure can try to build PortAudio with any of the supported host APIs. 
+
+You can get the full list of supported /configure parameters using the --help flag:
+
+.bc $ ./configure --help
+
+Of particular importance on Windows are the following options:
+
+bc. --with-winapi           Select Windows API support
+                          ([wmme|directx|asio|wasapi|wdmks][,...]) [wmme]
+ --with-asiodir          ASIO directory [/usr/local/asiosdk2]
+ --with-dxdir            DirectX directory [/usr/local/dx7sdk]
+
+
+
+
+
+
 
 
 
