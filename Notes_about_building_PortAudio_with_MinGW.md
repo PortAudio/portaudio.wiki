@@ -113,6 +113,7 @@ The MinGW-w64 home page is here: [[url:http://mingw-w64.sourceforge.net/|http://
 You can get pre-built MinGW-w64 binaries from here: [[url:http://sourceforge.net/projects/mingwbuilds|http://sourceforge.net/projects/mingwbuilds]]
 
 sqweek writes:
+<pre>
 bq. I used mingw-builds-install.exe from
 http://sourceforge.net/projects/mingwbuilds to install the
 x64-4.8.1-posix-seh-rev5 build.
@@ -133,6 +134,6 @@ Then I've just setup a shortcut to run "C:\Mingw\msys\1.0\bin\bash.exe
 /c/Mingw/builds/x64-4.8.1-posix-seh-rev5/mingw64/bin are in PATH.
 
 I think that's it to get a windows environment where ./configure && make works.
-.p
+</pre>
 
 
