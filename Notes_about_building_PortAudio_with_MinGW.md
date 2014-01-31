@@ -110,7 +110,7 @@ The MinGW-w64 home page is here: [[url:http://mingw-w64.sourceforge.net/|http://
 
 You can get pre-built MinGW-w64 binaries from here: [[url:http://sourceforge.net/projects/mingwbuilds|http://sourceforge.net/projects/mingwbuilds]]
 
-On the PortAudio mailing list sqweek writes:
+On 31/01/2014, sqweek wrote:
 <pre>I used mingw-builds-install.exe from http://sourceforge.net/projects/mingwbuilds to install the x64-4.8.1-posix-seh-rev5 build.
 
 mingw-get-setup.exe from http://sourceforge.net/projects/mingw to install the CLI mingw-get tool, which I used to install the following:
