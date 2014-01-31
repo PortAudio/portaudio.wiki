@@ -4,7 +4,7 @@ MinGW is a port of the gcc compiler toolchain to MS Windows. A related project i
 
 h2. PortAudio vs. MingGW: status and compatibility
 
-Compiling PortAudio with MinGW is (mostly) supported (depending on the host API). If you have trouble building PortAudio after reading this page, please let us know on the mailing list and we'll try to help.
+Compiling PortAudio with MinGW is (mostly) supported (depending on the host API). If you have trouble building PortAudio after reading this page, please let us know on the PortAudio mailing list and we'll try to help.
 
 h2. Installing and Running MinGW
 
@@ -14,7 +14,7 @@ MinGW recommends using their automated gui installer _mingw-get-setup.exe_. Chec
 
 Once it's installed you need to run a MinGW command shell. You can do this by manually running bash from a Windows command prompt, or by setting up a shortcut or batch file to do the same. If you install the GUI version of MSYS you may even get a separate command shell GUI that you can run. Whatever you do you need to make sure that you have the MSYS and MinGW tools in your path. One way to do this temporarily, at a Windows command prompt is the following:
 
-First open a Windows command prompt, then (temporarily) add MinGW and MSYS binary directories to your path. Note that I add them to the start of the search path here to avoid conflict with other commands in my path:
+First open a Windows command prompt, then (temporarily) add MinGW and MSYS binary directories to your path. (Important: MinGW recommends that you do not edit your global path). Note that I add the directories to the start of the search path here to avoid conflict with other commands in my path:
 
 bc. C:\Users\Ross> set PATH=c:\MinGW\bin;c:\MinGW\msys\1.0\bin;%PATH%
 
@@ -31,6 +31,7 @@ Copyright (C) 2013 Free Software Foundation, Inc.
 This is free software; see the source for copying conditions.  There is NO
 warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 
+From that point you should be in a position to build PortAudio.
 
 
 
