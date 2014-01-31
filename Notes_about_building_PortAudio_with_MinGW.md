@@ -1,6 +1,6 @@
 This page contains notes about building PortAudio with MinGW.
 
-MinGW is a port of the gcc compiler toolchain to MS Windows. A related project is MSYS, which provides the Unix basic command line tools such as bash, ls, cp, etc. These are needed for running shell scripts. Note that the mingw project has now forked into two different projects (mingw and mingw-w64), the relevant differences are discussed below.
+MinGW is a port of the gcc compiler toolchain to MS Windows. A related project is MSYS, which provides the Unix basic command line tools such as bash, ls, cp, etc. These are needed for running shell scripts. Note that the mingw project has now forked into two different projects (mingw and mingw-w64), the relevant differences are discussed later.
 
 h2. PortAudio with MingGW: status and compatibility
 
@@ -35,13 +35,13 @@ From that point you should be in a position to build PortAudio.
 
 h2. Basic Build Instructions
 
-To build PortAudio from an MSYS shell prompt, change to the PortAudio directory and run ./configure and make:
+To build PortAudio from an MSYS shell prompt, change to the PortAudio directory and run ./configure and make (notice that the C: drive becomes /c/ in the MSYS path):
 
 bc. bash-3.1$ cd /c/PortAudio/pa_stable_v19_20140121_rc/portaudio/
 bash-3.1$ ./configure
 bash-3.1$ make
 
-This will build the PortAudio library and all of the examples and tests into the bin directory. (NOTE: if you decide to reconfigure with different parameters, you should "make clean" before make.)
+This will build the PortAudio library and all of the examples and tests into the bin directory.
 
 Once make has finished you can run the examples, e.g.:
 
@@ -55,7 +55,7 @@ Should play a sine wave. There are a bunch of other examples.
 
 h2. Building in support for other native host audio APIs
 
-By default ./configure will only build in support for the WMME audio API. This is a lowest common denominator audio API that is supported on all versions of Windows and can be reliably built with MinGW without any additional work. But with additional command line flags ./configure can try to build PortAudio with any of the supported host APIs. 
+By default ./configure will only build in support for the WMME audio API. This is a lowest common denominator audio API that is supported on all versions of Windows and can be reliably built with MinGW without any additional work. But with additional command line flags ./configure can try to build PortAudio with any of the supported host APIs. You can build a single PortAudio library that supports multiple native audio APIs.
 
 You can get the full list of supported /configure parameters using the --help flag:
 
@@ -63,14 +63,22 @@ You can get the full list of supported /configure parameters using the --help fl
 
 Of particular importance on Windows are the following options:
 
-bc. --with-winapi           Select Windows API support
+bc.  --with-winapi           Select Windows API support
                           ([wmme|directx|asio|wasapi|wdmks][,...]) [wmme]
  --with-asiodir          ASIO directory [/usr/local/asiosdk2]
  --with-dxdir            DirectX directory [/usr/local/dx7sdk]
 
+For example, to build PortAudio with support for WMME and DirectSound you could use the following ./configure command:
 
+bc. $ ./configure --with-winapi=wmme,directx
 
+Although that probably won't work. You need to have valid DirectX headers installed in /usr/local/dx7sdk, or somewhere else referenced by the --with-dxdir flag. This is discussed below.
 
+*NOTE:* if you decide to reconfigure with different parameters, you should "make clean" prior to invoking "make".
+
+h2. Building the DirectSound host API.
+
+To build PortAudio with DirectSound support you need a working set of DirectSound header files. Microsoft distribute these headers in the DirectX SDK, and more recently (since Windows 8) in the platform SDK. However the Microsoft headers probably won't work with MinGW.  *MinGW does not ship with working DirectSound header files*. Further more, it is not so easy to find working header files. 
 
 
 
