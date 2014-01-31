@@ -1,5 +1,3 @@
-This page contains notes about building PortAudio with MinGW.
-
 MinGW is a port of the gcc compiler toolchain to MS Windows. A related project is MSYS, which provides the Unix basic command line tools such as bash, ls, cp, etc. These are needed for running shell scripts. Note that the mingw project has now forked into two different projects (mingw and mingw-w64), the relevant differences are discussed later.
 
 h2. PortAudio with MingGW: status and compatibility
