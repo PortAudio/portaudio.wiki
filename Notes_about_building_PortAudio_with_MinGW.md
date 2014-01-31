@@ -76,11 +76,64 @@ Although that probably won't work. You need to have valid DirectX headers instal
 
 *NOTE:* if you decide to reconfigure with different parameters, you should "make clean" prior to invoking "make".
 
-h2. Building the DirectSound host API.
+h2. Building the DirectSound host API
 
-To build PortAudio with DirectSound support you need a working set of DirectSound header files. Microsoft distribute these headers in the DirectX SDK, and more recently (since Windows 8) in the platform SDK. However the Microsoft headers probably won't work with MinGW.  *MinGW does not ship with working DirectSound header files*. Further more, it is not so easy to find working header files. 
+To build PortAudio with DirectSound support you need a working set of DirectSound header files. Microsoft distribute these headers in the DirectX SDK, and more recently (since Windows 8) in the platform SDK. However the Microsoft headers probably won't work with MinGW.  *MinGW does not ship with working DirectSound header files*. Further more, it is not so easy to find working header files. If you search the web you might get lucky, or you might find headers that do not work (e.g. the mingwdx headers didn't work for us).
 
+As of this writing, the Allegro game programming library provide a set of DirectX headers that work:
 
+[[url:http://alleg.sourceforge.net/files/dx9mgw.zip|http://alleg.sourceforge.net/files/dx9mgw.zip]]
 
+Unzip them and then pass the path to ./configure using the --with-dxdir flag:
+
+bc. $ ./configure --with-winapi=directx --with-dxdir=../dx9mgw
+
+An alternative to finding some working DirectX headers is to use the mingw-w64 toolchain, which ships with working headers. See the section about mingw-w64 below.
+
+h2. Building the ASIO host API
+
+To build PortAudio with ASIO support you need to get the ASIO SDK from Steinberg. It's a free download.
+
+Then you need to pass the ASIO SDK directory to .configure, e.g.:
+
+bc. $ ./configure --with-winapi=asio--with-asiodir=../ASIOSDK2.3
+
+h2. Building WASAPI and WDM/KS host APIs
+
+The MinGW distribution does not appear to ship with the correct headers for building WASAPI or WDM/KS. You might have better luck with MinGW-w64. Or you can go looking for a working header file set.
+
+h2. MinGW-w64
+
+MinGW-w64 is a fork of mingw that supports compiling both 32 bit and 64 bit applications. The mingw-w64 project has a different policy towards managing proprietary Microsoft header file issues, and ships with a more extensive set of header files from ReactOS and WINE (see [[url:http://sourceforge.net/apps/trac/mingw-w64/wiki/History|http://sourceforge.net/apps/trac/mingw-w64/wiki/History]] for details).
+
+MinGW-w64 can be used for building PortAudio with DirectSound support and may be useful for buidling WASAPI and WDM/KS support (untested at the time of writing).
+
+The MinGW-w64 home page is here: [[url:http://mingw-w64.sourceforge.net/|http://mingw-w64.sourceforge.net/]]
+
+You can get pre-built MinGW-w64 binaries from here: [[url:http://sourceforge.net/projects/mingwbuilds|http://sourceforge.net/projects/mingwbuilds]]
+
+sqweek writes:
+bq..
+I used mingw-builds-install.exe from
+http://sourceforge.net/projects/mingwbuilds to install the
+x64-4.8.1-posix-seh-rev5 build.
+
+mingw-get-setup.exe from http://sourceforge.net/projects/mingw to
+install the CLI mingw-get tool, which I used to install the following:
+
+bash bzip2 coreutils diffutils dos2unix file findutils gawk grep gzip
+less libbz2 libiconv libintl liblzma libmagic libminires libopenssl
+libregex libtermcap make mingwrt msysCORE openssh sed tar termcap
+texinfo w32api xz zlib
+
+You probably get most of them from "mingw-get install msys-core", I
+don't remember which I installed explicitly.
+
+Then I've just setup a shortcut to run "C:\Mingw\msys\1.0\bin\bash.exe
+-l", and made sure /c/Mingw/bin and
+/c/Mingw/builds/x64-4.8.1-posix-seh-rev5/mingw64/bin are in PATH.
+
+I think that's it to get a windows environment where ./configure && make works.
+.p
 
 
