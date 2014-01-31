@@ -28,3 +28,4 @@
   * [[Tips_CPUUsage]]
 * [[Win32AudioBackgroundInfo]]
 * [[AssemblaVsTracWikiMarkup]]
+* [[Notes_about_building_PortAudio_with_MinGW]]
