@@ -8,7 +8,7 @@ h2. Installing and Running MinGW
 
 Before you can use the MinGW compiler you need to install it. You'll also need to install MSYS, which provides the command line environment for running ./configure and make.
 
-MinGW recommends using their automated gui installer _mingw-get-setup.exe_. Check out the [[url:http://www.mingw.org/wiki/Getting_Started|MinGW Getting Started page]] for details.
+MinGW recommends using their automated gui installer _mingw-get-setup.exe_ . Check out the [[url:http://www.mingw.org/wiki/Getting_Started|MinGW Getting Started page]] for details.
 
 Once it's installed you need to run a MinGW command shell. You can do this by manually running bash from a Windows command prompt, or by setting up a shortcut or batch file to do the same. If you install the GUI version of MSYS you may even get a separate command shell GUI that you can run. Whatever you do you need to make sure that you have the MSYS and MinGW tools in your path. One way to do this temporarily, at a Windows command prompt is the following:
 
