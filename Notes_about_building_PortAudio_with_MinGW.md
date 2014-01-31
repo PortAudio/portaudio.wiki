@@ -4,7 +4,7 @@ MinGW is a port of the gcc compiler toolchain to MS Windows. A related project i
 
 h2. PortAudio with MingGW: status and compatibility
 
-Compiling PortAudio with MinGW is supported. However you will need an installation of MinGW that has system header files for the host APIs you want to target. As installed, MinGW can only build PortAudio targetting WMME and ASIO. Targeting DirectSound, WASAP and WDMKS is discussed below. If you have trouble building PortAudio after reading this page, please let us know on the PortAudio mailing list and we'll try to help.
+Compiling PortAudio with MinGW is supported. However you will need an installation of MinGW that has system header files for the host APIs that you want to target. As installed, MinGW can only build PortAudio targetting WMME and ASIO. Targeting DirectSound, WASAP and WDMKS is discussed below. If you have trouble building PortAudio after reading this page, please let us know on the PortAudio mailing list and we'll try to help.
 
 h2. Installing and Running MinGW
 
