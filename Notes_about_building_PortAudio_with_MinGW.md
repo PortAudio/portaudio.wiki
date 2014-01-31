@@ -113,8 +113,7 @@ The MinGW-w64 home page is here: [[url:http://mingw-w64.sourceforge.net/|http://
 You can get pre-built MinGW-w64 binaries from here: [[url:http://sourceforge.net/projects/mingwbuilds|http://sourceforge.net/projects/mingwbuilds]]
 
 On the PortAudio mailing list sqweek writes:
-<pre>
-I used mingw-builds-install.exe from http://sourceforge.net/projects/mingwbuilds to install the x64-4.8.1-posix-seh-rev5 build.
+<pre>I used mingw-builds-install.exe from http://sourceforge.net/projects/mingwbuilds to install the x64-4.8.1-posix-seh-rev5 build.
 
 mingw-get-setup.exe from http://sourceforge.net/projects/mingw to install the CLI mingw-get tool, which I used to install the following:
 
@@ -124,7 +123,6 @@ You probably get most of them from "mingw-get install msys-core", I don't rememb
 
 Then I've just setup a shortcut to run "C:\Mingw\msys\1.0\bin\bash.exe -l", and made sure /c/Mingw/bin and /c/Mingw/builds/x64-4.8.1-posix-seh-rev5/mingw64/bin are in PATH.
 
-I think that's it to get a windows environment where ./configure && make works.
-</pre>
+I think that's it to get a windows environment where ./configure && make works.</pre>
 
 
