@@ -1,4 +1,4 @@
-_Most of the information about building PortAudio in the [[url:http://portaudio.com/docs/v19-doxydocs/tutorial_start.html|official documentation]]. This page is a staging area while we work out how to document building with MinGW._
+_Most of the information about building PortAudio is in the [[url:http://portaudio.com/docs/v19-doxydocs/tutorial_start.html|official documentation]]. This page is a staging area while we work out how to document building with MinGW._
 
 MinGW is a port of the gcc compiler toolchain to MS Windows. A related project is MSYS, which provides the Unix basic command line tools such as bash, ls, cp, etc. These are needed for running shell scripts. Note that the mingw project has now forked into two different projects (mingw and mingw-w64), the relevant differences are discussed later.
 
