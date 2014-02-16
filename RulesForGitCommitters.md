@@ -18,7 +18,7 @@ These are *RULES*. Rules help us all stay on the same page. Problems have occurr
 
 * PortAudio follows a trunk stable methodology. Don't check in untested code. Use branches for experiments. Review contributed patches before checking them in. Have someone else from the PA team review your code. Assembla has great code review tools, use them.
 
-* PortAudio follows the module ownership principle. We like modules to have an owner, a default maintainer or a group of maintainers. No one is an expert in all native APIs, but the module maintainers have the best idea about their modules. They are most likely working on things behind the scenes. If you're not a maintainer, discuss changes with a module maintainer before making non-trivial changes to a module. Commiting to a module does not magically bless you as exclusive maintainer of a module. Discussions on the mailing list are best. Unsure who maintains a module? Ask (or see below for a rough guide).
+* PortAudio follows the module ownership principle. We like modules to have an owner, a default maintainer or a group of maintainers. No one is an expert in all native APIs, but the module maintainers have the best idea about their modules. They are most likely working on things behind the scenes. If you're not a maintainer, discuss changes with a module maintainer before making non-trivial changes to a module. Commiting to a module does not magically bless you as exclusive maintainer of a module. Discussions on the mailing list are best. If you are unsure about who maintains a module, please ask (see below for a rough guide at the time of writing).
 
 * Do not make a big new change and then disappear on holiday or project crunch. Be around on the mailing list to deal with potential fallout of your change.
 
@@ -29,7 +29,7 @@ These are *RULES*. Rules help us all stay on the same page. Problems have occurr
 
 .h3 Rough guide to module ownership
 
-Below is an overview of module maintainership/ownership. If anything is incorrect or missing please let us know. A reasonable way to keep track of this is to check who has been committing to a module lately. 
+Below is an overview of module maintainership/ownership. It was updated on 16 Feb, 2014. It could be out of date by the time that you read this. If anything is incorrect or missing please let us know. A reasonable way to keep track of this is to check who has been committing to a module lately. 
 
 <pre>
 src/common - Ross and Phil
