@@ -4,6 +4,7 @@
 * [[WhatIsntInTheWiki]]
 * [[TasksForNewContributors]]
 * [[DeveloperGuidelines]]
+  * [[RulesForGitCommitters]]
 * [[TestPlan]]
 * [[TestStatus]]
 * [[Platforms]]
