@@ -22,7 +22,7 @@ These are *RULES*. Rules help us all stay on the same page. Problems have occurr
 
 * Do not make a big new change and then disappear on holiday or project crunch. Be around on the mailing list to deal with potential fallout of your change.
 
-* If you are the sole maintainer of a module you have more scope to act freely. We will praise you for your great work. Keep in mind that with power comes great responsibility (and user bug reports.)
+* If you are the sole maintainer of a module then you have more scope to act freely. We will praise you for your great work. Keep in mind that with power comes great responsibility (and user bug reports.)
 
 * Some modules don't have an owner, or the owner may be too busy to be useful. The above rules should not prevent obvious fixes from being checked in. Resolve these situations through discussion on the mailing list.
 
