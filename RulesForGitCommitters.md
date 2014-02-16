@@ -27,7 +27,7 @@ These are *RULES*. Rules help us all stay on the same page. Problems have occurr
 * Some modules don't have an owner, or the owner may be too busy to be useful. The above rules should not prevent obvious fixes from being checked in. Resolve these situations through discussion on the mailing list.
 
 
-.h3 Rough guide to module ownership
+h3. Rough guide to module ownership
 
 Below is an overview of module maintainership/ownership. It was updated on 16 Feb, 2014. It could be out of date by the time that you read this. If anything is incorrect or missing please let us know. A reasonable way to keep track of this is to check who has been committing to a module lately. 
 
