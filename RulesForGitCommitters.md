@@ -16,7 +16,7 @@ These are *RULES*. Rules help us all stay on the same page. Problems have occurr
 
 * Rule 0: communicate. The PortAudio SVN repo is not your private playground. Before you commit to SVN make sure that you are confident that other committers would approve. When in doubt, communicate. Email the mailing list, or failing that, email Ross or Phil privately.
 
-* PortAudio follows a trunk stable methodology. Don't check in untested code. Use branches for experiments. Review contributed patches before checking them in. Have someone else from the PA team review your code. Assembla has great code review tools, use them.
+* PortAudio follows a trunk stable methodology. Don't check in untested code. Use branches for experiments. Review contributed patches before checking them in. Have someone else from the PA team review your code. Assembla has great code review tools, use them. [[url:http://blog.assembla.com/assemblablog/tabid/12618/bid/92726/Try-the-new-Subversion-code-review-and-merge-requests.aspx|This page explains how.]]
 
 * PortAudio follows the module ownership principle. We like modules to have an owner, a default maintainer or a group of maintainers. No one is an expert in all native APIs, but the module maintainers have the best idea about their modules. They are most likely working on things behind the scenes. If you're not a maintainer, discuss changes with a module maintainer before making non-trivial changes to a module. Committing to a module does not bless you as exclusive maintainer of a module. Discussions on the mailing list are best. If you are unsure about who maintains a module, please ask (see below for a rough guide at the time of writing).
 
