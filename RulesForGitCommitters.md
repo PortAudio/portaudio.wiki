@@ -14,7 +14,7 @@ h2. THE RULES
 
 These are *RULES*. Rules help us all stay on the same page. Problems have occurred when the rules were broken.
 
-* Rule 0: communicate. The PortAudio SVN repo is not your private playground. Before you commit to SVN make sure that you are confident that other committers would approve. When in doubt, communicate. Email the mailing list, or failing that, email Ross or Phil privately.
+* Rule 0: communicate. The PortAudio SVN repo is not your private playground. Before you commit something to SVN make sure that you are confident that other committers would approve. When in doubt, communicate. Email the mailing list, or failing that, email Ross or Phil privately.
 
 * PortAudio follows a trunk stable methodology. Don't check in untested code. Use [[url:http://svnbook.red-bean.com/en/1.7/svn.branchmerge.using.html|branches]] for experiments. Review contributed patches before checking them in. Have someone else from the PA team review your code. Assembla has great code review tools, use them. [[url:http://blog.assembla.com/assemblablog/tabid/12618/bid/92726/Try-the-new-Subversion-code-review-and-merge-requests.aspx|This page explains how.]]
 
