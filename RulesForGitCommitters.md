@@ -55,5 +55,11 @@ static Visual Studio projects - David
 
 Key:
  ??? means not sure
- Names in brackets have various meanings. Ross has done some work on hostapi/coreaudio. Dmitry was maintainer of wasapi but hasn't been seen for a while. I'm not sure whether hostapi/jack has a maintainer.
+ Names in brackets have various meanings. Ross has done some work on hostapi/coreaudio. 
+ Dmitry was maintainer of wasapi but hasn't been seen for a while. 
+ I'm not sure whether hostapi/jack has a maintainer.
+
+Note:
+ This list does not imply anything about module authorship. Most modules have had multiple contributors. 
+ Many modules were developed by someone other than the current maintainer.
 </pre>
