@@ -12,7 +12,7 @@ People depend on PortAudio. We don't hand out commit access lightly. New contrib
 
 h2. THE RULES
 
-These are *RULES*. Rules help us all stay on the same page. Problems have occurred when the rules were broken.
+These are *RULES*. Rules help us all stay on the same page. Problems have occurred when the rules were not followed.
 
 * Rule 0: communicate. The PortAudio SVN repo is not your private playground. Before you commit something to SVN make sure that you are confident that other committers would approve. When in doubt, communicate. Email the mailing list, or failing that, email Ross or Phil privately.
 
