@@ -61,5 +61,5 @@ Key:
 
 Note:
  This list does not imply anything about module authorship. Most modules have had multiple contributors. 
- Many modules were developed by someone other than the current maintainer.
+ Many modules were developed by someone other than the current maintainer(s).
 </pre>
