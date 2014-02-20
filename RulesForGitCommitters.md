@@ -40,8 +40,8 @@ src/hostapi/asihpi - Eliot
 src/hostapi/asio - Ross
 src/hostapi/coreaudio - Bjorn, Phil, (Ross)
 src/hostapi/dsound - Ross
-src/hostapi/jack - ???, (Alan)
-src/hostapi/oss - ???, (Alan)
+src/hostapi/jack - ???
+src/hostapi/oss - Alan
 src/hostapi/skeleton - Ross
 src/hostapi/wasapi - ???, (Dmitry)
 src/hostapi/wdmks - Rob
@@ -57,7 +57,7 @@ Key:
  ??? means not sure
  Names in brackets have various meanings: Ross has done some work on hostapi/coreaudio; 
  Dmitry was maintainer of wasapi but hasn't been seen for a while;
- I'm not sure whether hostapi/jack has a maintainer.
+ hostapi/jack doesn't currently have an official maintainer.
 
 Note:
  This list does not imply anything about module authorship. Most modules have had multiple contributors. 
