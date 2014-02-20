@@ -1,7 +1,5 @@
 h1. Rules For SVN Committers
 
-*DRAFT IN PROGRESS*
-
 This page is for people with SVN commit access. "Committers" are listed as Owner or Member [[url:https://www.assembla.com/spaces/portaudio/team|here]].
 
 We also have [[DeveloperGuidelines]] with general guidelines for development methodology.
