@@ -96,7 +96,7 @@ To build PortAudio with ASIO support you need to get the ASIO SDK from Steinberg
 
 Then you need to pass the ASIO SDK directory to .configure, e.g.:
 
-bc. $ ./configure --with-winapi=asio--with-asiodir=../ASIOSDK2.3
+bc. $ ./configure --with-winapi=asio --with-asiodir=../ASIOSDK2.3
 
 h2. Building WASAPI and WDM/KS host APIs
 
