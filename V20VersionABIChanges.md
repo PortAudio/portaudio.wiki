@@ -1,6 +1,20 @@
 *DRAFT WORK IN PROGRESS*
 
+September 2014
+
+h2. Executive summary
+
 This page is about changes to the version API. We are in the process of revising this API for PA V20. See the References section at the end for links to mailing list discussions and tickets.
+
+We plan to move back to a "traditional" dotted version number scheme with real releases ASAP. 
+Phil notes "There are some bugs that need fixing and we have not implemented all the things that we have planned. We should continue to work toward those goals.":http://music.columbia.edu/pipermail/portaudio/2014-February/015720.html  However that should not prevent us for moving from date-stamped snapshots to numbered releases.
+
+There are at least two important ML threads on this topic:
+
+"New stable release? (Jan-Feb 2014)": http://music.columbia.edu/pipermail/portaudio/2014-January/015570.html
+
+"trying to create Assembla merge request (Feb 2014)": http://music.columbia.edu/pipermail/portaudio/2014-February/015824.html
+
 
 h2. Existing V19 version interfaces
 
@@ -40,13 +54,35 @@ h2. Requirements (in no particular order)
 
 The purpose of this section is to list requirements and uses for version API features. It is intended to be *exhaustive* so that we can assess interactions between requirements.
 
+h3. A regular release schedule with actual releases (not just snapshots).
 
-h3. A sane version number system that we can use to refer to releases. e.g. "20.0.1"
+"Graham Goode explains a number of points in this post":http://music.columbia.edu/pipermail/portaudio/2014-January/015588.html
+
+He writes:
+bq. "from a users perspective what I am trying to communicate is - with this snapshot release please use a release number and not just a snapshot-date. Make it an official release with a version number so there can be release announcements and so that we can reference a defined PortAudio release in our release notes as well."
+
+The main points are:
+* Having official release versions allows to formally state that things have been fixed (sends a clearer message about which version to use).
+* Increasing version numbers send a clear message that progress has been made (timestamps: not so much).
+* Downstream open source projects need a version identifier they can use to point people at who want to build from source. Potentially they could use a newer minor release if there was a policy about when breaking changes happen.
+* Announcing a release version would allow package managers of the various Linux Distributions to package the latest code.
+* Provide a framework for regular releases (e.g. bug fixes can be rolled into a minor release every 6 months, major release when things are 'complete'.)
+
+h3. We should use "19" to refer to the current API revision
+
+"Phil starts the discussion about exactly how to number the current releases here": http://music.columbia.edu/pipermail/portaudio/2014-February/015720.html (this is also the beginning of the discussion about the actual version number format to use)
+
+
+h3. A sane version number format that we can use to refer to releases. e.g. "20.0.1"
 
 why? what is this used for?
 ??? what reasons have people given for wanting this?
 
 It is desirable to also use this version number for code-based checks (compile time and runtime).
+
+We should probably also encode whether a tarball is an RC or a final release in this version number (or at least in the version info string).
+
+
 
 
 h3. An API for retrieving the version number of the current executing PortAudio
@@ -72,11 +108,16 @@ h3. Compile-time macros for testing the version number
 Allows conditional compilation of client code so that it uses PA features only if they are available and/or allows conditional compilation of clients against multiple incompatible PA APIs.
 
  
-h3. ability to print SVN version number at runtime
+h3. availability of SVN version number at runtime/ in compiled library
 
-Assists with debugging.
+Assists with PA developers debugging.
+
+Alan notes: "A date tag is OK, but it is a problem  that the svn version is not also available in the compiled library, and this discussion has already taken place, but without resolution.  I would like to see it always there as the master record of the code.": http://music.columbia.edu/pipermail/portaudio/2014-February/015728.html
 
 
+
+
+h3. releases should have SVN revision numbers associated with them and be tagged in the repository
 
 
 h2. Misc Considerations
@@ -85,11 +126,34 @@ We need to establish a revision controlled document that describes ABI changes w
 
 We need a policy about when ABI changes will be made (major/minor version number increments)
 
+We need a clear version migration path. At what point do we call this V20 (when the ABI breaks?).
 
 
+h2. Decisions that have already been made
+
+As soon as we change the ABI we bump the major version number to 20. We won't be supporting v19 after that.
 
 
 h2. Proposals
+
+h3. V19 to V20 transition
+
+The current API and ABI should be frozen as-is and called major version "19." When we break the ABI or API we'll change to V20. To be specific: no breaking changes will be made at all for V19, not even "simple" or "minimal" changes.
+
+We may move to V20 very soon (and hence break ABI/API) .
+
+We will make a branch for maintaining V19, but we don't have any plans to support V19 once we release a V20 build.
+
+"Transition discussion starts here":http://music.columbia.edu/pipermail/portaudio/2014-February/015799.html
+
+
+h3. Version number scheme
+
+Phil's proposal:
+http://music.columbia.edu/pipermail/portaudio/2014-February/015720.html
+
+Alan's summary of the Linux version number landscape *very important information*, also one of the nice concluding emails in that thread:
+http://music.columbia.edu/pipermail/portaudio/2014-February/015728.html
 
 
 
