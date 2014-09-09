@@ -107,11 +107,11 @@ h2. Additional dependencies / related changes
 
 h2. References
 
-#173 "Improved API library version API":https://www.assembla.com/spaces/portaudio/tickets/173
+* #173 "Improved API library version API":https://www.assembla.com/spaces/portaudio/tickets/173
 
-#172 "Remove structVersion field from PaHostApiInfo, PaDeviceInfo and PaStreamInfo":https://www.assembla.com/spaces/portaudio/tickets/172
+* #172 "Remove structVersion field from PaHostApiInfo, PaDeviceInfo and PaStreamInfo":https://www.assembla.com/spaces/portaudio/tickets/172
 
-#174 "[META] ABI/API changes before V19 final release":https://www.assembla.com/spaces/portaudio/tickets/174
+* #174 "[META] ABI/API changes before V19 final release":https://www.assembla.com/spaces/portaudio/tickets/174
 - #58 API calling convention and pack
 - #169 Portaudio should expose host API specific stream information
 - #172 Remove structVersion field from PaHostApiInfo, PaDeviceInfo and PaStreamInfo
