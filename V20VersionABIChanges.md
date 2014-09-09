@@ -156,6 +156,11 @@ Alan's summary of the Linux version number landscape *very important information
 http://music.columbia.edu/pipermail/portaudio/2014-February/015728.html
 
 
+h3. Version number API
+
+Retain Pa_GetVersion() as a minimal single version number API. Don't deprecate it (as previously suggested).
+
+Add new API in V20.
 
 
 h2. Alternatives not taken
@@ -166,7 +171,22 @@ h2. Additional dependencies / related changes
 
 
 
+h2. Proposed Immediate action (subject to review)
 
+"Phil drew the following conclusions (Ross agrees)": http://music.columbia.edu/pipermail/portaudio/2014-February/015810.html
+
+- We stop releasing anything called V19. Make the needed API/ABI changes (including fixing all the version stuff, see below, release it as V20.0.0. Continue development as we are now. The folks who want to call the current code "V19" can continue doing so.  They can consider the 20140130 snapshot as the "final V19 release".  Officially, we will just skip V19 and go to V20.
+- Let's keep trunk-stable.
+- Let's just make a V19 branch in case we ever need to patch it. We don't have to patch it. It just gives us the option.
+
+Phil proposed these steps:
+
+#1 Create a "V19" branch and then just leave it. Declare it deprecated.
+#2 First change in V20 is to implement version numbering as 20.0.0.
+#3 Follow up with all the API changes.
+#4 Create a stable snapshot of "V20.0.x". 
+
+(Alternatively we could add the version number changes, then do one last V19 release.)
 
 
 h2. References
