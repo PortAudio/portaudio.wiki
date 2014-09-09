@@ -199,7 +199,7 @@ wait for perfect code because it will never happen.
 Are you OK with this compound version number?
 
 #define VERSION ((MAJOR<<16) + (MINOR<<8) + REVISION)
-<code/><pre/>
+</code></pre>
 
 
 Alan's summary of the Linux version number landscape *very important information*, also one of the summing-up emails in that thread:
