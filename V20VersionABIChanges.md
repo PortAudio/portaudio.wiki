@@ -15,7 +15,7 @@ const char * Pa_GetVersionText (void)
 
 Note: Pa_GetVersion has so far always returned 1899 and is hence not very useful. The content of Pa_GetVersionText() is not strictly specified and could be changed or improved.
 
-Some PA structs have a structVersion field. In the past these structVersion fields may not been consistently updated when the structs were modified in incompatible ways.
+Some PA structs have a structVersion field. These structVersion fields have not been consistently updated when structs were modified -- therefore they are not a very reliably mechanism.
 
 The following structs contain structVersion fields:
 
