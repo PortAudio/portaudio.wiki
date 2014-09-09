@@ -15,6 +15,8 @@ const char * Pa_GetVersionText (void)
 
 Note: Pa_GetVersion has so far always returned 1899 and is hence not very useful. The content of Pa_GetVersionText() is not strictly specified and could be changed or improved.
 
+Some PA structs have a structVersion field. In the past these structVersion fields may not been consistently updated when the structs were modified in incompatible ways.
+
 The following structs contain structVersion fields:
 
 "PaHostApiInfo":http://portaudio.com/docs/v19-doxydocs/structPaHostApiInfo.html
@@ -27,6 +29,11 @@ These structs don't:
 "PaStreamParameters":http://portaudio.com/docs/v19-doxydocs/structPaStreamParameters.html
 "PaStreamCallbackTimeInfo":http://portaudio.com/docs/v19-doxydocs/structPaStreamCallbackTimeInfo.html
 
+Host-API specific data structures may also have some kind of versioning field. e.g PaAsioStreamInfo has a _size_ field rather than a _structVersion_ field:
+
+PaAsioStreamInfo:http://portaudio.com/docs/v19-doxydocs/structPaAsioStreamInfo.html
+
+TODO: review other host-API specific structs.
 
 
 h2. Requirements (in no particular order)
