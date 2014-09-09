@@ -202,17 +202,16 @@ Are you OK with this compound version number?
 </code></pre>
 
 
-Alan's summary of the Linux version number landscape *very important information*, also one of the summing-up emails in that thread:
-http://music.columbia.edu/pipermail/portaudio/2014-February/015728.html
+"Alan's summary of the Linux version number landscape *very important information*, also one of the summing-up emails in that thread":http://music.columbia.edu/pipermail/portaudio/2014-February/015728.html
 
-We need to decide exactly what policy we adopt.
+We need to decide exactly what policy we adopt regarding the meaning of the version numbers.
 
 
 h3. Version number API
 
-Retain Pa_GetVersion() as a minimal single version number API. Don't deprecate it (as previously suggested).
+Retain Pa_GetVersion() as a minimal single version number API. Don't deprecate it (was previously suggested).
 
-Add new API in V20.
+Add new API in V20 that supports split numbers and SVN revision (what happens if we switch to Git?)
 
 "Back in 2008 Ross proposed":http://music.columbia.edu/pipermail/portaudio/2008-February/008347.html
 
@@ -241,14 +240,6 @@ The proposal is not to add struct length fields, but I think this needs to at le
 bq. "I can see the value in having struct sizes too. Should we consider that? The main down side I see is that it will force *everyone* to update their code, for the benefit of us /maybe/ adding fields to the end. It kind of gives us two revision mechanisms: (1) increase struct length to add optional fields, (2) bump major version number to break ABI any way we like (also supports adding fields if clients know about the ABI changes). Do we need 2 mechanisms?"
 
 
-h2. Alternatives not taken
-
-
-
-h2. Additional dependencies / related changes
-
-
-
 h2. Proposed Immediate action (subject to review)
 
 "Phil drew the following conclusions (Ross agrees)": http://music.columbia.edu/pipermail/portaudio/2014-February/015810.html
@@ -270,7 +261,7 @@ h3. The repo needs to be structured to support merge requests (remove redundant/
 
 We have 3 projects in one.
 
-<https://www.assembla.com/code/portaudio/subversion/nodes>
+https://www.assembla.com/code/portaudio/subversion/nodes
 
 I guess we should have had a trunk and branches at the root and put our projects under trunk.
 
