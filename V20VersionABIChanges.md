@@ -53,7 +53,7 @@ h3. An API for retrieving the version number of the current executing PortAudio
 
 Allows the user of a program to report running version for debugging [must-have]
 
-* Provide a policy and a run-time mechanism that allows the client program to determine API/ABI compatibility when loading a shared library [desirable?]
+h3. Provide a policy and a run-time mechanism that allows the client program to determine API/ABI compatibility when loading a shared library [desirable?]
 
 E.g. allows the client program to fail if API/ABI version is not compatible. (this may simply mean matching ABI versions, or we may provide backward compatibility within a major version -- need to specify)
 
