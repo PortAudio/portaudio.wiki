@@ -2,25 +2,24 @@
 
 September 2014
 
-h2. Executive summary
+h2. Summary
 
 This page is about changes to the version API. We are in the process of revising this API for PA V20. See the References section at the end for links to mailing list discussions and tickets.
 
-We plan to move back to a "traditional" dotted version number scheme with real releases ASAP. 
-Phil notes "There are some bugs that need fixing and we have not implemented all the things that we have planned. We should continue to work toward those goals.":http://music.columbia.edu/pipermail/portaudio/2014-February/015720.html  However that should not prevent us for moving from date-stamped snapshots to numbered releases.
+We will move to a "traditional" dotted version number scheme with real releases. Phil notes that "there are some bugs that need fixing and we have not implemented all the things that we have planned. We should continue to work toward those goals.":http://music.columbia.edu/pipermail/portaudio/2014-February/015720.html  However that should not prevent us for moving from date-stamped snapshots to numbered releases.
 
 There are at least two important ML threads on this topic:
 
-"New stable release? (Jan-Feb 2014)": http://music.columbia.edu/pipermail/portaudio/2014-January/015570.html
+"New stable release? (Jan-Feb 2014)":http://music.columbia.edu/pipermail/portaudio/2014-January/015570.html
 
-"trying to create Assembla merge request (Feb 2014)": http://music.columbia.edu/pipermail/portaudio/2014-February/015824.html
+"trying to create Assembla merge request (Feb 2014)":http://music.columbia.edu/pipermail/portaudio/2014-February/015824.html
 
 
 h2. Existing V19 version interfaces
 
-The public "official" PA V19 source version numbering is based on the timestamp of the stable or nightly tarball, e.g. pa_stable_v19_20140130.tgz
+The current public "official" PA V19 source version numbering is based on the timestamp of the stable or nightly tarball, e.g. pa_stable_v19_20140130.tgz
 
-The V19 API provides the following two functions to query the API version (see "portaudio.h":http://portaudio.com/docs/v19-doxydocs/portaudio_8h.html, originally added via "this proposal":http://www.portaudio.com/docs/proposals/018-VersionInformationInterface.html):
+V19 API provides the following two functions to query the API version (see "portaudio.h":http://portaudio.com/docs/v19-doxydocs/portaudio_8h.html, originally added via "this proposal":http://www.portaudio.com/docs/proposals/018-VersionInformationInterface.html):
 
 <pre><code>
 int 	Pa_GetVersion (void)
@@ -29,7 +28,7 @@ const char * Pa_GetVersionText (void)
 
 Note: Pa_GetVersion has so far always returned 1899 and is hence not very useful. The content of Pa_GetVersionText() is not strictly specified and could be changed or improved.
 
-Some PA structs have a structVersion field. These structVersion fields have not been consistently updated when structs were modified -- therefore they are not a very reliably mechanism.
+Some PA structs have a _structVersion_ field. These structVersion fields have not been consistently updated when structs were modified -- therefore they are not a very reliably mechanism.
 
 The following structs contain structVersion fields:
 
@@ -48,6 +47,8 @@ Host-API specific data structures may also have some kind of versioning field. e
 "PaAsioStreamInfo":http://portaudio.com/docs/v19-doxydocs/structPaAsioStreamInfo.html
 
 TODO: review other host-API specific structs.
+
+Removal of struct version fields is covered in issue #172.
 
 
 h2. Requirements (in no particular order)
