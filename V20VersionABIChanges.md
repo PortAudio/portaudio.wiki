@@ -131,25 +131,25 @@ Allows conditional compilation of client code so that it uses PA features only i
 More discussion here in ticket #173
 
  
-h3. availability of SVN version number at runtime/ in compiled library
+h3. SVN version number should be queryable at runtime
 
 Assists with PA developers debugging.
 
 Alan notes: "A date tag is OK, but it is a problem  that the svn version is not also available in the compiled library, and this discussion has already taken place, but without resolution.  I would like to see it always there as the master record of the code.": http://music.columbia.edu/pipermail/portaudio/2014-February/015728.html
 
 
-h3. releases should have SVN revision numbers associated with them and be tagged in the repository
+h3. Releases should have SVN revision numbers associated with them and be tagged in the repository
 
 A requirement on the release process (possibly already in place)
 
 
-h2. Misc Considerations
+h2. Policy Considerations
 
-We need to establish a revision controlled document that describes ABI changes when they are made (ABICHANGES.txt ?)
+We need to establish a revision controlled document that documents ABI changes when they are made (ABICHANGES.txt ?)
 
 We need a policy about when ABI changes will be made (major/minor version number increments)
 
-We need a clear version migration path. At what point do we call this V20 (when the ABI breaks?).
+We need a clear version migration path. At what point do we call this V20 (probably when the ABI breaks, see below).
 
 
 h2. Decisions that have already been made
@@ -157,7 +157,7 @@ h2. Decisions that have already been made
 As soon as we change the ABI we bump the major version number to 20. We won't be supporting v19 after that.
 
 
-h2. Proposals
+h2. Proposals (Unconfirmed)
 
 h3. V19 to V20 transition
 
@@ -172,11 +172,40 @@ We will make a branch for maintaining V19, but we don't have any plans to suppor
 
 h3. Version number scheme
 
-Phil's proposal:
-http://music.columbia.edu/pipermail/portaudio/2014-February/015720.html
+Phil's proposal:http://music.columbia.edu/pipermail/portaudio/2014-February/015720.html
 
-Alan's summary of the Linux version number landscape *very important information*, also one of the nice concluding emails in that thread:
+<pre><code>
+I think we should use a common version number scheme based on major, 
+minor and revision numbering.
+
+Major is bumped when the API changes or significant features are added.
+Minor is bumped when lots of changes are made.
+Revision is bumped when only minor changes are made.
+
+We could label the releases as follow:
+
+V19.0.0 - 12/7/2007, first release with V19 API so we bump "major"
+V19.1.0 - 3/26/2011
+V19.1.1 - 11/21/2011
+V19.2.0 - 1/30/2014, our most recent "snapshot"
+
+The V19 release that has all the bugs fixed might be something like 
+V19.7.3. If we later find and fix a bug then we can put out V19.7.4.
+
+When do we "release" code? I think we should release when we have a 
+stable version that is better than the last stable version. We cannot 
+wait for perfect code because it will never happen.
+
+Are you OK with this compound version number?
+
+#define VERSION ((MAJOR<<16) + (MINOR<<8) + REVISION)
+<code/><pre/>
+
+
+Alan's summary of the Linux version number landscape *very important information*, also one of the summing-up emails in that thread:
 http://music.columbia.edu/pipermail/portaudio/2014-February/015728.html
+
+We need to decide exactly what policy we adopt.
 
 
 h3. Version number API
