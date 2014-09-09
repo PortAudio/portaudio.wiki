@@ -107,6 +107,7 @@ h3. Compile-time macros for testing the version number
 
 Allows conditional compilation of client code so that it uses PA features only if they are available and/or allows conditional compilation of clients against multiple incompatible PA APIs.
 
+"Users should be able to use Pa_GetVersion() or Pa_GetVersionInfo() to determine the ABI (i.e. it should be usable in place of the old buggy struct version fields."
  
 h3. availability of SVN version number at runtime/ in compiled library
 
@@ -162,6 +163,32 @@ Retain Pa_GetVersion() as a minimal single version number API. Don't deprecate i
 
 Add new API in V20.
 
+"Back in 2008 Ross proposed":http://music.columbia.edu/pipermail/portaudio/2008-February/008347.html
+
+<pre><code>
+PaVersionInfo{
+    int majorVersion;
+    int minorVersion;
+    int buildNumber;
+    int svnRevision;
+    const char *versionText;
+};
+
+const PaVersionInfo* Pa_GetVersionInfo();
+</code></pre>
+
+We need to keep Pa_GetVersion() to have a single number for comparison, and also because it's the only way to version the PaVersionInfo struct.
+
+
+h3. Have only a single ABI version, not per-struct version info.
+
+Remove version numbers from structs:
+https://www.assembla.com/spaces/portaudio/tickets/172
+
+The proposal is not to add struct length fields, but I think this needs to at least be considered -- RB
+
+bq. "I can see the value in having struct sizes too. Should we consider that? The main down side I see is that it will force *everyone* to update their code, for the benefit of us /maybe/ adding fields to the end. It kind of gives us two revision mechanisms: (1) increase struct length to add optional fields, (2) bump major version number to break ABI any way we like (also supports adding fields if clients know about the ABI changes). Do we need 2 mechanisms?"
+
 
 h2. Alternatives not taken
 
@@ -187,6 +214,17 @@ Phil proposed these steps:
 #4 Create a stable snapshot of "V20.0.x". 
 
 (Alternatively we could add the version number changes, then do one last V19 release.)
+
+h3. The repo needs to be structured to support merge requests (remove redundant/old top level repos).
+
+We have 3 projects in one.
+
+<https://www.assembla.com/code/portaudio/subversion/nodes>
+
+I guess we should have had a trunk and branches at the root and put our projects under trunk.
+
+Not sure what to do about that. I tried the suggested workaround and it seems to work but is clunky. Maybe some svn moves...
+
 
 
 h2. References
