@@ -1,6 +1,6 @@
 *DRAFT WORK IN PROGRESS*
 
-This page is about changes to the version API. We are in the process of revising this API for PAV20. See the References section at the end for links to mailing list discussions and tickets.
+This page is about changes to the version API. We are in the process of revising this API for PA V20. See the References section at the end for links to mailing list discussions and tickets.
 
 h2. Existing V19 version interfaces
 
@@ -31,7 +31,7 @@ These structs don't:
 
 Host-API specific data structures may also have some kind of versioning field. e.g PaAsioStreamInfo has a _size_ field rather than a _structVersion_ field:
 
-PaAsioStreamInfo:http://portaudio.com/docs/v19-doxydocs/structPaAsioStreamInfo.html
+"PaAsioStreamInfo":http://portaudio.com/docs/v19-doxydocs/structPaAsioStreamInfo.html
 
 TODO: review other host-API specific structs.
 
