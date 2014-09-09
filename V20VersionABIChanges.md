@@ -53,14 +53,13 @@ Removal of struct version fields is covered in issue #172.
 
 h2. Requirements (in no particular order)
 
-The purpose of this section is to list requirements and uses for version API features. It is intended to be *exhaustive* so that we can assess interactions between requirements.
+This section lists requirements and uses-cases for version API features. It is intended to be *exhaustive* so that we can assess interactions between requirements. Some of these requirements need-not be addressed immediately.
 
 h3. A regular release schedule with actual releases (not just snapshots).
 
 "Graham Goode explains a number of points in this post":http://music.columbia.edu/pipermail/portaudio/2014-January/015588.html
 
-He writes:
-bq. "from a users perspective what I am trying to communicate is - with this snapshot release please use a release number and not just a snapshot-date. Make it an official release with a version number so there can be release announcements and so that we can reference a defined PortAudio release in our release notes as well."
+He writes: "from a users perspective what I am trying to communicate is - with this snapshot release please use a release number and not just a snapshot-date. Make it an official release with a version number so there can be release announcements and so that we can reference a defined PortAudio release in our release notes as well."
 
 The main points are:
 * Having official release versions allows to formally state that things have been fixed (sends a clearer message about which version to use).
@@ -69,36 +68,55 @@ The main points are:
 * Announcing a release version would allow package managers of the various Linux Distributions to package the latest code.
 * Provide a framework for regular releases (e.g. bug fixes can be rolled into a minor release every 6 months, major release when things are 'complete'.)
 
-h3. We should use "19" to refer to the current API revision
+h3. Version numbers should be harmonised across all media
 
-"Phil starts the discussion about exactly how to number the current releases here": http://music.columbia.edu/pipermail/portaudio/2014-February/015720.html (this is also the beginning of the discussion about the actual version number format to use)
+The version number on the tarball should be the same as the one in the code.
 
+h3. Use "19" to refer to the current API revision (as of start 2014)
 
-h3. A sane version number format that we can use to refer to releases. e.g. "20.0.1"
-
-why? what is this used for?
-??? what reasons have people given for wanting this?
-
-It is desirable to also use this version number for code-based checks (compile time and runtime).
-
-We should probably also encode whether a tarball is an RC or a final release in this version number (or at least in the version info string).
+"Phil starts the discussion about exactly how to number the current releases here":http://music.columbia.edu/pipermail/portaudio/2014-February/015720.html (this is also the beginning of the discussion about the actual version number format to use)
 
 
+h3. Use sane version number format that we can use to refer to releases. 
+
+e.g. "20.0.1"
+
+It is desirable to also use this version number for code-based checks, i.e. _compile-time_ and _run-time_.
+
+Question: we could also encode whether a tarball is an RC or a final release in this version number (or at least in the version info string).
+
+
+h3. Have a single increasing number that can be used for comparisons in the code. 
+
+e.g. 20.0.1 might be encoded as 200001
 
 
 h3. An API for retrieving the version number of the current executing PortAudio
 
 Allows the user of a program to report running version for debugging [must-have]
 
-h3. Provide a policy and a run-time mechanism that allows the client program to determine API/ABI compatibility when loading a shared library [desirable?]
+This may take three forms, possibly only the first is critical
 
-E.g. allows the client program to fail if API/ABI version is not compatible. (this may simply mean matching ABI versions, or we may provide backward compatibility within a major version -- need to specify)
+* A single integer
+* A struct with the unpacked version fields
+* A string
 
-Answers question: can I use this shared library?
 
-h3. Provide a policy and a run-time mechanism that allows the client program to determine API/ABI availability when loading a shared library [desirable?]
+h3. Provide a policy and a run-time mechanism that allows the client program to determine API/ABI compatibility when loading a shared library
 
-Answers question: does this struct have the expected format? does it have an expected field? Considerations:
+Allow the client program to detect whether the API/ABI version is compatible at runtime. This may simply mean matching ABI versions, or we may provide backward compatibility within a major version. We need to specify what guarantees we make regarding API/ABI breakage. We could adopt the Linux model "as described by Alan here":http://music.columbia.edu/pipermail/portaudio/2014-February/015728.html
+
+Allows client code to answer the following question(s):
+* Can I use this version of the library?
+
+
+h3. Provide a policy and a run-time mechanism that allows the client program to determine API/ABI availability when loading a shared library
+
+Answers questions: 
+* does this struct have the expected format? 
+* does it have an expected field? 
+
+Considerations:
  * function signatures (number and types of params and return values)
  * layout of structs
  * availability of fields in structs
@@ -109,6 +127,9 @@ h3. Compile-time macros for testing the version number
 Allows conditional compilation of client code so that it uses PA features only if they are available and/or allows conditional compilation of clients against multiple incompatible PA APIs.
 
 "Users should be able to use Pa_GetVersion() or Pa_GetVersionInfo() to determine the ABI (i.e. it should be usable in place of the old buggy struct version fields."
+
+More discussion here in ticket #173
+
  
 h3. availability of SVN version number at runtime/ in compiled library
 
@@ -117,9 +138,9 @@ Assists with PA developers debugging.
 Alan notes: "A date tag is OK, but it is a problem  that the svn version is not also available in the compiled library, and this discussion has already taken place, but without resolution.  I would like to see it always there as the master record of the code.": http://music.columbia.edu/pipermail/portaudio/2014-February/015728.html
 
 
-
-
 h3. releases should have SVN revision numbers associated with them and be tagged in the repository
+
+A requirement on the release process (possibly already in place)
 
 
 h2. Misc Considerations
