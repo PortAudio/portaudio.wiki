@@ -1,6 +1,6 @@
 *DRAFT WORK IN PROGRESS*
 
-This page collects all information and decisions about changes to the version API that we are in the process of making for PA 20. See the References section at the end for links to mailing list discussions and tickets.
+This page is about changes to the version API. We are in the process of adding/updating this API for PAV20. See the References section at the end for links to mailing list discussions and tickets.
 
 h2. Requirements (in no particular order)
 
