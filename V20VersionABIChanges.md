@@ -4,7 +4,7 @@ This page is about changes to the version API. We are in the process of adding/u
 
 h2. Existing V19 version interfaces
 
-The public "official" PA V19 source version numbering has to date been based on the timestamp of the stable or nightly tarball.
+The public "official" PA V19 source version numbering is based on the timestamp of the stable or nightly tarball, e.g. pa_stable_v19_20140130.tgz
 
 The V19 API provides the following two functions to query the API version (see "portaudio.h":http://portaudio.com/docs/v19-doxydocs/portaudio_8h.html, originally added via "this proposal":http://www.portaudio.com/docs/proposals/018-VersionInformationInterface.html):
 
@@ -34,7 +34,7 @@ h2. Requirements (in no particular order)
 The purpose of this section is to list requirements and uses for version API features. It is intended to be *exhaustive* so that we can assess interactions between requirements.
 
 
-* A sane version number system that we can use to refer to releases. e.g. "20.0.1"
+h3. A sane version number system that we can use to refer to releases. e.g. "20.0.1"
 
 why? what is this used for?
 ??? what reasons have people given for wanting this?
@@ -42,7 +42,7 @@ why? what is this used for?
 It is desirable to also use this version number for code-based checks (compile time and runtime).
 
 
-* An API for retrieving the version number of the current executing PortAudio
+h3. An API for retrieving the version number of the current executing PortAudio
 
 Allows the user of a program to report running version for debugging [must-have]
 
@@ -52,7 +52,7 @@ E.g. allows the client program to fail if API/ABI version is not compatible. (th
 
 Answers question: can I use this shared library?
 
-* Provide a policy and a run-time mechanism that allows the client program to determine API/ABI availability when loading a shared library [desirable?]
+h3. Provide a policy and a run-time mechanism that allows the client program to determine API/ABI availability when loading a shared library [desirable?]
 
 Answers question: does this struct have the expected format? does it have an expected field? Considerations:
  * function signatures (number and types of params and return values)
@@ -60,12 +60,12 @@ Answers question: does this struct have the expected format? does it have an exp
  * availability of fields in structs
 
 
-* Compile-time macros for testing the version number
+h3. Compile-time macros for testing the version number
 
 Allows conditional compilation of client code so that it uses PA features only if they are available and/or allows conditional compilation of clients against multiple incompatible PA APIs.
 
  
-* ability to print SVN version number at runtime
+h3. ability to print SVN version number at runtime
 
 Assists with debugging.
 
