@@ -9,7 +9,7 @@ h2. Creating a Branch
 
 For efficiency sake, create the branch in the SVN repository then checkout a working copy of your branch. This will create a copy of the trunk that is mostly just softlinks on the server.
 
-First find a name that has not already been taken. You can see a list of [[url:https://www.assembla.com/code/portaudio/subversion/nodes|existing branches here.]] Look in "portaudio/branches".
+First find a name that has not already been taken. You can see a list of [[url:https://www.assembla.com/code/portaudio/subversion/nodes/1934/portaudio/branches|existing branches here.]] Look in "portaudio/branches".
 
 I suggest putting your initials in the branch name to avoid collisions. (Or should we use personal folders?) Suppose your initials are azx and you want to create a branch called "azx_fix_underflow". Enter:
 
