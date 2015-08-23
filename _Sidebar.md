@@ -6,6 +6,7 @@
 * [[DeveloperGuidelines]]
   * [[RulesForGitCommitters]]
   * [[HowToUseCodeReview]]
+  * [[ImplementationStyleGuidelines]]
 * [[TestPlan]]
 * [[TestStatus]]
 * [[Platforms]]
