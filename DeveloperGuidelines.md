@@ -40,4 +40,4 @@ We used to have a guideline to use doxygen @todo tags in the code. Don't do that
 h2. Don't forget the style guide
 
 There are PortAudio coding style guidelines, they live here:
-[[url:http://www.portaudio.com/docs/proposals/014-StyleGuide.html]]
+[[ImplementationStyleGuidelines| Implementation Style Guidelines]]
