@@ -92,4 +92,10 @@ At a minimum, each source and header file should contain a doxygen @file@ doc co
  @brief Buffer Processor implementation.
 */</code></pre>
 
+Note that these requirements can be checked by running the @doc/utils/checkfiledocs.py@ script as follows:
+<pre><code>$ cd doc/utils
+$ python checkfiledocs.py</code></pre>
+
+It will print a list of all violations.
+
 Functions and structures intended for use by other modules should contain doxygen doc strings for each function and its parameters, and for each structure and its members. For an example, see @src/common/pa_ringbuffer.h@.
