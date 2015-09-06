@@ -7,7 +7,7 @@ An important aspect of distributed development is having everyone know what ever
  * [[url:http://www.portaudio.com/docs/v19-doxydocs/| Doxygen generated documentation]]
  * [[url:http://www.portaudio.com/contacts.html| The portaudio mailing list]] for discussions between developers and users.
  * [[url:http://www.assembla.com/spaces/portaudio/wiki| The PortAudio wiki]]
- * [[url:http://www.portaudio.com/docs/proposals/index.html| Change proposals]] - more formalised documents for API changes.
+ * [[url:http://www.portaudio.com/docs/proposals/index.html| Change proposals]] - more formalised documents for API changes (most recently used for the V19 API update).
 
 
 h2. Add all future tasks to the ticket system
