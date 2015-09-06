@@ -31,6 +31,8 @@ else
 <pre><code>/* this comment is OK */
 // this comment is NOT OK</code></pre>
 
+If the style is not specified here, when in doubt, follow the conventions of the surrounding code.
+
 h2. Tools for checking code compliance to style guidelines
 
 "AStyle":http://astyle.sourceforge.net <"http://astyle.sourceforge.net":http://astyle.sourceforge.net> has been proposed as helpful tool for cleaning code, however we don't intend to use it on an ongoing basis. It is expected that contributors of each implementation will take responsibility for keeping their code clean.
