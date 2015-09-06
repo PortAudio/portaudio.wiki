@@ -82,3 +82,14 @@ Two utilities for debug messages are provided:
  * The PA_DEBUG macro defined in @pa_debugprint.h@ provides a simple way to print debug messages to stderr. In order to enable this feature, PortAudio should be built with @PA_ENABLE_DEBUG_OUTPUT@ defined (passing the @--enable-debug-output@ flag to the configure script or setting it in the "Preprocessor definitions"). Due to real-time performance issues, @PA_DEBUG@ may not be suitable for use within the PortAudio processing callback, or in other threads.
  * When real-time event tracing is required it is best to use the facility provided in @pa_trace.h@. In order to enabled this feature, @PA_TRACE_REALTIME_EVENTS@ should be set to 1 in the file @pa_trace.h@ when building PortAudio. If @PA_LOG_API_CALLS@ is defined, all calls to the public PortAudio API will be logged to stderr along with parameters and return values.
 
+h2. Doxygen doc comments
+
+At a minimum, each source and header file should contain a doxygen @file@ doc comment with a @brief@ description and an @in_group@ specification. For example:
+
+<pre><code>/** @file
+ @ingroup common_src
+
+ @brief Buffer Processor implementation.
+*/</code></pre>
+
+Functions and structures intended for use by other modules should contain doxygen doc strings for each function and its parameters, and for each structure and its members. For an example, see @src/common/pa_ringbuffer.h@.
