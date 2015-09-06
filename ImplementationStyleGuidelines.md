@@ -30,6 +30,12 @@ else
  * C-Style comments should be used:
 <pre><code>/* this comment is OK */
 // this comment is NOT OK</code></pre>
+* Multi-line comments should match this format:
+<pre><code>/* In multi-line comments, the first line of text
+ * should be on the same line as the opening *
+ * The left margin should be vertically aligned with
+ * one space between the * and the text.
+ */</code></pre>
 
 If the style is not specified here, when in doubt, follow the conventions of the surrounding code.
 
