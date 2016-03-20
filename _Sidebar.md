@@ -10,6 +10,7 @@
 * [[TestPlan]]
 * [[TestStatus]]
 * [[Platforms]]
+  * [[Platforms_RaspberryPi]]
   * [[Platforms_BeagleBoard]]
 * [[MilestonesAndTickets]]
 * [[AboutListReviewTickets]]
