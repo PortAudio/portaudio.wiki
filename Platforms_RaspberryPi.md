@@ -23,3 +23,6 @@ You can execute some examples in the bin folder:
 <pre><code>bin/pa_devs
 bin/paex_size
 </code></pre>
+
+Note that the default latency may be too low.
+[[url:https://www.assembla.com/spaces/portaudio/tickets/246]]
