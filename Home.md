@@ -12,7 +12,7 @@ h2. Links for everyone
 
 * [[WhatIsntInTheWiki| Links to PortAudio content outside the Wiki]]
 
-* [[UsingThePortAudioSvnRepository| Using the PortAudio SVN Repository]]
+* [[UsingTheGitRepository| Using the PortAudio Git Repository]]
 
 * [[url:http://portaudio.com/docs/v19-doxydocs/tutorial_start.html| Tutorial]] (now hosted in the main documentation) *<== How to compile and call PortAudio*
 
