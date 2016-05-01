@@ -2,6 +2,9 @@ h1. Using Git with PortAudio
 
 There are brief instructions for using Git. Git is extremely powerful so it is worth learning more about Git.
 
+* [[url:https://www.atlassian.com/git/tutorials/|Atlassion Git Tutorial]]
+* [[url:https://try.github.io/levels/1/challenges/1|Interactive Git Tutorial on GitHub]]
+
 h2. Checking Out the Git Repo
 
 Visit [[url:https://www.assembla.com/spaces/portaudio/git/source|this page]] to get the URL for cloning the repo. For example, to clone using HTTP:
@@ -42,3 +45,5 @@ Now you can push your "testlatency" branch to Assembla.
 </code></pre>
 
 Now go to Assembla and create a Merge Request for your branch into master.
+
+
