@@ -11,6 +11,7 @@
 * [[TestPlan]]
 * [[TestStatus]]
 * [[Platforms]]
+  * [[Platforms_Mac_OS_X]]
   * [[Platforms_RaspberryPi]]
   * [[Platforms_BeagleBoard]]
 * [[MilestonesAndTickets]]
