@@ -1,3 +1,7 @@
+h1. The SVN repo is FROZEN! Use Git Instead.
+
+We migrated the repo from SVN to Git on 5/1/2016.
+
 h1. Using the PortAudio SVN repository
 
 Subversion (SVN) is the version control system which developers use to share the PortAudio source code. You can browse the SVN repository by clicking the Browse Source/SVN tab at the top of this page.
