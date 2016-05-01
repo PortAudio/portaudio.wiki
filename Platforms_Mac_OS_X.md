@@ -21,13 +21,15 @@ Add PortAudio Source Code
 # repeat for "portaudio/src/os/unix"
 # repeat for "portaudio/includes"
 
+You will need to delete the reference to "coreaudio/pa_mac_core_old.c" because it has some duplicate symbol names.
+
 Now use the same procedure to add an example program, eg. "portaudio/examples/paex_sine.c".
 
 If you tried to build and run that program now you would probably get an error like:  "Error: No default output device."
 
 So we need to define some preprocessor variables:
-# click on projcet
+# click on project
 # click on "Build Settings"
-# scroll down to "Apple LLVM 7.1 Preprocessing"
+# scroll down to "Apple LLVM # Preprocessing"
 # Add PA_USE_COREAUDIO=1 to both the Debug and Release Preprocessor Macros
 
