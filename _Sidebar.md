@@ -2,6 +2,7 @@
 
 * [[Home]]
 * [[WhatIsntInTheWiki]]
+* [[UsingTheGitRepository]]
 * [[TasksForNewContributors]]
 * [[DeveloperGuidelines]]
   * [[RulesForGitCommitters]]
