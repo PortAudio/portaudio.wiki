@@ -31,7 +31,7 @@ You can stage these changes and make them ready to be committed. You can either 
 <pre><code>git add .
 </code></pre>
 
-Not commit the changes to your local repository.
+Now commit the changes to your local repository.
 
 <pre><code>git commit
 git diff HEAD^
