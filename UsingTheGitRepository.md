@@ -1,6 +1,6 @@
 h1. Using Git with PortAudio
 
-There are brief instructions for using Git. Git is extremely powerful so it is worth learning more about Git.
+This page has brief instructions for using Git. Git is extremely powerful so it is worth learning more about Git.
 
 * [[url:https://www.atlassian.com/git/tutorials/|Atlassion Git Tutorial]]
 * [[url:https://try.github.io/levels/1/challenges/1|Interactive Git Tutorial on GitHub]]
@@ -14,13 +14,18 @@ Visit [[url:https://www.assembla.com/spaces/portaudio/git/source|this page]] to 
 
 h2. Making a Change
 
-Before making a change, you should start a new branch. For example, to start a branch named "testchannels", enter:
+Before making a change, you should start a new branch. You should never work in the master branch. If you are working on fixing a ticketed bug, eg. #123,  you could name the branch ticket_123. To start a branch named "ticket_123", enter:
 
 <pre><code>cd portaudio
-git checkout -b testchannels
+git checkout -b ticket_123
 </code></pre>
 
-Make changes to the code. Now to see what is changed enter:
+You can see a list of current branches:
+
+<pre><code>git branch
+</code></pre>
+
+Make changes to the code using four favorite text editor or IDE. Now to see what is changed enter:
 
 <pre><code>git status
 git diff
@@ -29,6 +34,7 @@ git diff
 You can stage these changes and make them ready to be committed. You can either add individual files by filename or by folder. Or add everything:
 
 <pre><code>git add .
+git status
 </code></pre>
 
 Now commit the changes to your local repository.
@@ -39,11 +45,35 @@ git diff HEAD^
 
 You will be asked to enter a change log. Please put a summary on the first line. Then leave a blank line. Then add more text.
 
-Now you can push your "testlatency" branch to Assembla.
+Now you can push your "ticket_123" branch to Assembla.
 
-<pre><code>git push origin testlatency
+<pre><code>git push origin ticket_123
 </code></pre>
 
-Now go to Assembla and create a Merge Request for your branch into master.
+h2. Creating a Merge Request
 
+Now go to Assembla and create a Merge Request for your branch into master. On this page:
+
+[[url:https://www.assembla.com/spaces/portaudio/git/source]]
+
+click on a "New Merge Request" near the top right of the page.
+Then select your branch, eg. "ticket_123" as the "From" branch and "master as the "To" branch.
+You will see a button appear to "Create a Merge Request".
+
+h2. Modifying a Merge Request
+
+If your request is approved then you can merge it. But you may need to make a change to Merge Request. Go back to the same branch:
+
+<pre><code>git checkout ticket_123
+</code></pre>
+
+Edit the files as needed. Then add and make a new commit. (Do not amend the old commit.)
+
+<pre><code>git status
+git add .
+git commit
+git push origin ticket_123
+</code></pre>
+
+Your latest change will be a new "changeset" or "version" in the same Merge Request.
 
