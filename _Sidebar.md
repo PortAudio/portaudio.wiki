@@ -38,3 +38,4 @@
 * [[V20VersionABIChanges]]
 * [[Administration_Log]]
   * [[20160501_Migrate_SVN_To_Git]]
+* [[HotPlug]]
