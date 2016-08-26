@@ -23,7 +23,7 @@ The current hotplug API is listed below in full (this was derived from a diff of
  Pa_Initialize().
 ```
 
-A new `Pa_UpdateAvailableDeviceList()` function is added (could be called `Pa_RefreshDeviceList()`):
+A new `Pa_UpdateAvailableDeviceList()` function is added (could be renamed `Pa_RefreshDeviceList()`):
 
 ```
 /** Update the list of available devices to match currently available hardware devices.
