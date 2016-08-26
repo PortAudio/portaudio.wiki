@@ -4,7 +4,7 @@ The feature is discussed in ticket #11:
 [https://app.assembla.com/spaces/portaudio/tickets/11-add-callback-api-for-detecting-connection-removal-of-devices/details](https://app.assembla.com/spaces/portaudio/tickets/11-add-callback-api-for-detecting-connection-removal-of-devices/details)
 
 The feature has a work-in-progress implementation on the hotplug branch in SVN:
-[https://app.assembla.com/spaces/portaudio/subversion/source/HEAD/portaudio/branches/hotplug](https://app.assembla.com/spaces/portaudio/subversion/source/HEAD/portaudio/branches/hotplug)
+[https://app.assembla.com/spaces/portaudio/subversion/source/HEAD/portaudio/branches/hotplug](https://app.assembla.com/spaces/portaudio/subversion/source/HEAD/portaudio/branches/hotplug) There is an annotated version of the SVN log for the hot-plug branch here: [HotPlug_SVN_Log](https://app.assembla.com/spaces/portaudio/wiki/HotPlug_SVN_Log).
 
 Current API, from hotplug branch
 ------------------------------------------------
@@ -88,7 +88,13 @@ This is the interface that each host API implementation must implement in order 
 
 ### Summary of code in the hotplug branch
 
+* `portaudio.h` new API
+* `pa_hostapi.h` internal rescan interface
 * `pa_front.c` implements the 2-phase device list refresh
 * `pa_win_ds.c` has a (presumably working) device refresh implementation for DirectSound
-* `pa_win_hotplug.c` implements device insertion/removal notifications for Windows. Includes a device cache to track which devices are currently connected (@Robert: not exactly sure why this cache is needed?)
+* `pa_win_hotplug.c` implements device insertion/removal notifications for Windows using `RegisterDeviceNotificationW` `DEVICE_NOTIFY_ALL_INTERFACE_CLASSES` API. Includes a device cache to track which devices are currently connected (@Robert: not exactly sure why this cache is needed?)
 * `patest_update_available_device_list.c` is a simple test of the hotplug API that displays device insertion/removal events, rescans devices, and lists them.
+
+Other files with minor changes 
+* `portaudio.def` export new API symbols
+* `pa_win_wmme.c` zero function ptrs for no-op device refresh
