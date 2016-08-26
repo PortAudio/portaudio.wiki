@@ -96,5 +96,6 @@ This is the interface that each host API implementation must implement in order 
 * `patest_update_available_device_list.c` is a simple test of the hotplug API that displays device insertion/removal events, rescans devices, and lists them.
 
 Other files with minor changes 
+
 * `portaudio.def` export new API symbols
 * `pa_win_wmme.c` zero function ptrs for no-op device refresh
