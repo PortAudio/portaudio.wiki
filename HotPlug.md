@@ -9,8 +9,7 @@ The feature has a work-in-progress implementation on the hotplug branch in SVN:
 Current API, from hotplug branch
 ------------------------------------------------
 
-Public API
-................
+### Public API
 
 The public hotplug API is listed below in full (this was derived from a diff of `portaudio.h` in the hotplug branch.
 
@@ -51,10 +50,9 @@ typedef void PaDevicesChangedCallback( void *userData );
 PaError Pa_SetDevicesChangedCallback( void *userData, PaDevicesChangedCallback* devicesChangedCallback ); 
 ```
 
-Internal Host API Interface
-.......................................
+### Internal Host API Interface
 
-This is the interface that each host API implementation must implement in order to support hot-plug. Three methods are added to `PaUtilHostApiRepresentation` which is defined in `pa_hostapi.h`
+This is the interface that each host API implementation must implement in order to support hot-plug. Three methods are added to `PaUtilHostApiRepresentation` which is defined in `pa_hostapi.h`. The interface involves 3 methods: `ScanDeviceInfos`, `CommitDeviceInfos`, `DisposeDeviceInfos`. `pa_front.c` calls these methods to update the device list using a two-phase approach. It first rescans all of the host APIs, if this succeeds then it calls CommitDeviceInfos to "install" the new device infos.
 
 ```
    /**
