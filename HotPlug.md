@@ -86,3 +86,9 @@ This is the interface that each host API implementation must implement in order 
     PaError (*DisposeDeviceInfos)( struct PaUtilHostApiRepresentation *hostApi, void *scanResults, int deviceCount );
 ```
 
+### Summary of code in the hotplug branch
+
+* `pa_front.c` implements the 2-phase device list refresh
+* `pa_win_ds.c` has a (presumably working) device refresh implementation for DirectSound
+* `pa_win_hotplug.c` implements device insertion/removal notifications for Windows. Includes a device cache to track which devices are currently connected (@Robert: not exactly sure why this cache is needed?)
+* `patest_update_available_device_list.c` is a simple test of the hotplug API that displays device insertion/removal events, rescans devices, and lists them.
