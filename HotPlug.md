@@ -99,3 +99,11 @@ Other files with minor changes
 
 * `portaudio.def` export new API symbols
 * `pa_win_wmme.c` zero function ptrs for no-op device refresh
+
+
+
+Random Notes
+----------------------
+
+Robert says that WASAPI has its notification mechanism for insertion/removal of WASAPI endpoints (this might be needed for e.g. virtual endpoints which would no show up as devices). Maybe we need to support multiple notifications per platform?
+
