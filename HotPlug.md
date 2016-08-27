@@ -32,7 +32,7 @@ Unclear:
 * There may be scope for a notification race around Pa_Initialize. Possibly allow for setting the connection notification callback prior to calling Pa_Initialize
 
 
-Current API, from hotplug branch
+Current API, From Hotplug Branch
 ------------------------------------------------
 
 ### Public API
@@ -112,7 +112,7 @@ This is the interface that each host API implementation must implement in order 
     PaError (*DisposeDeviceInfos)( struct PaUtilHostApiRepresentation *hostApi, void *scanResults, int deviceCount );
 ```
 
-### Summary of code in the hotplug branch
+### Summary Source Changes in Hotplug Branch
 
 * `portaudio.h` new API
 * `pa_hostapi.h` internal rescan interface
@@ -128,15 +128,20 @@ Other files with minor changes
 
 
 
-Proposed Changes/Additions to hotplug Branch (Updated August 27 2016)
+Proposed Changes/Additions to Hotplug Branch
 -----------------
 
-### Add a “connectionId” field to PaDeviceInfo. 
+(Updated August 27, 2016)
+
+### Add “connectionId” Field to PaDeviceInfo. 
 
 A “connection id” is an integer id that uniquely identifies a device, so long as the device is plugged in and PortAudio is initialized. Its purpose is to identify (correlate) devices across calls to Pa_UpdateAvailableDeviceList().
 
 ```
+typedef struct {
+...
     unsigned long connectionId;
+} PaDeviceInfo;
 ```
 
 connectionIds are unique and not reused (until PA is terminated). Disconnecting and reconnecting a device results in a new connectionId. If a device is not disconnected, it should retain the same connectionId across calls to Pa_UpdateAvailableDeviceList(). There may be corner-cases where there is no programmatic way to implement this behavior -- we will have to finish the implementations to learn this.
@@ -175,7 +180,7 @@ Sqweek raised the issue of “Default output device” transparently switching b
 Rejected Options
 -------------------------
 
-### Rejected alternatives to connectionIds:
+### Rejected Alternatives to connectionId
 
 * Monotonic device list (devices are added, but never removed)
 * Use device name (not unique enough for “5 duplicate headsets” use-case)
@@ -184,10 +189,10 @@ Rejected Options
 
 ---
 
-Related Features That Will Not Be Implemented As Part of Hot Plug
+Related Features That Will Not Be Implemented As Part of HotPlug
 -----------------------------------------------------------
 
-### Add Persistent device identifiers to PaDeviceInfo
+### Add Persistent Device Identifiers to PaDeviceInfo
 (“Persistent” here means across Pa_Initailize()/Pa_Terminate(), across application invocations, and/or across reboots).
 Possibly add two opaque string fields to PaDeviceInfo:
 
@@ -198,7 +203,7 @@ When combined with the host API ID, the persistentDeviceDescriptor  and deviceCo
 
 Although it is not proposed to implement this feature in the public API, similar mechanisms may be needed internally to ensure that session ids for existing devices are stable -- especially when multiple devices with the same name are present.
 
-### Select which Host APIs to Initialize, allow Initializing/Terminating particular host APIs while PA is running.
+### Select Which Host APIs to Initialize, Allow Initializing/Terminating Specific host APIs While PA is Running.
 
 The following ticket covers selecting which host API to initialize:
 [https://app.assembla.com/spaces/portaudio/tickets/10](https://app.assembla.com/spaces/portaudio/tickets/10)
