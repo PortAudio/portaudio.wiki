@@ -1,6 +1,6 @@
 HotPlug refers to the capability to detect newly connected devices once PortAudio is running, and also to gracefully deal with disconnected devices. We would like to add support for this to PortAudio. Some progress has already been made by David Stuart, Robert Bielik and Ross Bencina.
 
-The feature is discussed in ticket #11:
+The feature was originally discussed in ticket #11:
 [https://app.assembla.com/spaces/portaudio/tickets/11-add-callback-api-for-detecting-connection-removal-of-devices/details](https://app.assembla.com/spaces/portaudio/tickets/11-add-callback-api-for-detecting-connection-removal-of-devices/details)
 
 The feature has a work-in-progress implementation on the *hotplug* branch, now available in the git repo here:
