@@ -162,7 +162,7 @@ Open Questions
 
 ### Questions requiring discussion and decision
 
-After device list refresh, what happens to `PaDeviceInfo` structs that reference disconnected devices? Discuss, decide.
+After device list refresh, what happens to `PaDeviceInfo` struct pointers that reference disconnected devices? Proposal: they are freed and no longer valid. Discuss, decide.
 
 Review names for functions and fields. (Do this once we’re happy with the API). E.g. `Pa_UpdateAvailableDeviceList` → `Pa_UpdateDeviceList` or `Pa_RefreshDeviceList`. Defer this until we've stabilised the implementation.
 
