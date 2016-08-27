@@ -14,22 +14,22 @@ Key requirement: the new hotplug feature should be transparent to existing clien
 
 ### API Invariants
 
-Prior to calling Pa_UpdateAvailableDeviceList():
+Prior to calling `Pa_UpdateAvailableDeviceList()`:
 
-* There no observable changes are made to the PA device list.
-* Opening a disconnected device results in a "device unavailable" error
-* Opening the specified device actually opens that device (not some other device). i.e. not only is the PA device list stable, but the PA device indices should reliably map to unchanging native devices, even if native devices are connected and disconnected. [note: this may not be the case in some host APIs right now.]
+* There are no observable changes to the PA device list.
+* `Pa_OpenStream` on a disconnected device results in a "device unavailable" error
+* Opening the specified device actually opens that device (not some other device). i.e. not only is the PA device list stable, but the PA device indices reliably map to unchanging native devices, even if native devices are connected and disconnected. [note: this may not be the case in some host APIs right now.]
 
-During/after calling Pa_UpdateAvailableDeviceList():
+During/after calling `Pa_UpdateAvailableDeviceList()`:
 
-* Open streams are unaffected by hotplug. Audio is not interrupted (unless a device associated device with the stream is disconnected). Open stream handles remain valid and must be closed by the client.
-* The device list is updated with the currently connected devices (similar to calling Pa_Initialize())
-* No device notifications are dropped during refresh. (I.e. if devices are inserted/removed during refresh an additional notification may be received after Pa_UpdateAvailableDeviceList() returns).
-* (?) DeviceInfo pointers for disconnected devices become invalid 
+* Unrelated open streams are unaffected by device connection/disconnection. Audio is not interrupted (unless a device associated device with the stream is disconnected). In all cases, open stream handles remain valid and must be closed by the client.
+* The device list is updated with the currently connected devices (similar to calling `Pa_Initialize()`)
+* No device notifications are dropped during refresh. If devices are inserted/removed during refresh an additional notification may be received just before `Pa_UpdateAvailableDeviceList()` returns.
+* (?) `PaDeviceInfo` pointers for disconnected devices become invalid 
 
 Unclear:
 
-* There may be scope for a notification race around Pa_Initialize. Possibly allow for setting the connection notification callback prior to calling Pa_Initialize
+* There may be scope for a notification race around `Pa_Initialize`. Possibly allow for setting the connection notification callback prior to calling `Pa_Initialize`
 
 
 Current API, From Hotplug Branch
@@ -51,7 +51,7 @@ The public hotplug API is listed below in full (this was derived from a diff of 
  Pa_Initialize().
 ```
 
-A new `Pa_UpdateAvailableDeviceList()` function is added (could be renamed `Pa_RefreshDeviceList()`):
+A new `Pa_UpdateAvailableDeviceList()` function is added (could be renamed `Pa_RefreshDeviceList()` ?):
 
 ```
 /** Update the list of available devices to match currently available hardware devices.
@@ -78,7 +78,7 @@ PaError Pa_SetDevicesChangedCallback( void *userData, PaDevicesChangedCallback* 
 
 ### Internal Host API Interface
 
-This is the interface that each host API implementation must implement in order to support hot-plug. Three methods are added to `PaUtilHostApiRepresentation` which is defined in `pa_hostapi.h`. The interface involves 3 methods: `ScanDeviceInfos`, `CommitDeviceInfos`, `DisposeDeviceInfos`. `pa_front.c` calls these methods to update the device list using a two-phase approach. It first rescans all of the host APIs, if this succeeds then it calls CommitDeviceInfos to "install" the new device infos.
+This is the interface that each host API implementation must implement in order to support hot-plug. Three methods are added to `PaUtilHostApiRepresentation` defined in `pa_hostapi.h`. The interface involves 3 methods: `ScanDeviceInfos`, `CommitDeviceInfos`, `DisposeDeviceInfos`. `pa_front.c` calls these methods to update the device list using a two-phase approach. It first rescans all of the host APIs by calling `ScanDeviceInfos` on each host API, if this succeeds then `pa_front` calls `CommitDeviceInfos` to "install" the new device infos, on failure it calls `DisposeDeviceInfos`.
 
 ```
    /**
@@ -144,38 +144,37 @@ typedef struct {
 } PaDeviceInfo;
 ```
 
-connectionIds are unique and not reused (until PA is terminated). Disconnecting and reconnecting a device results in a new connectionId. If a device is not disconnected, it should retain the same connectionId across calls to Pa_UpdateAvailableDeviceList(). There may be corner-cases where there is no programmatic way to implement this behavior -- we will have to finish the implementations to learn this.
+`connectionId`s are unique and not reused (until PA is terminated). Disconnecting and reconnecting a device results in a new `connectionId` value. If a device is not disconnected, it should retain the same `connectionId` across calls to `Pa_UpdateAvailableDeviceList()`. There may be corner-cases where there is no programmatic way to implement this behavior -- we will have to finish the implementations to learn this.
 
-Use case: 5 duplicate USB microphones (all with the same name, indistinguishable except for their PA device index and connectionId), use connectionId to correlate individual devices across device list refresh. Disconnect one device, others retain their connectionIds. (Host API implementations will need to use low-level knowledge such as USB connection paths to implement this).
+Use case: 5 identical USB microphones (all with the same name, indistinguishable except for their PA device index and connection id), use `connectionId` to correlate individual devices across device list refresh. Disconnect one device, others retain their `connectionIds`. (Host API implementations will need to use low-level knowledge such as USB connection paths to implement this).
 
-N.B.: connectionId is considered orthogonal to the “persistent device identifiers” concept discussed below.
+N.B.: `connectionId` is considered orthogonal to the “persistent device identifiers” concept discussed below.
 
-Alternative names: monotonic device id, hotplug seed, device locator, insert id, session id
+Possible alternative names: monotonic device id, hotplug seed, device locator, insert id, session id, hotplug id
 
 ### Remove Error Return From CommitDeviceInfos/DisposeDeviceInfos Internal Interface.
 
-These internal functions should be coded in such a way that the never fail. Returning an error code probably doesn’t make sense.
+The `CommitDeviceInfos` and `DisposeDeviceInfosinternal` functions should be coded in such a way that the never fail. Therefore returning an error code probably doesn’t make sense (it would be like throwing an exception from a destructor).
 
 
 Open Questions
 -----------------
 
-Device disconnection may require async error reporting, or at least an async “error” state, which is not currently implemented. A Pa_GetStreamError() function could query why a stream failed (e.g. due to disconnection). This is bound up with adding an error state to the stream state machine. (Ross to move documentation for stream state machine into the main documentation.)
+Device disconnection may require async error reporting, or at least an “error” stream state, which is not currently implemented. A `Pa_GetStreamError()` function could query why a stream failed (e.g. due to disconnection). This is bound up with adding an error state to the stream state machine. (Ross to move documentation for stream state machine into the main documentation.)
 
-After device list refresh, what happens to PaDeviceInfo structs that reference disconnected devices?
+After device list refresh, what happens to `PaDeviceInfo` structs that reference disconnected devices?
 
-Review names for functions and fields. (Do this once we’re happy with the API). E.g. Pa_UpdateAvailableDeviceList → Pa_UpdateDeviceList or Pa_RefreshDeviceList.
+Review names for functions and fields. (Do this once we’re happy with the API). E.g. `Pa_UpdateAvailableDeviceList` → `Pa_UpdateDeviceList` or `Pa_RefreshDeviceList`.
 
-Evan proposed a Pa_GetDeviceError function to probe for whether a device is still connected (Returns PaNoError if the device appears healthy, or an error code if some kind of problem (such as disconnected state) is identified.). It’s unclear whether this is usefully implementable. To be explored. (Note that you can already track device insertion/removal events and call refresh if you want to know whether a device is still connected).
+Evan proposed a `Pa_GetDeviceError` function to probe for whether a device is still connected (Returns PaNoError if the device appears healthy, or an error code if some kind of problem, such as disconnected state, is identified.). It’s unclear whether this is implementable. To be explored. (Note that you can already track device insertion/removal notifications and call refresh if you want to know whether a device is still connected).
 
-Do we want a way to poll for device changes in addition to the callback? (Wouldn’t be hard to implement with a couple of atomic counters).
+Do we want a way to poll for device changes in addition to the callback? (This wouldn’t be hard to implement with a couple of atomic counters. Doesn't critically affect developing the hotplug implementation so leave it out for now.)
 
-Robert pointed out that WASAPI has its own notification mechanism  for insertion/removal of WASAPI endpoints (this might be needed for e.g. virtual endpoints which would no show up as devices).. Therefore we may need to support per-API notification engines. (Right now we assume there is only one per platform.) Not sure which other APIs have their notification mechanisms.
+Robert pointed out that WASAPI has its own notification mechanism  for insertion/removal of WASAPI endpoints (this might be needed for e.g. virtual endpoints which would no show up as devices).. Therefore we may need to support per-API notification engines. Right now we assume there is only one per platform. Not sure which other APIs have their own notification mechanisms.
 
-Evan proposed having an API to map between device indexes and connectionIds. Although this is possible, it could be implemented by the client as a simple search over device info structures (PA would have to implement it that way). This could be added later, and doesn’t seem worth adding until connectionId API has been implemented/proven.
+Evan proposed having an API to map between device indexes and connection ids. Although this is possible, it could be implemented by the client as a simple search over device info structures (PA would probably implement it that way internally). This could be added later, and doesn’t seem worth adding until connection id API has been implemented/proven.
 
-Sqweek raised the issue of “Default output device” transparently switching between headphone and speakers when headphones are plugged in. It’s not entirely clear whether this conflicts with our goal of hotplug not messing with open streams. Ross thinks this is a detail for individual host APIs to deal with.
-
+Sqweek raised the issue of “Default output device” transparently switching between headphone and speakers when headphones are plugged in. It’s not clear whether this conflicts with our goal of hotplug not messing with open streams. Ross thinks this is a detail for individual host APIs to resolve, but noted that "not messing with open streams" refers to not messing with streams that involve streams that are *not related* to the connected/disconnected devices.
 
 Rejected Options
 -------------------------
@@ -183,8 +182,8 @@ Rejected Options
 ### Rejected Alternatives to connectionId
 
 * Monotonic device list (devices are added, but never removed)
-* Use device name (not unique enough for “5 duplicate headsets” use-case)
-* Use PaDeviceInfo pointer to uniquely identify connection (probably not good if we allow for reallocating device ptrs, i.e. suffers from ABA problem)
+* Just use device name to correlate devices (not unique enough for “5 duplicate headsets” use-case)
+* Use PaDeviceInfo pointer to uniquely identify connection (probably not good if we allow for freeing device ptrs, i.e. suffers from ABA problem)
 
 
 ---
@@ -192,14 +191,17 @@ Rejected Options
 Related Features That Will Not Be Implemented As Part of HotPlug
 -----------------------------------------------------------
 
+This section provides context for what we are including in HotPlug.
+
 ### Add Persistent Device Identifiers to PaDeviceInfo
-(“Persistent” here means across Pa_Initailize()/Pa_Terminate(), across application invocations, and/or across reboots).
-Possibly add two opaque string fields to PaDeviceInfo:
+(“Persistent” here means across calls to `Pa_Initailize()`/`Pa_Terminate()`, across application invocations, and/or across reboots).
 
-* persistentDeviceDescriptor (e.g. Maybe a GUID or combination of USB vendorId, productId and serial number. Fallback would be the device name string.)
-* deviceConnectionPath (e.g. a string representing the path of the device from the root USB hub. Fallback would be an empty string)
+Possibly add two opaque string fields to `PaDeviceInfo`:
 
-When combined with the host API ID, the persistentDeviceDescriptor  and deviceConnectionPath  could be used to persistently identify audio devices, whether they were connected to the same hardware port, or a different port. This covers both the use-case of storing a reference to a device irrespective of how it is connected (just use persistentDeviceDescriptor to identify the device) or storing references to multiple identical devices that are connected to different ports (use a combination of persistentDeviceDescriptor, deviceConnectionPath). Although the fields may reference host-api neutral hardware identifiers, they should be treated as blobs and couldn’t necessarily be used to correlate hardware devices across multiple host APIs.
+* `persistentDeviceDescriptor` (e.g. Maybe a GUID or combination of USB vendorId, productId and serial number. Fallback would be the device name string.)
+* `deviceConnectionPath` (e.g. a string representing the path of the device from the root USB hub. Fallback would be an empty string)
+
+When combined with the host API ID, the `persistentDeviceDescriptor`  and `deviceConnectionPath`  could be used to persistently identify audio devices, whether they were connected to the same hardware port, or a different port. This covers both the use-case of storing a reference to a device irrespective of how it is connected (just use `persistentDeviceDescriptor` to identify the device) or storing references to multiple identical devices that are connected to different ports (use a combination of `persistentDeviceDescriptor`, `deviceConnectionPath`). Although the fields may reference host-api neutral hardware identifiers, they should be treated as blobs and couldn’t necessarily be used to correlate hardware devices across multiple host APIs.
 
 Although it is not proposed to implement this feature in the public API, similar mechanisms may be needed internally to ensure that session ids for existing devices are stable -- especially when multiple devices with the same name are present.
 
