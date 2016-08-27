@@ -3,9 +3,8 @@ HotPlug refers to the capability to detect newly connected devices once PortAudi
 The feature is discussed in ticket #11:
 [https://app.assembla.com/spaces/portaudio/tickets/11-add-callback-api-for-detecting-connection-removal-of-devices/details](https://app.assembla.com/spaces/portaudio/tickets/11-add-callback-api-for-detecting-connection-removal-of-devices/details)
 
-The feature has a work-in-progress implementation on the hotplug branch in SVN:
-[https://app.assembla.com/spaces/portaudio/subversion/source/HEAD/portaudio/branches/hotplug](https://app.assembla.com/spaces/portaudio/subversion/source/HEAD/portaudio/branches/hotplug) There is an annotated version of the SVN log for the hot-plug branch here: [HotPlug_SVN_Log](https://app.assembla.com/spaces/portaudio/wiki/HotPlug_SVN_Log).
-
+The feature has a work-in-progress implementation on the *hotplug* branch, now available in the git repo here:
+[https://app.assembla.com/spaces/portaudio/git/source/hotplug?type=branch](https://app.assembla.com/spaces/portaudio/git/source/hotplug?type=branch)
 
 API Design
 -----------------
@@ -32,8 +31,11 @@ Unclear:
 * There may be scope for a notification race around `Pa_Initialize`. Possibly allow for setting the connection notification callback prior to calling `Pa_Initialize`
 
 
-Current API, From Hotplug Branch
+Current API, From SVN Hotplug Branch
 ------------------------------------------------
+
+Work to date was stored in the hotplug branch in SVN (now merged to git, see link above). Old SVN link:
+[https://app.assembla.com/spaces/portaudio/subversion/source/HEAD/portaudio/branches/hotplug](https://app.assembla.com/spaces/portaudio/subversion/source/HEAD/portaudio/branches/hotplug) For reference, there is an annotated version of the SVN log for the hotplug branch here: [HotPlug_SVN_Log](https://app.assembla.com/spaces/portaudio/wiki/HotPlug_SVN_Log). It includes links to the individual commits.
 
 ### Public API
 
