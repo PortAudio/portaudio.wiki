@@ -160,21 +160,33 @@ The `CommitDeviceInfos` and `DisposeDeviceInfosinternal` functions should be cod
 Open Questions
 -----------------
 
+### Questions requiring discussion and decision
+
+After device list refresh, what happens to `PaDeviceInfo` structs that reference disconnected devices? Discuss, decide.
+
+Review names for functions and fields. (Do this once we’re happy with the API). E.g. `Pa_UpdateAvailableDeviceList` → `Pa_UpdateDeviceList` or `Pa_RefreshDeviceList`. Defer this until we've stabilised the implementation.
+
+
+### Questions requiring design work and/or research
+
 Device disconnection may require async error reporting, or at least an “error” stream state, which is not currently implemented. A `Pa_GetStreamError()` function could query why a stream failed (e.g. due to disconnection). This is bound up with adding an error state to the stream state machine. (Ross to move documentation for stream state machine into the main documentation.)
 
-After device list refresh, what happens to `PaDeviceInfo` structs that reference disconnected devices?
 
-Review names for functions and fields. (Do this once we’re happy with the API). E.g. `Pa_UpdateAvailableDeviceList` → `Pa_UpdateDeviceList` or `Pa_RefreshDeviceList`.
+### Questions requiring implementation experience
 
 Evan proposed a `Pa_GetDeviceError` function to probe for whether a device is still connected (Returns PaNoError if the device appears healthy, or an error code if some kind of problem, such as disconnected state, is identified.). It’s unclear whether this is implementable. To be explored. (Note that you can already track device insertion/removal notifications and call refresh if you want to know whether a device is still connected).
 
-Do we want a way to poll for device changes in addition to the callback? (This wouldn’t be hard to implement with a couple of atomic counters. Doesn't critically affect developing the hotplug implementation so leave it out for now.)
-
-Robert pointed out that WASAPI has its own notification mechanism  for insertion/removal of WASAPI endpoints (this might be needed for e.g. virtual endpoints which would no show up as devices).. Therefore we may need to support per-API notification engines. Right now we assume there is only one per platform. Not sure which other APIs have their own notification mechanisms.
-
-Evan proposed having an API to map between device indexes and connection ids. Although this is possible, it could be implemented by the client as a simple search over device info structures (PA would probably implement it that way internally). This could be added later, and doesn’t seem worth adding until connection id API has been implemented/proven.
+Robert pointed out that WASAPI has its own notification mechanism  for insertion/removal of WASAPI endpoints (this might be needed for e.g. virtual endpoints which would no show up as devices). Therefore we may need to support per-API notification engines. Right now we assume there is only one per platform. Not sure which other APIs have their own notification mechanisms.
 
 Sqweek raised the issue of “Default output device” transparently switching between headphone and speakers when headphones are plugged in. It’s not clear whether this conflicts with our goal of hotplug not messing with open streams. Ross thinks this is a detail for individual host APIs to resolve, but noted that "not messing with open streams" refers to not messing with streams that involve streams that are *not related* to the connected/disconnected devices.
+
+It is possible that `PaDevicesChangedCallback` could return additional information, for example: it could specify which APIs were affected, and whether it is a connection, disconnection, or unknown event. Adding this functionality only makes sense if we can reliably source this information -- until we have more implementation experience that's not clear. For now we have the lowest common denominator: "something changed".
+
+### Nice to haves
+
+Do we want a way to poll for device changes in addition to the callback? (This wouldn’t be hard to implement with a couple of atomic counters. Doesn't critically affect developing the hotplug implementation so leave it out for now.)
+
+Evan proposed having an API to map between device indexes and connection ids. Although this is possible, it could be implemented by the client as a simple search over device info structures (PA would probably implement it that way internally). This could be added later, and doesn’t seem worth adding until connection id API has been implemented/proven.
 
 Rejected Options
 -------------------------
