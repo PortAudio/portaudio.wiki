@@ -222,7 +222,7 @@ Items to Revisit Prior to Merge
 
 Before merge, need to update pa_hostapi_skeleton.c to include any generic functionality for refresh etc.
 
-Need to test that runnings streams behave correctly when device is connected/disconnected.
+Need to test that running streams behave correctly when device is connected/disconnected.
 
 Streams should call stream finished callback if they fail due to device disconnection.
 
