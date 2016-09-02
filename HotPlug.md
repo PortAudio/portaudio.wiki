@@ -33,8 +33,10 @@ Unclear:
 Current Proposed API, From GIT Hotplug Branch
 ------------------------------------------------
 
-Work to date was stored in the hotplug branch in SVN (now merged to git, see link above). Old SVN link:
-[https://app.assembla.com/spaces/portaudio/subversion/source/HEAD/portaudio/branches/hotplug](https://app.assembla.com/spaces/portaudio/subversion/source/HEAD/portaudio/branches/hotplug) For reference, there is an annotated version of the SVN log for the hotplug branch here: [HotPlug_SVN_Log](https://app.assembla.com/spaces/portaudio/wiki/HotPlug_SVN_Log). It includes links to the individual commits.
+(Updated September 2, 2016)
+
+This section describes the current proposed API that is available in the hotplug branch in GIT here:
+[https://app.assembla.com/spaces/portaudio/git/source/hotplug?type=branch](https://app.assembla.com/spaces/portaudio/git/source/hotplug?type=branch)
 
 ### Public API
 
@@ -52,30 +54,114 @@ The public hotplug API is listed below in full (this was derived from a diff of 
  Pa_Initialize().
 ```
 
-A new `Pa_UpdateAvailableDeviceList()` function is added (could be renamed `Pa_RefreshDeviceList()` ?):
+A new `Pa_RefreshDeviceList()` function is added:
 
 ```
-/** Update the list of available devices to match currently available hardware devices.
- PortAudio's list of available devices is usually frozen at the time Pa_Initialize() is 
- called. Pa_UpdateAvailableDeviceList() may be called to refresh PortAudio's list
- of available devices at any time while PortAudio is initialized.
+/** Refresh the list devices to match currently available native audio devices.
 
- @note Open streams will not be affected by calls to this function, but
- any previously returned PaDeviceInfo pointers are invalidated once this
- function is called.
+ PortAudio's list of devices is usually frozen when Pa_Initialize() is
+ called. Call Pa_RefreshDeviceList() to refresh PortAudio's device list
+ at any time while PortAudio is initialized.
 
- @return an error code indicating whether the device refresh was successful.
+ @return an error code indicating whether the refresh was successful.
+
+ If the function succeeds, future calls to Pa_GetDeviceCount() may return
+ a different count than before, all device indexes may refer to
+ different devices, and any previously returned PaDeviceInfo pointers are
+ invalidated.
+
+ If the function fails, the device list is unchanged.
+
+ @note Open streams will not be affected by calls to this function.
  */
-PaError Pa_UpdateAvailableDeviceList( void );
+PaError Pa_RefreshDeviceList( void );
 ```
 
 It is possible to register a callback that is called when devices are inserted and/or removed:
 
 ```
+/** Functions of type PaDevicesChangedCallback are implemented by PortAudio
+ clients. They can be registered with PortAudio using the Pa_SetDevicesChangedCallback
+ function. Once registered they are called when available native audio devices
+ may have changed. For example, when a USB audio device is connected or disconnected.
+
+ When the callback is invoked, there is no change to the devices listed by
+ PortAudio. To update PortAudio's view of the device list, the client
+ must call Pa_RefreshDeviceList(). This must not be done from within
+ the callback.
+
+ The callback may occur on any thread. The client should not call other PortAudio
+ functions from within a PaDevicesChangedCallback. In particular, the client
+ should not directly call Pa_RefreshDeviceList() from within the notification
+ callback. Instead, the client should set an atomic flag, or queue a message to
+ notify a controller thread that would then call Pa_RefreshDeviceList().
+
+ @param userData The userData parameter supplied to Pa_SetDevicesChangedCallback()
+
+ @see Pa_SetDevicesChangedCallback
+*/
 typedef void PaDevicesChangedCallback( void *userData );
 
-PaError Pa_SetDevicesChangedCallback( void *userData, PaDevicesChangedCallback* devicesChangedCallback ); 
+
+/** Register a callback function that will be called when native audio devices
+ become available or unavailable. See the description of PaDevicesChangedCallback
+ for further details about when the callback will be called.
+
+ @param userData A client supplied pointer that is passed to the devices changed
+ callback.
+
+ @param devicesChangedCallback a pointer to a function with the same signature
+ as PaDevicesChangedCallback, which will be called when native devices become
+ available or unavailable. Passing NULL for this parameter will un-register a
+ previously registered devices changed callback function.
+
+ @return on success returns paNoError, otherwise an error code indicating the
+ cause of the error.
+
+ @see PaStreamFinishedCallback
+*/
+PaError Pa_SetDevicesChangedCallback( void *userData, PaDevicesChangedCallback* devicesChangedCallback );
 ```
+
+### Added “connectionId” Field to PaDeviceInfo. 
+
+Connection ids uniquely identifies a device, so long as the device is plugged in and PortAudio is initialized. There is now a stub implementation in all host APIs. The stub implementation works fine for APIs that don't support refreshing the device list.
+
+```
+/** An integer id that uniquely identifies a device, so long as the device is
+ plugged in and PortAudio is initialized. Its purpose is to identify (correlate)
+ devices across calls to Pa_RefreshDeviceList().
+
+ Each device reported by Pa_GetDeviceInfo() has a distinct connectionId.
+
+ PortAudio makes a best-effort to ensure that a persistent underlying device
+ has the same connectionId before and after a single call to Pa_RefreshDeviceList().
+
+ If a device is disconnected and later reconnected it may be assigned a new
+ connectionId.
+
+ @see Pa_RefreshDeviceList()
+*/
+typedef unsigned long PaDeviceConnectionId;
+```
+
+```
+typedef struct {
+...
+    PaDeviceConnectionId connectionId; /**< @see PaDeviceConnectionId */
+} PaDeviceInfo;
+```
+
+`connectionId`s are unique and not reused (until PA is terminated). Disconnecting and reconnecting a device results in a new `connectionId` value. If a device is not disconnected, it should retain the same `connectionId` across calls to `Pa_RefreshDeviceList()`. There may be corner-cases where there is no programmatic way to implement this behavior -- we will have to finish the implementations to learn this.
+
+Use case: 5 identical USB microphones (all with the same name, indistinguishable except for their PA device index and connection id), use `connectionId` to correlate individual devices across device list refresh. Disconnect one device, others retain their `connectionIds`. (Host API implementations will need to use low-level knowledge such as USB connection paths to implement this).
+
+N.B.: `connectionId` is considered orthogonal to the “persistent device identifiers” concept discussed below.
+
+A `PaUtil_MakeDeviceConnectionId()` internal method is available to implementers to generate new Ids.
+
+Possible alternative names: monotonic device id, hotplug seed, device locator, insert id, session id, hotplug id
+
 
 ### Internal Host API Interface
 
@@ -113,14 +199,17 @@ This is the interface that each host API implementation must implement in order 
     PaError (*DisposeDeviceInfos)( struct PaUtilHostApiRepresentation *hostApi, void *scanResults, int deviceCount );
 ```
 
+
 ### Summary Source Changes in Hotplug Branch
 
 * `portaudio.h` new API
-* `pa_hostapi.h` internal rescan interface
+* `pa_hostapi.h` host-api internal rescan/refresh interface
 * `pa_front.c` implements the 2-phase device list refresh
-* `pa_win_ds.c` has a (presumably working) device refresh implementation for DirectSound
-* `pa_win_hotplug.c` implements device insertion/removal notifications for Windows using `RegisterDeviceNotificationW` `DEVICE_NOTIFY_ALL_INTERFACE_CLASSES` API. Includes a device cache to track which devices are currently connected (@Robert: not exactly sure why this cache is needed?)
-* `patest_update_available_device_list.c` is a simple test of the hotplug API that displays device insertion/removal events, rescans devices, and lists them.
+* `pa_hotplug.h` interface between platform notification engine and `pa_front.c`
+* `pa_win_ds.c` has a working device refresh implementation for DirectSound
+* `pa_win_wdmks.c` has a working device refresh implementation for WDM/KS
+* `pa_win_hotplug.c` implements device insertion/removal notifications for Windows using `RegisterDeviceNotificationW` `DEVICE_NOTIFY_ALL_INTERFACE_CLASSES` API. Includes a device cache to track which devices are currently connected
+* `patest_refresh_device_list.c` is a simple test of the hotplug API that displays device insertion/removal events, rescans devices, and lists them.
 
 Other files with minor changes 
 
@@ -131,34 +220,26 @@ Other files with minor changes
 Proposed Changes/Additions to Hotplug Branch
 -----------------
 
-(Updated August 27, 2016)
+(Updated September 2, 2016)
 
-### Add “connectionId” Field to PaDeviceInfo. 
+This section describes changes that we plan to make on the hotplug branch, but that haven't been actioned yet.
 
-A “connection id” is an integer id that uniquely identifies a device, so long as the device is plugged in and PortAudio is initialized. Its purpose is to identify (correlate) devices across calls to Pa_UpdateAvailableDeviceList().
+### Misc
 
-```
-typedef struct {
-...
-    unsigned long connectionId;
-} PaDeviceInfo;
-```
-
-`connectionId`s are unique and not reused (until PA is terminated). Disconnecting and reconnecting a device results in a new `connectionId` value. If a device is not disconnected, it should retain the same `connectionId` across calls to `Pa_UpdateAvailableDeviceList()`. There may be corner-cases where there is no programmatic way to implement this behavior -- we will have to finish the implementations to learn this.
-
-Use case: 5 identical USB microphones (all with the same name, indistinguishable except for their PA device index and connection id), use `connectionId` to correlate individual devices across device list refresh. Disconnect one device, others retain their `connectionIds`. (Host API implementations will need to use low-level knowledge such as USB connection paths to implement this).
-
-N.B.: `connectionId` is considered orthogonal to the “persistent device identifiers” concept discussed below.
-
-Possible alternative names: monotonic device id, hotplug seed, device locator, insert id, session id, hotplug id
+Device info `connectionId` has been added, but it is not yet correctly persistent for the host APIs that support refresh (DirectSound and WDM/KS)
 
 ### Remove Error Return From CommitDeviceInfos/DisposeDeviceInfos Internal Interface.
 
 The `CommitDeviceInfos` and `DisposeDeviceInfosinternal` functions should be coded in such a way that the never fail. Therefore returning an error code probably doesn’t make sense (it would be like throwing an exception from a destructor).
 
 
-Earlier Hotplug Patches
+Earlier Hotplug Work and Patches
 -----------------
+
+Work prior to August 2016 was stored in the hotplug branch in SVN (now merged to git, see link above). Old SVN link:
+[https://app.assembla.com/spaces/portaudio/subversion/source/HEAD/portaudio/branches/hotplug](https://app.assembla.com/spaces/portaudio/subversion/source/HEAD/portaudio/branches/hotplug) For reference, there is an annotated version of the SVN log for the hotplug branch here: [HotPlug_SVN_Log](https://app.assembla.com/spaces/portaudio/wiki/HotPlug_SVN_Log). It includes links to the individual commits.
+
+There are also two other hotplug contributions that may be useful:
 
 David Stuart’s 2010 patch for DirectSound and CoreAudio, last known CoreAudio version, written prior to 2-phase commit. (click “expand all diffs”)
 [https://app.assembla.com/spaces/portaudio/git/commits/7fcdfbf5dfbd43ee042bfbc72de7136ed5895c64](https://app.assembla.com/spaces/portaudio/git/commits/7fcdfbf5dfbd43ee042bfbc72de7136ed5895c64)
@@ -211,7 +292,7 @@ There is the option to add a Pa_RefreshHostApiDeviceList(hostApiIndex) to allow 
 The infrastructure code needs to support device notifications from multiple host APIs. For example, starting a new JACK app may create new JACK devices, these would not be notified via udev (which might be the way to do hardware device notifications).
 
 
-### Nice to haves
+### Nice to Haves
 
 Do we want a way to poll for device changes in addition to the callback? (This wouldn’t be hard to implement with a couple of atomic counters. Doesn't critically affect developing the hotplug implementation so leave it out for now.)
 
@@ -225,6 +306,8 @@ Before merge, need to update pa_hostapi_skeleton.c to include any generic functi
 Need to test that running streams behave correctly when device is connected/disconnected.
 
 Streams should call stream finished callback if they fail due to device disconnection.
+
+Maybe Pa_SetDevicesChangedCallback should be named differently, as it doesn't actually indicated that devices changed. It indicates that devices might need to be refreshed.
 
 
 Rejected Options
