@@ -12,17 +12,17 @@ Key requirement: the new hotplug feature should be transparent to existing clien
 
 ### API Invariants
 
-Prior to calling `Pa_UpdateAvailableDeviceList()`:
+Prior to calling `Pa_RefreshDeviceList()`:
 
 * There are no observable changes to the PA device list.
 * `Pa_OpenStream` on a disconnected device results in a "device unavailable" error
 * Opening the specified device actually opens that device (not some other device). i.e. not only is the PA device list stable, but the PA device indices reliably map to unchanging native devices, even if native devices are connected and disconnected. [note: this may not be the case in some host APIs right now.]
 
-During/after calling `Pa_UpdateAvailableDeviceList()`:
+During/after calling `Pa_RefreshDeviceList()`:
 
 * Unrelated open streams are unaffected by device connection/disconnection. Audio is not interrupted (unless a device associated device with the stream is disconnected). In all cases, open stream handles remain valid and must be closed by the client.
 * The device list is updated with the currently connected devices (similar to calling `Pa_Initialize()`)
-* No device notifications are dropped during refresh. If devices are inserted/removed during refresh an additional notification may be received just before `Pa_UpdateAvailableDeviceList()` returns.
+* No device notifications are dropped during refresh. If devices are inserted/removed during refresh an additional notification may be received just before `Pa_RefreshDeviceList()` returns.
 * (?) `PaDeviceInfo` pointers for disconnected devices become invalid 
 
 Unclear:
@@ -45,14 +45,14 @@ The public hotplug API is listed below in full (this was derived from a diff of 
 `Pa_Initialize()` is extended with the following information:
 
 ```
- @note The device list returned by Pa_GetDeviceCount() et al. is frozen 
- at the time Pa_Initialize() is called, and not updated dynamically, even if 
- hardware devices (e.g. USB or firewire devices) are connected or disconnected 
- during the course of the program's lifetime. If it is required to re-scan the 
- list of devices, one must call Pa_UpdateAvailableDeviceList() or, completely
- uninitialize PortAudio using Pa_Terminate(), and then reinitialize it by calling
- Pa_Initialize().
+ @note The device list returned by Pa_GetDeviceCount() et al. is frozen
+ when Pa_Initialize() is called. The device list is not automatically updated
+ when hardware devices are connected or disconnected. To refresh the list of devices,
+ either call Pa_RefreshDeviceList() or uninitialize PortAudio using Pa_Terminate(),
+ and then reinitialize it by calling Pa_Initialize().
 ```
+
+### Pa_RefreshDeviceList()
 
 A new `Pa_RefreshDeviceList()` function is added:
 
@@ -76,6 +76,8 @@ A new `Pa_RefreshDeviceList()` function is added:
  */
 PaError Pa_RefreshDeviceList( void );
 ```
+
+### Get a Callback When Native Devices Are Connected/Disconnected
 
 It is possible to register a callback that is called when devices are inserted and/or removed:
 
@@ -163,7 +165,7 @@ A `PaUtil_MakeDeviceConnectionId()` internal method is available to implementers
 Possible alternative names: monotonic device id, hotplug seed, device locator, insert id, session id, hotplug id
 
 
-### Internal Host API Interface
+### Internal Host API Interface For Refreshing Device List
 
 This is the interface that each host API implementation must implement in order to support hot-plug. Three methods are added to `PaUtilHostApiRepresentation` defined in `pa_hostapi.h`. The interface involves 3 methods: `ScanDeviceInfos`, `CommitDeviceInfos`, `DisposeDeviceInfos`. `pa_front.c` calls these methods to update the device list using a two-phase approach. It first rescans all of the host APIs by calling `ScanDeviceInfos` on each host API, if this succeeds then `pa_front` calls `CommitDeviceInfos` to "install" the new device infos, on failure it calls `DisposeDeviceInfos`.
 
@@ -255,9 +257,9 @@ Open Questions
 
 After device list refresh, what happens to `PaDeviceInfo` struct pointers that reference disconnected devices? Proposal: they are freed and no longer valid. Discuss, decide.
 
-Review names for functions and fields. (Do this once we’re happy with the API). E.g. `Pa_UpdateAvailableDeviceList` → `Pa_UpdateDeviceList` or `Pa_RefreshDeviceList`. Defer this until we've stabilised the implementation.
+Review names for functions and fields.
 
-Question: does Pa_RefreshDevices() guarantee to not update existing devices, or can it update existing devices (e.g. if some system parameter has changed)?
+Question: does `Pa_RefreshDevices()` guarantee to not update existing devices, or can it update existing devices (e.g. if some system parameter has changed such as default sample rate)?
 
 
 ### Questions requiring design work and/or research
@@ -343,6 +345,8 @@ Although it is not proposed to implement this feature in the public API, similar
 
 The following ticket covers selecting which host API to initialize:
 [https://app.assembla.com/spaces/portaudio/tickets/10](https://app.assembla.com/spaces/portaudio/tickets/10)
+
+There is now also a draft implementation in the *ticket-10-select-host-apis* branch.
 
 Initializing/terminating host APIs while PA is active overlaps with hotplug in so far as it causes the global device list to change. It’s unclear whether there would be a big impact here. There might be some tweaks required for host APIs that share common underlying code (e.g. COM initialization.)
 
