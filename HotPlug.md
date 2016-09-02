@@ -343,6 +343,7 @@ Review names for functions and fields.
 
 Question: does `Pa_RefreshDevices()` guarantee to not update existing devices, or can it update existing devices (e.g. if some system parameter has changed such as default sample rate)?
 
+When should the notification engine be started/stopped? At the moment, the device changed notification engine is started during `Pa_Initialize()` and stopped during `Pa_Terminate()`. Alternatively it could be started when the notification callback is registered. There might be reasons why Robert configured it the way he did. [note also: if we're going to allow registering the callback before Pa_Initialize, we may want to defer starting the notification engine until Pa_Initialize().]
 
 ### Questions requiring design work and/or research
 
