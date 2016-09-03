@@ -7,6 +7,7 @@ svn up -r1661
 
 svn checkout https://subversion.assembla.com/svn/portaudio/portaudio/branches/hotplug hotplug
 
+The git revision corresponding to the state of trunk at r1660 is 8d0c648b7d
 
 Here's a log of changes:
 
