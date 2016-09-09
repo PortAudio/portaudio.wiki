@@ -1,9 +1,10 @@
 h1. Using Git with PortAudio
 
-This page has brief instructions for using Git. Git is extremely powerful so it is worth learning more about Git.
+This page has brief instructions for using Git. Git is extremely powerful so it is worth learning more about Git. Here are some links to more information.
 
 * [[url:https://www.atlassian.com/git/tutorials/|Atlassion Git Tutorial]]
 * [[url:https://try.github.io/levels/1/challenges/1|Interactive Git Tutorial on GitHub]]
+* [[url:http://gitref.org/index.html|Git Reference]]
 
 h2. Checking Out the Git Repo
 
