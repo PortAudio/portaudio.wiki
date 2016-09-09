@@ -417,10 +417,12 @@ This section provides context for what we are including in HotPlug.
 
 Possibly add two opaque string fields to `PaDeviceInfo`:
 
-* `persistentDeviceDescriptor` (e.g. Maybe a GUID or combination of USB vendorId, productId and serial number. Fallback would be the device name string.)
-* `deviceConnectionPath` (e.g. a string representing the path of the device from the root USB hub. Fallback would be an empty string)
+* `persistentDescriptor` (e.g. Maybe a GUID or combination of USB vendorId, productId and serial number. Fallback would be the device name string.)
+* `connectionPath` (e.g. a string representing the path of the device from the root USB hub. Fallback would be an empty string)
 
-When combined with the host API ID, the `persistentDeviceDescriptor`  and `deviceConnectionPath`  could be used to persistently identify audio devices, whether they were connected to the same hardware port, or a different port. This covers both the use-case of storing a reference to a device irrespective of how it is connected (just use `persistentDeviceDescriptor` to identify the device) or storing references to multiple identical devices that are connected to different ports (use a combination of `persistentDeviceDescriptor`, `deviceConnectionPath`). Although the fields may reference host-api neutral hardware identifiers, they should be treated as blobs and couldn’t necessarily be used to correlate hardware devices across multiple host APIs.
+When combined with the host API ID, the `persistentDescriptor`  and `connectionPath`  could be used to persistently identify audio devices, whether they were connected to the same hardware port, or a different port. This covers both the use-case of storing a reference to a device irrespective of how it is connected (just use `persistentDescriptor` to identify the device) or storing references to multiple identical devices that are connected to different ports (use a combination of `persistentDescriptor`, `connectionPath`). Although the fields may reference host-api neutral hardware identifiers, they should be treated as blobs and couldn’t necessarily be used to correlate hardware devices across multiple host APIs.
+
+TODO: document uniqueness constraints (or not) on these values.
 
 Although it is not proposed to implement this feature in the public API, similar mechanisms may be needed internally to ensure that session ids for existing devices are stable -- especially when multiple devices with the same name are present.
 
