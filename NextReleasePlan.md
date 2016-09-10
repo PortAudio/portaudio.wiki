@@ -2,8 +2,6 @@ h1. Planning for the Next Release
 
 This page describes the changes that we are planning to include in the next release.
 
-Note that the release is made directly from master So any changes that are already merged into master will be included.
-
 h2. YES - include these
 
 [[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3772573|Correction to WASAPI host API implementation for WinRT platform]] - needs response from Dmitry
@@ -26,7 +24,7 @@ Hotplug feature.
 
 h2. Already Merged
 
-These are included in the release:
+The release is made directly from master So any changes that are already merged into master will be included.
 
 * Fix for C99 initializers in pa_front.c
 * Use Git SHA instead of SVN revision for versionText
