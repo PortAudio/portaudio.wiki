@@ -1,6 +1,6 @@
-h1. Rules For SVN Committers
+h1. Rules For Git Committers
 
-This page is for people with SVN commit access. "Committers" are listed as Owner or Member [[url:https://www.assembla.com/spaces/portaudio/team|here]].
+This page is for people with Git commit access. "Committers" are listed as Owner or Member [[url:https://www.assembla.com/spaces/portaudio/team|here]].
 
 We also have [[DeveloperGuidelines]] with general guidelines for development methodology.
 
@@ -12,9 +12,9 @@ h2. THE RULES
 
 These are *RULES*. Rules help us all stay on the same page. Problems have occurred when the rules were not followed.
 
-* Rule 0: communicate. The PortAudio SVN repo is not your private playground. Before you commit something to SVN make sure that you are confident that other committers would approve. When in doubt, communicate. Email the mailing list, or failing that, email Ross or Phil privately.
+* Rule 0: communicate. The PortAudio Git repo is not your private playground. Before you commit something to Git make sure that you are confident that other committers would approve. When in doubt, communicate. Email the mailing list, or failing that, email Ross or Phil privately.
 
-* PortAudio follows a trunk stable methodology. Don't check in untested code. Use [[url:http://svnbook.red-bean.com/en/1.7/svn.branchmerge.using.html|branches]] for experiments. Review contributed patches before merging them. Have someone else from the PA team review your code. Assembla has great code review tools, use them. [[url:http://blog.assembla.com/assemblablog/tabid/12618/bid/92726/Try-the-new-Subversion-code-review-and-merge-requests.aspx|This page explains how.]]
+* PortAudio follows a trunk stable methodology. Don't check in untested code. Do your work in a Git branch and then submit a MergeRequest. Review contributed patches before merging them. Have someone else from the PA team review your code. Assembla has great code review tools, use them.
 
 * PortAudio follows the module ownership principle. We like modules to have an owner, a default maintainer or a group of maintainers. No one is an expert in all native APIs, but the module maintainers have the best idea about their modules. They are most likely working on things behind the scenes. If you're not a maintainer, discuss changes with a module maintainer before making non-trivial changes to a module. Discussions on the mailing list are best. If you are unsure about who maintains a module, please ask (see below for a rough guide at the time of writing). Committing to a module does not bless you as exclusive maintainer of a module.
 
@@ -27,7 +27,7 @@ These are *RULES*. Rules help us all stay on the same page. Problems have occurr
 
 h3. Rough guide to module ownership
 
-Below is an overview of module maintainership/ownership. It was updated on 16 Feb, 2014. It could be out of date by the time that you read this. If anything is incorrect or missing please let us know. A reasonable way to keep track of this is to check who has been committing to a module lately. 
+Below is an overview of module maintainership/ownership. It was updated on 10 Sept, 2016. It could be out of date by the time that you read this. If anything is incorrect or missing please let us know. A reasonable way to keep track of this is to check who has been committing to a module lately. 
 
 <pre>
 src/common - Ross and Phil
@@ -41,7 +41,7 @@ src/hostapi/dsound - Ross
 src/hostapi/jack - ???
 src/hostapi/oss - Alan
 src/hostapi/skeleton - Ross
-src/hostapi/wasapi - ???, (Dmitry)
+src/hostapi/wasapi - Dmitry
 src/hostapi/wdmks - Rob
 src/hostapi/wmme - Ross
 test/ - none/everyone
@@ -54,7 +54,6 @@ static Visual Studio projects - David
 Key:
  ??? means not sure
  Names in brackets have various meanings: Ross has done some work on hostapi/coreaudio; 
- Dmitry was maintainer of wasapi but hasn't been seen for a while;
  hostapi/jack doesn't currently have an official maintainer.
 
 Note:
