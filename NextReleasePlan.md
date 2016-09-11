@@ -2,11 +2,18 @@ h1. Planning for the Next Release
 
 This page describes the changes that we are planning to include in the next release.
 
+h2. Proposed Schedule
+
+* Friday, September 16, deadline for new merge requests (including e.g. ALSA fix)
+* Friday week, September 23, deadline for approval of merge requests.
+** Anything that's still in review on Sept 23 will not be merged for the release. Then we take the RC snapshot.
+** Freeze master branch. (Or make a release branch?)
+** Run all tests release candidate.
+* Friday September 30 - Release 
+
 h2. YES - include these
 
 [[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3772573|Correction to WASAPI host API implementation for WinRT platform]] - needs response from Dmitry
-
-[[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3752003|pa_mac_core_blocking: fix hang when running stream stopped]] - needs Ross' approval
 
 Fix for [[url:https://app.assembla.com/spaces/portaudio/tickets/251-callback-hangs-after-upgrading-to-alsa-lib-1-1-2-on-linux/details|callback hangs after upgrading to alsa-lib 1.1.2 on Linux]] - tested, needs Git MergeRequest
 
@@ -14,13 +21,16 @@ h2. MAYBE
 
 Ross says there are some internal changes and refactoring for HotPlug that could go in now without making any API changes.
 
-[[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3751483|Update PortAudio CMake Support]] - needs testing and review
+[[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3752003|pa_mac_core_blocking: fix hang when running stream stopped]] - Needs Ross' approval. Not critical because it fixes a problem with multiple threads, which is not necessarily supported.
 
-[[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3719213|Portaudio PulseAudio HostAPI]] This is a very useful new feature. But it has not been tested much.
+[[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3751483|Update PortAudio CMake Support]] - needs testing and review
 
 h2. NO - include in a future release
 
 Hotplug feature.
+
+[[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3719213|Portaudio PulseAudio HostAPI]] This is a very useful new feature. But it has not been tested much. Ross says it could have a big impact if it gets rushed into Linux distros. So let's test it awhile in the nightly snapshot before releasing it as "stable".
+
 
 h2. Already Merged
 
