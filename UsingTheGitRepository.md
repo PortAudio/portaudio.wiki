@@ -97,3 +97,18 @@ You can also delete the branch in the main remote repository by pushing an empty
 <pre><code>git push origin :ticket_123
 </code></pre>
 
+h2. Commenting on a MergeRequest
+
+Please use the Assembla code review system to critique code instead of the PA mail list.
+
+If you want to leave a comment specific to a line of code then:
+
+# Go to the MergeRequest page.
+# Click on the "Files" tab.
+# Click on "View Diff" or "Expand all diffs".
+# Hover over a line number and notice the little black rectangle that appears.
+# Click on the little rectangle.
+# An edit box will appear and you can enter a line comment.
+# Click "Submit" to save it.
+
+If you want to leave an overall comment then you can do that in the "Activities" tab.
