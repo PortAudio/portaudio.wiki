@@ -391,7 +391,15 @@ There are two ways to generate an updated device list: (1) do a full rescan and 
 
 There is the option to add a Pa_RefreshHostApiDeviceList(hostApiIndex) to allow for refreshing the device list of a specific host api. We would like to avoid this as it adds complexity to the API with no obvious benefit.
 
-The infrastructure code needs to support device notifications from multiple host APIs. For example, starting a new JACK app may create new JACK devices, these would not be notified via udev (which might be the way to do hardware device notifications).
+(Sept. 19) Most platforms will eventually have multiple notification sources (e.g. udev and JACK on Linux, CoreAudio and JACK on OSX, system devices and WASAPI on Windows). The infrastructure code will need to be extended to support device notifications from multiple sources. The most likely structure is the following:
+
+* A single per-platform hotplug file will manage the callback mutex and any other global initialization
+* Multiple notification engine back-ends can be implemented in separate modules. 
+* Notification engines can be initialized by the host APIs that need them during host API `Initialize()` and Terminated during host API `Terminate()`. Use reference counting to support notification engines initialized by multiple APIs.
+
+We will refactor to this structure (or something else) when we first need to support multiple notification engines on a single platform. This will most likely happen when we add a WASAPI notification engine on Windows.
+
+Open question: does the `PaDevicesChangedCallback` notification engine get started at `Pa_Initialize()/Pa_Terminate`? Or only when a callback is registered/unregistered? This will affect how hooks for initializing and terminating the notification engine work. Having it always initialized seems simpler and more robust, but also adds overhead even for clients who don't use it.(End Sept. 19)
 
 
 ### Nice to Haves
