@@ -409,7 +409,7 @@ Need to test that running streams behave correctly when device is connected/disc
 
 Streams should call stream finished callback if they fail due to device disconnection.
 
-Maybe Pa_SetDevicesChangedCallback should be named differently, as it doesn't actually indicated that devices changed. It indicates that devices might need to be refreshed.
+Maybe Pa_SetDevicesChangedCallback should be named differently, as it doesn't actually indicate that devices changed. It indicates that devices might need to be refreshed. It's also called when default devices change.
 
 
 Rejected Options
