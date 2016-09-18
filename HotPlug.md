@@ -326,6 +326,8 @@ This section describes changes that we plan to make on the hotplug branch, but t
 
 ### Misc
 
+(Sept. 19) Windows (and Linux?) notification engines don't call `PaDevicesChangedCallback` when default devices change.
+
 Device info `connectionId` has been added, but it is not yet correctly persistent for the host APIs that support refresh (DirectSound and WDM/KS)
 
 ### Remove Error Return From CommitDeviceInfos/DisposeDeviceInfos Internal Interface.
