@@ -24,6 +24,8 @@ During/after calling `Pa_RefreshDeviceList()`:
 * The device list is updated with the currently connected devices (similar to calling `Pa_Initialize()`)
 * No device notifications are dropped during refresh. If devices are inserted/removed during refresh an additional notification may be received just before `Pa_RefreshDeviceList()` returns.
 * (?) `PaDeviceInfo` pointers for disconnected devices become invalid 
+* The following values relating to default devices may change after a successful call to `Pa_RefreshDeviceList()`: `PaHostApiInfo::defaultInputDevice`, `PaHostApiInfo::defaultOutputDevice`, `Pa_GetDefaultHostApi()`, `Pa_GetDefaultInputDevice()` and `Pa_GetDefaultOutputDevice()`. On failure they are unchanged.
+
 
 Unclear:
 
@@ -33,7 +35,7 @@ Unclear:
 Current Proposed API, From GIT Hotplug Branch
 ------------------------------------------------
 
-(Updated September 2, 2016)
+(Updated September 19, 2016)
 
 This section describes the current proposed API that is available in the hotplug branch in GIT here:
 [https://app.assembla.com/spaces/portaudio/git/source/hotplug?type=branch](https://app.assembla.com/spaces/portaudio/git/source/hotplug?type=branch)
@@ -45,11 +47,13 @@ The public hotplug API is listed below in full (this was derived from a diff of 
 `Pa_Initialize()` is extended with the following information:
 
 ```
- @note The device list returned by Pa_GetDeviceCount() et al. is frozen
- when Pa_Initialize() is called. The device list is not automatically updated
- when hardware devices are connected or disconnected. To refresh the list of devices,
- either call Pa_RefreshDeviceList() or uninitialize PortAudio using Pa_Terminate(),
- and then reinitialize it by calling Pa_Initialize().
+ @note The device list returned by Pa_GetDeviceCount() et al, default devices,
+ and the default host API are all frozen when Pa_Initialize() is called. The
+ device list is not automatically updated when hardware devices are connected or
+ disconnected. To refresh the list of devices, and default devices, either call
+ Pa_RefreshDeviceList() or uninitialize PortAudio using Pa_Terminate(),
+ and then reinitialize it by calling Pa_Initialize(). To register a callback
+ when native devices or defaults change, call Pa_SetDevicesChangedCallback().
 ```
 
 ### Pa_RefreshDeviceList()
@@ -57,7 +61,8 @@ The public hotplug API is listed below in full (this was derived from a diff of 
 A new `Pa_RefreshDeviceList()` function is added:
 
 ```
-/** Refresh the list devices to match currently available native audio devices.
+/** Refresh PortAudio's list of devices to reflect currently available
+ native audio devices. Also refreshes default devices and default host API.
 
  PortAudio's list of devices is usually frozen when Pa_Initialize() is
  called. Call Pa_RefreshDeviceList() to refresh PortAudio's device list
@@ -68,9 +73,12 @@ A new `Pa_RefreshDeviceList()` function is added:
  If the function succeeds, future calls to Pa_GetDeviceCount() may return
  a different count than before, all device indexes may refer to
  different devices, and any previously returned PaDeviceInfo pointers are
- invalidated.
+ invalidated. Default devices reflected by PaHostApiInfo.defaultInputDevice,
+ PaHostApiInfo.defaultOutputDevice and global defaults returned by
+ Pa_GetDefaultHostApi(), Pa_GetDefaultInputDevice() and
+ Pa_GetDefaultOutputDevice() may changed.
 
- If the function fails, the device list is unchanged.
+ If the function fails, the device list and defaults are unchanged.
 
  @note Open streams will not be affected by calls to this function.
  */
@@ -84,8 +92,10 @@ It is possible to register a callback that is called when devices are inserted a
 ```
 /** Functions of type PaDevicesChangedCallback are implemented by PortAudio
  clients. They can be registered with PortAudio using the Pa_SetDevicesChangedCallback
- function. Once registered they are called when available native audio devices
- may have changed. For example, when a USB audio device is connected or disconnected.
+ function. Once registered, a callback is invoked whenever available native audio
+ devices may have changed. For example, when a USB audio device is connected or
+ disconnected. The callback is also invoked whenever the native default device
+ selection changes.
 
  When the callback is invoked, there is no change to the devices listed by
  PortAudio. To update PortAudio's view of the device list, the client
@@ -106,21 +116,23 @@ typedef void PaDevicesChangedCallback( void *userData );
 
 
 /** Register a callback function that will be called when native audio devices
- become available or unavailable. See the description of PaDevicesChangedCallback
- for further details about when the callback will be called.
+ become available or unavailable, and when native default devices change.
+ See the description of PaDevicesChangedCallback for further details about
+ when the callback will be called.
 
  @param userData A client supplied pointer that is passed to the devices changed
  callback.
 
- @param devicesChangedCallback a pointer to a function with the same signature
- as PaDevicesChangedCallback, which will be called when native devices become
- available or unavailable. Passing NULL for this parameter will un-register a
- previously registered devices changed callback function.
+ @param devicesChangedCallback a pointer to a callback function with the same
+ signature as PaDevicesChangedCallback. Passing NULL for this parameter will
+ un-register a previously registered callback function.
 
  @return on success returns paNoError, otherwise an error code indicating the
  cause of the error.
 
- @see PaStreamFinishedCallback
+ @note Only one function pointer may be registered at a time.
+
+ @see PaDevicesChangedCallback
 */
 PaError Pa_SetDevicesChangedCallback( void *userData, PaDevicesChangedCallback* devicesChangedCallback );
 ```
