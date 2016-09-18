@@ -170,6 +170,8 @@ typedef struct {
 
 `connectionId`s are unique and not reused (until PA is terminated). Disconnecting and reconnecting a device results in a new `connectionId` value. If a device is not disconnected, it should retain the same `connectionId` across calls to `Pa_RefreshDeviceList()`. There may be corner-cases where there is no programmatic way to implement this behavior -- we will have to finish the implementations to learn this.
 
+(Sept. 19) *IMPLEMENTATION GOAL:* We are currently trying to implement the invariant: "The `connectionId` is guaranteed to change whenever the device is disconnected, even if it is immediately reconnected." If experience shows that this is not feasible we will fall back to the  relaxed specification "may be assigned a new `connectionId`".
+
 Use case: 5 identical USB microphones (all with the same name, indistinguishable except for their PA device index and connection id), use `connectionId` to correlate individual devices across device list refresh. Disconnect one device, others retain their `connectionIds`. (Host API implementations will need to use low-level knowledge such as USB connection paths to implement this).
 
 N.B.: `connectionId` is considered orthogonal to the “persistent device identifiers” concept discussed below.
