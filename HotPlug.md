@@ -317,6 +317,42 @@ Other files with minor changes
 * `pa_win_wmme.c` zero function ptrs for no-op device refresh
 
 
+
+Tests and Testing
+-----------------
+
+(Last Updated September 19)
+
+At the time of writing, testing is very ad-hoc. We need to write more tests, and to test each implementation in detail. Some tests are on feature branches, not yet merged to hotplug (links below).
+
+
+### Scenarios That We Can (At Least Partially) Test Today
+
+
+* Test that the `PaDevicesChanged` callback is invoked, and that `Pa_RefreshDeviceList() `adds/removes devices. [hotplug:patest_refresh_device_list.c](https://app.assembla.com/spaces/portaudio/git/source/hotplug/test/patest_refresh_device_list.c)
+
+* Test that streams do not hang when the stream's device(s) are unplugged (callback, `Pa_ReadStream()`, `Pa_WriteStream()`. [hotplug:patest_unplug.c](https://app.assembla.com/spaces/portaudio/git/source/hotplug/test/patest_unplug.c) [rb-hotplug-wmme:patest_unplug.c](https://app.assembla.com/spaces/portaudio/git/source/rb-hotplug-wmme/test/patest_unplug.c) [rb-hotplug-wmme:patest_unplug_readwrite.c](https://app.assembla.com/spaces/portaudio/git/source/rb-hotplug-wmme/test/patest_unplug_readwrite.c) 
+
+* Test that streams can be aborted, stopped and/or closed without hanging after a streaming device is disconnected. [rb-hotplug-wmme:patest_unplug.c](https://app.assembla.com/spaces/portaudio/git/source/rb-hotplug-wmme/test/patest_unplug.c) [rb-hotplug-wmme:patest_unplug_readwrite.c](https://app.assembla.com/spaces/portaudio/git/source/rb-hotplug-wmme/test/patest_unplug_readwrite.c)  (Test is very preliminary, requires manual manipulation of `#if` to test the stop and abort cases.)
+
+
+### Scenarious That Need New Tests
+
+In all cases below, tests involving streams need to test input-only, output-only, full-duplex, callback and blocking read/write streams.
+
+* Test that unreleated streams are not affected by `PaDevicesChanged` callback and calls to `Pa_RefreshDeviceList() `
+
+* Test that streams becomes inactive and enters the correct error state when their device is unpluged (requires updated specification of the stream state machine for asynchronous errors).
+
+* Test that the correct device is opened when calling `Pa_OpenStream()` after connecting a new device, but prior to calling `Pa_RefreshDevices()`. (There is a possible failure mode where a different device is opened, depending on how PA devices are matched to host API devices. This is likely buggy with WMME at the moment, a partial test would be to open each device with max channels to ensure we at least maybe have the correct devices by expecting paNoError or paDeviceUnavailable.)
+
+* Test that opening a disconnected device with `Pa_OpenStream()`, prior to calling `Pa_RefreshDeviceList()` returns `paDeviceUnavailable`.
+
+* Test that default device changes are notified, and that defaults are updated (maybe extend `patest_refresh_device_list.c` to indicate default devices? [Erik Bunce's patch](https://app.assembla.com/spaces/portaudio/tickets/11/details?comment=65652633) might give some ideas.)
+
+* Could have a test that plays audio out the default device and "follows" the current default device(s) when they change.
+
+
 Proposed Changes/Additions to Hotplug Branch
 -----------------
 
