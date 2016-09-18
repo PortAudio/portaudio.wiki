@@ -24,7 +24,7 @@ During/after calling `Pa_RefreshDeviceList()`:
 * The device list is updated with the currently connected devices (similar to calling `Pa_Initialize()`)
 * No device notifications are dropped during refresh. If devices are inserted/removed during refresh an additional notification may be received just before `Pa_RefreshDeviceList()` returns.
 * (?) `PaDeviceInfo` pointers for disconnected devices become invalid 
-* The following values relating to default devices may change after a successful call to `Pa_RefreshDeviceList()`: `PaHostApiInfo::defaultInputDevice`, `PaHostApiInfo::defaultOutputDevice`, `Pa_GetDefaultHostApi()`, `Pa_GetDefaultInputDevice()` and `Pa_GetDefaultOutputDevice()`. On failure they are unchanged.
+* (Sept. 19) The following values relating to default devices may change after a successful call to `Pa_RefreshDeviceList()`: `PaHostApiInfo::defaultInputDevice`, `PaHostApiInfo::defaultOutputDevice`, `Pa_GetDefaultHostApi()`, `Pa_GetDefaultInputDevice()` and `Pa_GetDefaultOutputDevice()`. On failure they are unchanged.
 
 
 Unclear:
@@ -84,6 +84,8 @@ A new `Pa_RefreshDeviceList()` function is added:
  */
 PaError Pa_RefreshDeviceList( void );
 ```
+
+(Sept. 19) In addition to refreshing the device list, `Pa_RefreshDeviceList()` updates default devices. This was already being done in the prototype implementations and is now explicit in the API documentation. Updating default devices has the consequence that the default host API may change. (The default host API is specified as the first host API with an available device.) The implementation of `Pa_RefreshDeviceList()` has been updated to correctly update the default host API in hotplug branch.
 
 ### Get a Callback When Native Devices Are Connected/Disconnected
 
@@ -381,6 +383,9 @@ Robert pointed out that WASAPI has its own notification mechanism  for insertion
 Sqweek raised the issue of “Default output device” transparently switching between headphone and speakers when headphones are plugged in. It’s not clear whether this conflicts with our goal of hotplug not messing with open streams. Ross thinks this is a detail for individual host APIs to resolve, but noted that "not messing with open streams" refers to not messing with streams that involve streams that are *not related* to the connected/disconnected devices.
 
 It is possible that `PaDevicesChangedCallback` could return additional information, for example: it could specify which APIs were affected, and whether it is a connection, disconnection, or unknown event. Adding this functionality only makes sense if we can reliably source this information -- until we have more implementation experience that's not clear. For now we have the lowest common denominator: "something changed".
+
+(Sept. 19) On the mailing list we discussed the idea that the `PaDevicesChangedCallback` could have a parameter to indicate whether the notification involved a device list change, or a default device change. This could be done by adding a flags parameter to the callback, with values such as `{ paDeviceAdded, paDeviceRemoved, paDefaultDeviceChanged }`. This is only practical if such granularity can be implemented on all platforms. See the mailing list thread for further discussion:
+[https://lists.columbia.edu/pipermail/portaudio/2016-September/000761.html](https://lists.columbia.edu/pipermail/portaudio/2016-September/000761.html)
 
 There are two ways to generate an updated device list: (1) do a full rescan and then cross-correlate to the old device list to synchronise connectionIds, (2) only scan new devices, reuse device info records from previous scan (requires reference counting device records). Different host APIs may use different schemes, but scheme 2 (partial/minimal rescan) is preferred.
 
