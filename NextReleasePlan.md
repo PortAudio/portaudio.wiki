@@ -13,17 +13,12 @@ h2. Proposed Schedule
 
 h2. YES - include these
 
-[[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3772573|Correction to WASAPI host API implementation for WinRT platform]] - needs response from Dmitry
+[[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3752003|pa_mac_core_blocking: fix hang when running stream stopped]] - Needs Ross' approval. Not critical because it fixes a problem with multiple threads, which is not necessarily supported.
 
-Fix for [[url:https://app.assembla.com/spaces/portaudio/tickets/251-callback-hangs-after-upgrading-to-alsa-lib-1-1-2-on-linux/details|callback hangs after upgrading to alsa-lib 1.1.2 on Linux]] - tested, needs Git MergeRequest
+[[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3751483|Update PortAudio CMake Support]] - Robert has okayed it
 
 h2. MAYBE
 
-Ross says there are some internal changes and refactoring for HotPlug that could go in now without making any API changes.
-
-[[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3752003|pa_mac_core_blocking: fix hang when running stream stopped]] - Needs Ross' approval. Not critical because it fixes a problem with multiple threads, which is not necessarily supported.
-
-[[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3751483|Update PortAudio CMake Support]] - needs testing and review
 
 h2. NO - include in a future release
 
@@ -31,6 +26,7 @@ Hotplug feature.
 
 [[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3719213|Portaudio PulseAudio HostAPI]] This is a very useful new feature. But it has not been tested much. Ross says it could have a big impact if it gets rushed into Linux distros. So let's test it awhile in the nightly snapshot before releasing it as "stable".
 
+Ross says there are some internal changes and refactoring for HotPlug that could go in now without making any API changes.
 
 h2. Already Merged
 
@@ -40,4 +36,6 @@ The release is made directly from master So any changes that are already merged 
 * Use Git SHA instead of SVN revision for versionText
 * pa_mac_core: fix assert when reading or writing with non-power of 2 channels, now Scarlett 6i6 works
 * pa_mac_core: stop stream instead of asserting when device unplugged
-
+* [[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3772573|Correction to WASAPI host API implementation for WinRT platform]]
+* Fix for [[url:https://app.assembla.com/spaces/portaudio/tickets/251-callback-hangs-after-upgrading-to-alsa-lib-1-1-2-on-linux/details|callback hangs after upgrading to alsa-lib 1.1.2 on Linux]]
+* [[https://app.assembla.com/spaces/portaudio/git/merge_requests/3848293 | Remove Microsoft Copyright Header Files]]
