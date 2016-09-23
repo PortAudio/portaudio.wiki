@@ -38,11 +38,11 @@ The release is made directly from master So any changes that are already merged 
 * pa_mac_core: stop stream instead of asserting when device unplugged
 * [[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3772573|Correction to WASAPI host API implementation for WinRT platform]]
 * Fix for [[url:https://app.assembla.com/spaces/portaudio/tickets/251-callback-hangs-after-upgrading-to-alsa-lib-1-1-2-on-linux/details|callback hangs after upgrading to alsa-lib 1.1.2 on Linux]]
-* [[https://app.assembla.com/spaces/portaudio/git/merge_requests/3848293 | Remove Microsoft Copyright Header Files]]
+* [[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3848293|Remove Microsoft Copyright Header Files]]
 
 
 h2. Full List of Changes
 
 Here's the full list of commits since the last stable snapshot:
 
-https://app.assembla.com/spaces/portaudio/git/compare/portaudio:master...portaudio:pa_stable_v19_20140130_r1919
+[[url:https://app.assembla.com/spaces/portaudio/git/compare/portaudio:master%2e..portaudio:pa_stable_v19_20140130_r1919|master:HEAD vs pa_stable_v19_20140130_r1919]]
