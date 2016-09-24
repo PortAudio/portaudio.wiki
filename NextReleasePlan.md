@@ -13,11 +13,17 @@ h2. Proposed Schedule
 
 h2. YES - include these
 
-[[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3752003|pa_mac_core_blocking: fix hang when running stream stopped]] - Needs Ross' approval. Not critical because it fixes a problem with multiple threads, which is not necessarily supported.
+[[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3752003|pa_mac_core_blocking: fix hang when running stream stopped]] - Waiting for Phil to resolve final comments and merge.
 
-[[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3751483|Update PortAudio CMake Support]] - Robert has okayed it
+[[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3751483|Update PortAudio CMake Support]] - Robert has okayed it, waiting for Phil's OK.
+
+[[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3873413|pa_front: bump version to 19.5.1 for release]] - Currently discussing which version to use, how to handle host-API specific API updates.
 
 h2. MAYBE
+
+[[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3876603|Doxygen documentation tweaks]] - Waiting for +1
+
+
 
 
 h2. NO - include in a future release
