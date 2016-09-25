@@ -125,9 +125,7 @@ h3. Windows
 
 h3. WASAPI
 
-* pa_win_wasapi: ported to WinRT (UWP) platform, compatibility fixes to compile PortAudio as Windows Store library (only WASAPI hostapi is compatible with Windows Store APIs)
-  MR https://assembla.com/code/portaudio/git/merge_requests/3643753
-  MR https://assembla.com/code/portaudio/git/merge_requests/3772573
+* pa_win_wasapi: ported to WinRT (UWP) platform, compatibility fixes to compile PortAudio as Windows Store library (only WASAPI hostapi is compatible with Windows Store APIs) [[url:https://assembla.com/code/portaudio/git/merge_requests/3643753|MR 3643753]] [[url:https://assembla.com/code/portaudio/git/merge_requests/3772573|MR 3772573]]
 * pa_win_wasapi: use InterlockedXXX APIs to secure inter-thread r/w access to variables to avoid possible deadlocks or logic corruption
 * pa_win_wasapi: workaround to avoid PaWasapi_Initialize() failure when enumerating devices and device fails to report min/default periods
 * pa_win_wasapi: support for setting the WASAPI's AudioClientProperties options via PaWasapiStreamInfo
