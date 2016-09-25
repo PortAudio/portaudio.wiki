@@ -114,10 +114,7 @@ h3. Mac
 * pa_mac_core: Fix assert when reading or writing with non-power of 2 channels. Ticket #229
 * pa_mac_core: stop stream instead of asserting (crashing) under certain conditions. Ticket #158
 * pa_mac_core: fixed copy-pasto: last host error was being associated with paInDevelopment host api not paCoreAudio
-* pa_mac_core: Olivier's device name patch for os x
-  commit 55adee0a9062c432e8d40e638f12aae43380092a
-  Author: bejayoharen <bejayoharen@0f58301d-fd10-0410-b4af-bbb618454e57>
-  Date:   Sat Jun 28 16:28:17 2014 +0000
+* pa_mac_core: Olivier's device name patch for os x [[url:https://app.assembla.com/spaces/portaudio/git/commits/55adee0a9062c432e8d40e638f12aae43380092a|55adee0a90]]
 
 h3. Windows
 
@@ -138,10 +135,7 @@ h3. WASAPI
 
 h3. WDM/KS
 
-* pa_win_wdmks: Leland's patch for WDM-KS, should take care of some of the problems referenced here [[url:http://sites.music.columbia.edu/pipermail/portaudio/2014-August/016246.html|http://sites.music.columbia.edu/pipermail/portaudio/2014-August/016246.html]]
-  commit d7085cb226fb8d2974e281b3ea25d89a401d85c3
-  Author: robiwan <robiwan@0f58301d-fd10-0410-b4af-bbb618454e57>
-  Date:   Fri Aug 15 06:35:32 2014 +0000
+* pa_win_wdmks: Leland's patch for WDM-KS, should take care of some of the problems referenced here [[url:http://sites.music.columbia.edu/pipermail/portaudio/2014-August/016246.html|http://sites.music.columbia.edu/pipermail/portaudio/2014-August/016246.html]] [[url:https://app.assembla.com/spaces/portaudio/git/commits/d7085cb226fb8d2974e281b3ea25d89a401d85c3|d7085cb226]]
 * pa_win_wdmks: Support for default device (see caveat for input devices though in ScanDeviceInfos).
 * pa_win_wdmks: Added possibility to set channel mask.
 
