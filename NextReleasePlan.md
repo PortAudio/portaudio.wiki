@@ -13,11 +13,11 @@ h2. Proposed Schedule
 
 h2. YES - include these
 
-
-h2. MAYBE
-
+[[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3881793|Document API Version Availability (e.g. `Available as of 19.5.0`).]] - Waiting for +1
 [[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3876603|Doxygen documentation: Fix Front Page formatting%2C fix broken links%2C link to MinGW build instructions on Wiki]] - Waiting for +1
 
+
+h2. MAYBE
 
 h2. NO - include in a future release
 
