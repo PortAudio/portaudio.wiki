@@ -13,7 +13,11 @@ h2. Proposed Schedule
 
 h2. YES - include these
 
+(No more changes planned at this stage)
+
 h2. MAYBE
+
+(No more changes planned at this stage)
 
 h2. NO - include in a future release
 
@@ -85,3 +89,93 @@ h2. Full List of Changes
 Here's the full list of commits since the last stable snapshot:
 
 [[url:https://app.assembla.com/spaces/portaudio/git/compare/portaudio:master%2e..portaudio:pa_stable_v19_20140130_r1919|master:HEAD vs pa_stable_v19_20140130_r1919]]
+
+In summary:
+
+* Add new version number API (see above)
+* Updated version number to 19.6.0
+* Various documentation improvements, including:
+ * Update docs for building on Linux
+ * Clarified safety of operations in callback
+* CMake support for Unix platforms (thanks to Nick Appleton) 
+  MR: https://app.assembla.com/spaces/portaudio/git/merge_requests/3751483
+  commit 3765e908c24b8163e86c450924655237b010030c
+* Moved repository to Git
+* pa_process: Fix output channel adaption by not skipping the conversion when the host and user number-of-channels are not equal. Reported by Leif Asbrink.
+  commit c0c0cb1414bb75efe90b0a0d4cc2f855afe9d3d3
+* C++ binding: make operator == and != const. thanks to Riot for patch. ticket #230
+
+
+h3. Linux
+
+* pa_linux_alsa: fix hang in callback caused by abort
+  Ticket #251
+  MR https://assembla.com/code/portaudio/git/merge_requests/3834073
+  commit 52bd2afb1ddca18ba76bb35c4088c1208edf3f6f
+
+
+h3. Mac
+
+* Update configure files for Mac OS X El Capitan, 10.11 SDK
+* pa_mac_core_blocking: fix hang when running stream stopped (add timeout)
+  Ticket #252
+  MR https://assembla.com/code/portaudio/git/merge_requests/3829453
+  commit b69214bcb421798a9e8ff585060b7421063f1211
+* pa_mac_core: Fix assert when reading or writing with non-power of 2 channels.
+  Ticket 229
+  commit e111b3a269ae69c8c083ca4a2a3e3d66828d9ddc
+  Merged-on: https://assembla.com/code/portaudio/git/merge_requests/3299213
+* pa_mac_core: stop stream instead of asserting (crashing) under certain conditions
+  commit 89d176178b1e23e32d34b504fd60e1276e3a57fc
+  Merged-on: https://assembla.com/code/portaudio/git/merge_requests/3218623
+  Ticket 158
+* pa_mac_core: fixed copy-pasto: last host error was being associated with paInDevelopment host api not paCoreAudio
+* pa_mac_core: Olivier's device name patch for os x
+  commit 55adee0a9062c432e8d40e638f12aae43380092a
+  Author: bejayoharen <bejayoharen@0f58301d-fd10-0410-b4af-bbb618454e57>
+  Date:   Sat Jun 28 16:28:17 2014 +0000
+
+ 
+h3. Windows
+
+* win: Removed Microsoft copyright include files from src/hostapi/wasapi/mingw-include (may affect MinGW builds)
+* win: Removed MSVC dependence on ksguid.lib from src/os/win/pa_win_wdmks_utils.c (ksguid.lib is no longer in Platform SDK 8.0, always use static instances of GUID.)
+* win mingw: Issue #234 fixed typo in configure and configure.in affecting mingw builds.
+
+
+h3. WASAPI
+
+* pa_win_wasapi: Correction to WASAPI host API implementation for WinRT platform
+  commit 05da7a854db5e28794311a7ea4f394cbce2cd0e4
+  MR https://assembla.com/code/portaudio/git/merge_requests/3772573
+* pa_win_wasapi: made ActivateAudioInterface_WINRT more universal in terms of getting other audio interfaces, for example IAudioEndpointVolume
+  commit e1d4ec666443ab16c25f06268ec4f86584463ca6
+* pa_win_wasapi: return E_NOINTERFACE in PaActivateAudioInterfaceCompletionHandler::QueryInterface, use C-style API for calling interface functions
+  commit 72dd5db968c95200beab2c44cbaa1e9e44ea7782
+* pa_win_wasapi: ported to WinRT (UWP) platform, compatibility fixes to compile PortAudio as Windows Store library (only WASAPI hostapi is compatible with Windows Store APIs)
+  MR https://assembla.com/code/portaudio/git/merge_requests/3643753
+* pa_win_wasapi: use InterlockedXXX APIs to secure inter-thread r/w access to variables to avoid possible deadlocks or logic corruption
+* pa_win_wasapi: workaround to avoid PaWasapi_Initialize() failure when enumerating devices and device fails to report min/default periods
+* pa_win_wasapi: support for setting the WASAPI's AudioClientProperties options via PaWasapiStreamInfo
+
+
+h3. WDM/KS
+
+* pa_win_wdmks: Leland's patch for WDM-KS, should take care of some of the problems referenced here http://music.columbia.edu/pipermail/portaudio/2014-August/0162
+  commit d7085cb226fb8d2974e281b3ea25d89a401d85c3
+  Author: robiwan <robiwan@0f58301d-fd10-0410-b4af-bbb618454e57>
+  Date:   Fri Aug 15 06:35:32 2014 +0000
+* pa_win_wdmks: Support for default device (see caveat for input devices though in ScanDeviceInfos).
+* pa_win_wdmks: Added possibility to set channel mask.
+
+
+h3. WMME
+
+* pa_win_wmme: avoid potential (but highly unlikely) overflow in buffer size in call to WideCharToMultiByte if a device name length exceeds INT_MAX.
+* pa_win_wmme: correctly convert device names to UTF-8, see ticket #224. Thanks to Tobias Erichsen for the patch.
+
+
+h3. DirectSound
+
+* pa_win_ds: correctly output device names as UTF-8 when compiled with UNICODE defined. Note that this patch may not be correct if UNICODE is not defined.
+
