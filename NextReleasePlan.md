@@ -122,13 +122,13 @@ h3. Mac
   MR https://assembla.com/code/portaudio/git/merge_requests/3829453
   commit b69214bcb421798a9e8ff585060b7421063f1211
 * pa_mac_core: Fix assert when reading or writing with non-power of 2 channels.
-  Ticket 229
+  Ticket #229
   commit e111b3a269ae69c8c083ca4a2a3e3d66828d9ddc
   Merged-on: https://assembla.com/code/portaudio/git/merge_requests/3299213
 * pa_mac_core: stop stream instead of asserting (crashing) under certain conditions
   commit 89d176178b1e23e32d34b504fd60e1276e3a57fc
   Merged-on: https://assembla.com/code/portaudio/git/merge_requests/3218623
-  Ticket 158
+  Ticket #158
 * pa_mac_core: fixed copy-pasto: last host error was being associated with paInDevelopment host api not paCoreAudio
 * pa_mac_core: Olivier's device name patch for os x
   commit 55adee0a9062c432e8d40e638f12aae43380092a
@@ -145,15 +145,9 @@ h3. Windows
 
 h3. WASAPI
 
-* pa_win_wasapi: Correction to WASAPI host API implementation for WinRT platform
-  commit 05da7a854db5e28794311a7ea4f394cbce2cd0e4
-  MR https://assembla.com/code/portaudio/git/merge_requests/3772573
-* pa_win_wasapi: made ActivateAudioInterface_WINRT more universal in terms of getting other audio interfaces, for example IAudioEndpointVolume
-  commit e1d4ec666443ab16c25f06268ec4f86584463ca6
-* pa_win_wasapi: return E_NOINTERFACE in PaActivateAudioInterfaceCompletionHandler::QueryInterface, use C-style API for calling interface functions
-  commit 72dd5db968c95200beab2c44cbaa1e9e44ea7782
 * pa_win_wasapi: ported to WinRT (UWP) platform, compatibility fixes to compile PortAudio as Windows Store library (only WASAPI hostapi is compatible with Windows Store APIs)
   MR https://assembla.com/code/portaudio/git/merge_requests/3643753
+  MR https://assembla.com/code/portaudio/git/merge_requests/3772573
 * pa_win_wasapi: use InterlockedXXX APIs to secure inter-thread r/w access to variables to avoid possible deadlocks or logic corruption
 * pa_win_wasapi: workaround to avoid PaWasapi_Initialize() failure when enumerating devices and device fails to report min/default periods
 * pa_win_wasapi: support for setting the WASAPI's AudioClientProperties options via PaWasapiStreamInfo
