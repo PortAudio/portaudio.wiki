@@ -54,10 +54,10 @@ Prior to March 3, 2015, `Pa_GetVersion()` always returned 1899 in the `V19` vers
 On March 3, 2015, enhanced version retrieval APIs were added to `portaudio.h`:
 
 * `Pa_GetVersion()` now returns a useful number, e.g. 0x00130501 for 19.5.1
-* `paMakeVersionNumber` macro for comparing to `int` version returned by `Pa_GetVersion()`
-* `PaVersionInfo` struct with version major, minor, subminor, versionControlRevision, versionText
-* `Pa_GetVersionInfo()` gets `PaVersionInfo` struct
-* `Pa_GetVersionText()` is deprecated; use `Pa_GetVersionInfo()`
+* added `paMakeVersionNumber` macro for comparing to `int` version returned by `Pa_GetVersion()`
+* added `PaVersionInfo` struct with version major, minor, subminor, versionControlRevision, versionText
+* added `Pa_GetVersionInfo()` gets `PaVersionInfo` struct
+* `Pa_GetVersionText()` is deprecated; use `Pa_GetVersionInfo()->versionText`
 
 On March 3, 2015, the version number was set to 19.5.0. (5 was chosen to reflect that there were 4 prior V19 stable snapshots.)
 
