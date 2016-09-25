@@ -15,7 +15,7 @@ h2. YES - include these
 
 [[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3751483|Update PortAudio CMake Support]] - Robert has okayed it, waiting for Phil's OK.
 
-[[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3873413|pa_front: bump version to 19.5.1 for release]] - Currently discussing which version to use, how to handle host-API specific API updates.
+[[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3873413|pa_front: bump version to 19.6.0 for release]] - Currently discussing which version to use, how to handle host-API specific API updates.
 
 h2. MAYBE
 
