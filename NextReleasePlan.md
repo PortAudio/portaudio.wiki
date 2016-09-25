@@ -95,8 +95,8 @@ In summary:
 * Add new version number API (see above)
 * Updated version number to 19.6.0
 * Various documentation improvements, including:
- * Update docs for building on Linux
- * Clarified safety of operations in callback
+** Update docs for building on Linux
+** Clarified safety of operations in callback
 * CMake support for Unix platforms (thanks to Nick Appleton) 
 * Moved repository to Git
 * pa_process: Fix output channel adaption by not skipping the conversion when the host and user number-of-channels are not equal. Reported by Leif Asbrink.
