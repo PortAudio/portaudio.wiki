@@ -99,40 +99,26 @@ In summary:
 ** Clarified safety of operations in callback
 * CMake support for Unix platforms (thanks to Nick Appleton) 
 * Moved repository to Git
-* pa_process: Fix output channel adaption by not skipping the conversion when the host and user number-of-channels are not equal. Reported by Leif Asbrink.
-* C++ binding: make operator == and != const. thanks to Riot for patch. ticket #230
+* pa_process: Fix output channel adaption by not skipping the conversion when the host and user number-of-channels are not equal. Reported by Leif Asbrink. [[url:https://app.assembla.com/spaces/portaudio/git/commits/c0c0cb1414bb75efe90b0a0d4cc2f855afe9d3d3|c0c0cb1414]]
+* C++ binding: make operator == and != const. Thanks to Riot for patch. Ticket #230
 
 
 h3. Linux
 
-* pa_linux_alsa: fix hang in callback caused by abort
-  Ticket #251
-  MR https://assembla.com/code/portaudio/git/merge_requests/3834073
-  commit 52bd2afb1ddca18ba76bb35c4088c1208edf3f6f
-
+* pa_linux_alsa: fix hang in callback caused by abort. Ticket #251
 
 h3. Mac
 
 * Update configure files for Mac OS X El Capitan, 10.11 SDK
-* pa_mac_core_blocking: fix hang when running stream stopped (add timeout)
-  Ticket #252
-  MR https://assembla.com/code/portaudio/git/merge_requests/3829453
-  commit b69214bcb421798a9e8ff585060b7421063f1211
-* pa_mac_core: Fix assert when reading or writing with non-power of 2 channels.
-  Ticket #229
-  commit e111b3a269ae69c8c083ca4a2a3e3d66828d9ddc
-  Merged-on: https://assembla.com/code/portaudio/git/merge_requests/3299213
-* pa_mac_core: stop stream instead of asserting (crashing) under certain conditions
-  commit 89d176178b1e23e32d34b504fd60e1276e3a57fc
-  Merged-on: https://assembla.com/code/portaudio/git/merge_requests/3218623
-  Ticket #158
+* pa_mac_core_blocking: fix hang when running stream stopped (add timeout). Ticket #252
+* pa_mac_core: Fix assert when reading or writing with non-power of 2 channels. Ticket #229
+* pa_mac_core: stop stream instead of asserting (crashing) under certain conditions. Ticket #158
 * pa_mac_core: fixed copy-pasto: last host error was being associated with paInDevelopment host api not paCoreAudio
 * pa_mac_core: Olivier's device name patch for os x
   commit 55adee0a9062c432e8d40e638f12aae43380092a
   Author: bejayoharen <bejayoharen@0f58301d-fd10-0410-b4af-bbb618454e57>
   Date:   Sat Jun 28 16:28:17 2014 +0000
 
- 
 h3. Windows
 
 * win: Removed Microsoft copyright include files from src/hostapi/wasapi/mingw-include (may affect MinGW builds)
