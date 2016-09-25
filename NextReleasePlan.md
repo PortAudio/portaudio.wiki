@@ -98,11 +98,8 @@ In summary:
  * Update docs for building on Linux
  * Clarified safety of operations in callback
 * CMake support for Unix platforms (thanks to Nick Appleton) 
-  MR: https://app.assembla.com/spaces/portaudio/git/merge_requests/3751483
-  commit 3765e908c24b8163e86c450924655237b010030c
 * Moved repository to Git
 * pa_process: Fix output channel adaption by not skipping the conversion when the host and user number-of-channels are not equal. Reported by Leif Asbrink.
-  commit c0c0cb1414bb75efe90b0a0d4cc2f855afe9d3d3
 * C++ binding: make operator == and != const. thanks to Riot for patch. ticket #230
 
 
