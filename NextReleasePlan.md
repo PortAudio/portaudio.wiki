@@ -114,7 +114,7 @@ h3. Mac
 * pa_mac_core: Fix assert when reading or writing with non-power of 2 channels. Ticket #229
 * pa_mac_core: stop stream instead of asserting (crashing) under certain conditions. Ticket #158
 * pa_mac_core: fixed copy-pasto: last host error was being associated with paInDevelopment host api not paCoreAudio
-* pa_mac_core: Olivier's device name patch for os x [[url:https://app.assembla.com/spaces/portaudio/git/commits/55adee0a9062c432e8d40e638f12aae43380092a|55adee0a90]]
+* pa_mac_core: Fix for truncated device names e.g. 'Built-in Microph' from Olivier Tristan. [[url:https://app.assembla.com/spaces/portaudio/git/commits/55adee0a9062c432e8d40e638f12aae43380092a|55adee0a90]]
 
 h3. Windows
 
