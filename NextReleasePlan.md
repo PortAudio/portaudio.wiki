@@ -19,7 +19,7 @@ h2. YES - include these
 
 h2. MAYBE
 
-[[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3876603|Doxygen documentation: Fix Front Page formatting, fix broken links, link to MinGW build instructions on Wiki]] - Waiting for +1
+[[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3876603|Doxygen documentation: Fix Front Page formatting%2C fix broken links%2C link to MinGW build instructions on Wiki]] - Waiting for +1
 
 
 
