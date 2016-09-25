@@ -13,10 +13,6 @@ h2. Proposed Schedule
 
 h2. YES - include these
 
-[[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3881793|Document API Version Availability (e.g. `Available as of 19.5.0`).]] - Waiting for +1
-[[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3876603|Doxygen documentation: Fix Front Page formatting%2C fix broken links%2C link to MinGW build instructions on Wiki]] - Waiting for +1
-
-
 h2. MAYBE
 
 h2. NO - include in a future release
@@ -41,7 +37,8 @@ The release is made directly from master So any changes that are already merged 
 * [[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3829453|pa_mac_core_blocking: fix hang when running stream stopped]]
 * [[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3751483|Update PortAudio CMake Support]] - Robert has okayed it, need to get more testers during RC
 * [[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3873413|pa_front: bump version to 19.6.0 for release]] - Updated from 19.5 --> 19.6 due to extension added to WASAPI host-API specific
-
+* [[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3881793|Document API Version Availability (e.g. `Available as of 19.5.0`).]]
+* [[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3876603|Doxygen documentation: Fix Front Page formatting%2C fix broken links%2C link to MinGW build instructions on Wiki]]
 
 h2. API/ABI Changes in This Release
 
