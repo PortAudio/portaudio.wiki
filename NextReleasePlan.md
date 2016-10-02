@@ -17,6 +17,9 @@ h2. YES - include these
 
 h2. MAYBE
 
+* [[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3915493|Fix for ticket #257: MinGW-w64: Inclusion of <winioctl.h> triggers multiple redefinition errors]]
+* Fix PA_LIBRARY_DEPENDENCIES problem with CMake/WMME: [[url:https://lists.columbia.edu/pipermail/portaudio/2016-September/000861.html]]
+
 (No more changes planned at this stage)
 
 h2. NO - include in a future release
