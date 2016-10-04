@@ -17,7 +17,6 @@ h2. YES - include these
 
 h2. MAYBE
 
-* [[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3915493|Fix for ticket #257: MinGW-w64: Inclusion of <winioctl.h> triggers multiple redefinition errors]]
 * Fix PA_LIBRARY_DEPENDENCIES problem with CMake/WMME: [[url:https://lists.columbia.edu/pipermail/portaudio/2016-September/000861.html]]
 
 (No more changes planned at this stage)
@@ -46,6 +45,7 @@ The release is made directly from master So any changes that are already merged 
 * [[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3873413|pa_front: bump version to 19.6.0 for release]] - Updated from 19.5 --> 19.6 due to extension added to WASAPI host-API specific
 * [[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3881793|Document API Version Availability (e.g. `Available as of 19.5.0`).]]
 * [[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3876603|Doxygen documentation: Fix Front Page formatting%2C fix broken links%2C link to MinGW build instructions on Wiki]]
+* [[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3915493|Fix for ticket #257: MinGW-w64: Inclusion of <winioctl.h> triggers multiple redefinition errors]]
 
 h2. API/ABI Changes in This Release
 
@@ -139,7 +139,7 @@ h3. WDM/KS
 * pa_win_wdmks: Leland's patch for WDM-KS, should take care of some of the problems referenced here [[url:http://sites.music.columbia.edu/pipermail/portaudio/2014-August/016246.html|http://sites.music.columbia.edu/pipermail/portaudio/2014-August/016246.html]] [[url:https://app.assembla.com/spaces/portaudio/git/commits/d7085cb226fb8d2974e281b3ea25d89a401d85c3|d7085cb226]]
 * pa_win_wdmks: Support for default device (see caveat for input devices though in ScanDeviceInfos).
 * pa_win_wdmks: Added possibility to set channel mask.
-
+* pa_win_wdmks: Fixed MinGW-w64 build: Inclusion of winioctl.h triggered multiple redefinition errors
 
 h3. WMME
 
