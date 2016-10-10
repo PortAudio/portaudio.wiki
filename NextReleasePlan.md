@@ -17,8 +17,6 @@ h2. YES - include these
 
 h2. MAYBE
 
-* Fix PA_LIBRARY_DEPENDENCIES problem with CMake/WMME: [[url:https://lists.columbia.edu/pipermail/portaudio/2016-September/000861.html]]
-
 (No more changes planned at this stage)
 
 h2. NO - include in a future release
@@ -46,6 +44,7 @@ The release is made directly from master So any changes that are already merged 
 * [[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3881793|Document API Version Availability (e.g. `Available as of 19.5.0`).]]
 * [[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3876603|Doxygen documentation: Fix Front Page formatting%2C fix broken links%2C link to MinGW build instructions on Wiki]]
 * [[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/3915493|Fix for ticket #257: MinGW-w64: Inclusion of <winioctl.h> triggers multiple redefinition errors]]
+* Fix PA_LIBRARY_DEPENDENCIES problem with CMake/WMME: [[url:https://lists.columbia.edu/pipermail/portaudio/2016-September/000861.html]]
 
 h2. API/ABI Changes in This Release
 
