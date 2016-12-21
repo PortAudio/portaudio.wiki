@@ -25,6 +25,7 @@
 * [[ReleaseNotes]]
   * [[pa_stable_v19_20110326]]
   * [[pa_stable_v19_20111121]]
+  * [[pa_stable_v190600_20161030]]
 * [[V19Contributors]]
 * [[Tips]]
   * [[Tips_AudioFiles]]
