@@ -2,7 +2,7 @@ h1. Release Notes
 
 
 * [[pa_stable_v19_20111121]] (November 21, 2011)
-* Full breakdown of what changed between the pa_stable_v19_20071207 and pa_stable_v19_20110326 stable snapshots at [[pa_stable_v19_20110326]].
+* [[pa_stable_v19_20110326]] (March 26, 2011) -- Full breakdown of what changed between the pa_stable_v19_20071207 and pa_stable_v19_20110326 stable snapshots.
 
 You can review the Git commit history here: [[https://app.assembla.com/spaces/portaudio/git/commits/list]]
 
