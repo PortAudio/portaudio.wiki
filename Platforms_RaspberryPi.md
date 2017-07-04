@@ -26,3 +26,6 @@ bin/paex_size
 
 Note that the default latency may be too low.
 [[url:https://www.assembla.com/spaces/portaudio/tickets/246]]
+
+Also note that: Alberto di Bene reported that he had to link with -lgcc to avoid linker errors when statically linking with libportaudio.a on Raspbian.
+
