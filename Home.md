@@ -18,7 +18,7 @@ h2. Links for everyone
 
 * [[Notes_about_building_PortAudio_with_MinGW| Building PortAudio with MinGW]]
 
-* [[Platforms| Platform Specific Notes, eg. BeagleBoard]]
+* [[Platforms| Platform Specific Notes]], eg. [[Platforms_Mac_OS_X| Mac OSX]], [[Platforms_RaspberryPi| Raspberry Pi]], [[Platforms_BeagleBoard| Beagle Board]]
 
 * [[tips/index| Useful Tips on real-time audio programming with PortAudio]]
 
