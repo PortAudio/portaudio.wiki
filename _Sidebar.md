@@ -14,6 +14,7 @@
   * [[Platforms_Mac_OS_X]]
   * [[Platforms_RaspberryPi]]
   * [[Platforms_BeagleBoard]]
+  * [[Platforms_Linux]]
 * [[MilestonesAndTickets]]
 * [[AboutListReviewTickets]]
 * [[V19ReleasePlan]]
