@@ -24,8 +24,11 @@ You can execute some examples in the bin folder:
 bin/paex_sine
 </code></pre>
 
-Note that the default latency may be too low.
-[[url:https://www.assembla.com/spaces/portaudio/tickets/246]]
+Note that the default latency may be too low: [[url:https://www.assembla.com/spaces/portaudio/tickets/246]]
+
+You may see lots of errors like this: ALSA lib pcm.c:2565:(snd_pcm_open_noupdate) Unknown PCM cards.pcm.front
+
+They can be safely ignored. That is a known issue:  [[url:https://app.assembla.com/spaces/portaudio/tickets/163]]
 
 Also note that: Alberto di Bene reported that he had to link with -lgcc to avoid linker errors when statically linking with libportaudio.a on Raspbian.
 
