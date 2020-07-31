@@ -2,7 +2,13 @@
 
 h1. Plan for Migrating Repository, Tickets, Wiki to GitHub
 
-h2. Original Plan by Ross Bencina from September 2019 email
+h2. Resources and Links
+
+* PortAudio Organization on GitHub [[url:https://github.com/PortAudio|https://github.com/PortAudio]]
+* [[url:https://lists.columbia.edu/pipermail/portaudio/2019-September/001918.html|Email thread from September 2019]]
+* [[url:https://lists.columbia.edu/pipermail/portaudio/2020-July/002148.html|Email thread from July 2020]]
+
+h2. Original High Level Plan by Ross Bencina from September 2019 email
 
 # Merge or discard open merge requests
 # Archive all repos and content currently on Assembla
@@ -12,3 +18,10 @@ I'm open to GitHub or GitLab*)
 # Port the wiki (I think Phil tried this alread?)
 # Port/rehost open tickets to new platform, and/or host closed tickets somewhere in static form. For example, this could take the form of a re-skinned static screen-scrape hosted at portaudio.com.
 # Put Assembla site into some kind of reduced/stub state.
+
+h2. How to Port Repository
+
+h2. How to Port Wiki
+
+h2. How to Port Tickets
+
