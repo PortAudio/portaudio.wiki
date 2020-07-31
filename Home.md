@@ -51,6 +51,8 @@ h2. Links mainly for PortAudio developers
 
 * [[AssemblaVsTracWikiMarkup]] - Hints on editing the new Wiki if you're more used to the old Trac markup
 
+* [[MigrationToGitHub]] - Plan for migrating from Assembla to GitHub
+
 If you're interested in contributing to the Wiki, the following pages have been suggested:
  * Link exchange page
  * A v18 vs v19 page
