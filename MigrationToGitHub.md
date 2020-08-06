@@ -7,6 +7,7 @@ h2. Resources and Links
 * PortAudio Organization on GitHub [[url:https://github.com/PortAudio|https://github.com/PortAudio]]
 * [[url:https://lists.columbia.edu/pipermail/portaudio/2019-September/001918.html|Email thread from September 2019]]
 * [[url:https://lists.columbia.edu/pipermail/portaudio/2020-July/002148.html|Email thread from July 2020]]
+* [[url:https://www.codeproject.com/Articles/5247083/Migrating-from-Assembla-to-Github-using-Automation|Migrating from Assembla to GitHub]]
 
 h2. Original High Level Plan by Ross Bencina from September 2019 email
 
