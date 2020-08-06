@@ -26,7 +26,10 @@ h2. Merge Requests
 Phil and Ross have reviewed the open merge requests and merged the few that made sense. The rest of the merge requests will be left open and ported across manually (or automatically) once the GitHub migration is complete.
 
 h2. How to Port Repository
-Steps recommended by Svein Seldal sveinse@seldal.com
+
+GitHub provides a [[url:https://docs.github.com/en/github/importing-your-projects-to-github/importing-source-code-to-github|GitHub Importer]] that can also match and modify authors.
+
+OR, here are manual steps provided by Svein Seldal
 
 <pre><code>git clone --mirror git@git.assembla.com:portaudio.git
 cd portaudio.git
@@ -36,7 +39,6 @@ git push github --tags
 </code></pre>
 
 Demo of this procedure at [[url:https://github.com/sveinse/sandbox4|https://github.com/sveinse/sandbox4]]
-
 
 h2. How to Port Wiki
 
