@@ -20,6 +20,10 @@ I'm open to GitHub or GitLab*)
 # Port/rehost open tickets to new platform, and/or host closed tickets somewhere in static form. For example, this could take the form of a re-skinned static screen-scrape hosted at portaudio.com.
 # Put Assembla site into some kind of reduced/stub state.
 
+h2. Merge Requests
+
+Phil and Ross have reviewed the open merge requests and merged the few that made sense.. The rest of the merge requests will be left open and ported across manually (or automatically) once the GitHub migration is complete.
+
 h2. How to Port Repository
 
 h2. How to Port Wiki
