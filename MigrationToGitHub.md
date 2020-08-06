@@ -16,7 +16,7 @@ h2. Original High Level Plan by Ross Bencina from September 2019 email
 # Work out which new host to use (I think Phil wants to go with GitHub, 
 I'm open to GitHub or GitLab*)
 # Port the git repo
-# Port the wiki (I think Phil tried this alread?)
+# Port the wiki (I think Phil tried this already?)
 # Port/rehost open tickets to new platform, and/or host closed tickets somewhere in static form. For example, this could take the form of a re-skinned static screen-scrape hosted at portaudio.com.
 # Put Assembla site into some kind of reduced/stub state.
 
