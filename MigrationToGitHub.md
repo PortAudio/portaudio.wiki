@@ -77,8 +77,9 @@ h3. Tickets
 
 Minimum requirements:
 
-* Ticket numbers: Retain ticket numbers -- needed because existing tickets and commit messages reference ticket numbers with # notation. [August 8: seems to be an issue with git ticket numbers being out of sync with our ticket numbers e.g. https://github.com/illuusio/test_portaudio_export/issues/288 is Assembla ticket #289 -- got out of sync on/after number 223.  This angle bracket text in #223 might have confused the parser: handle Unicode -> UTF-8 encoding. or maybe not.]
-Don’t need assembla ticket numbers in ticket name e.g. "[#123]" at start of name if we can get github ticket numbers to line up.
+* Ticket numbers: Retain ticket numbers -- needed because existing tickets and commit messages reference ticket numbers with # notation.
+* [August 8: seems to be an issue with git ticket numbers being out of sync with our ticket numbers e.g. https://github.com/illuusio/test_portaudio_export/issues/288 is Assembla ticket #289 -- got out of sync on/after number 223.  This angle bracket text in #223 might have confused the parser: handle Unicode -> UTF-8 encoding. or maybe not.]
+* Don’t need assembla ticket numbers in ticket name e.g. "[#123]" at start of name if we can get github ticket numbers to line up.
 * Assignee
 * Attachments
 * Milestones [DONE?]
