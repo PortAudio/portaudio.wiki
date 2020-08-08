@@ -77,8 +77,7 @@ h3. Tickets
 
 Minimum requirements:
 
-* Ticket numbers: Retain ticket numbers -- needed because existing tickets and commit messages reference ticket numbers with # notation.
-* [August 8: seems to be an issue with git ticket numbers being out of sync with our ticket numbers e.g. https://github.com/illuusio/test_portaudio_export/issues/288 is Assembla ticket #289 -- got out of sync on/after number 223.  This angle bracket text in #223 might have confused the parser: handle Unicode -> UTF-8 encoding. or maybe not.]
+* Ticket numbers: Retain ticket numbers -- needed because existing tickets and commit messages reference ticket numbers with # notation. See "Note" below about #223.
 * Don’t need assembla ticket numbers in ticket name e.g. "[#123]" at start of name if we can get github ticket numbers to line up.
 * Assignee
 * Attachments
@@ -86,6 +85,10 @@ Minimum requirements:
 * Status {New, Open, Closed, etc.} [DONE?]
 * Include commenter name in ticket comments somehow [e.g. next to date]
 * Retain ticket fields {Priority, Component, Keywords, Tags}, ideally as labels: https://docs.github.com/en/github/managing-your-work-on-github/applying-labels-to-issues-and-pull-requests
+
+Note: [August 8: seems to be an issue with git ticket numbers being out of sync with our ticket numbers e.g. https://github.com/illuusio/test_portaudio_export/issues/288 is Assembla ticket #289 -- got out of sync on/after number 223.
+It may be because Ticket #223 is broken in Assembla, or it may be a list instead of a real ticket. So it gets skipped. Assembla Ticket #224 is then assigned index #223 GitHub.
+We can probably fix this be putting in a dummy Ticket in the Ticket dump file.
 
 Important:
 * Create tickets either with original user name or special "PortAudio GitHub Import" user that we create
