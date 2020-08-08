@@ -88,7 +88,11 @@ Minimum requirements:
 
 Note: [August 8: seems to be an issue with git ticket numbers being out of sync with our ticket numbers e.g. https://github.com/illuusio/test_portaudio_export/issues/288 is Assembla ticket #289 -- got out of sync on/after number 223.
 It may be because Ticket #223 is broken in Assembla, or it may be a list instead of a real ticket. So it gets skipped. Assembla Ticket #224 is then assigned index #223 GitHub.
-We can probably fix this be putting in a dummy Ticket in the Ticket dump file.
+We can probably fix this be putting in a dummy Ticket in the Ticket dump file. Compare these two links.
+
+* [[url:https://app.assembla.com/spaces/portaudio/tickets/realtime_list?ticket=222|good ticket 222]]
+* [[url:https://app.assembla.com/spaces/portaudio/tickets/realtime_list?ticket=223|bad ticket 223]]
+* [[url:https://app.assembla.com/spaces/portaudio/tickets/realtime_list?ticket=224|good ticket 224]]
 
 Important:
 * Create tickets either with original user name or special "PortAudio GitHub Import" user that we create
