@@ -14,15 +14,11 @@ h2. Original High Level Plan by Ross Bencina from September 2019 email
 
 # Merge or discard open merge requests
 # Archive all repos and content currently on Assembla
-# Work out which new host to use (((decided: GitHub)))
+# Work out which new host to use [decided: GitHub]
 # Port the git repo
-# Port the wiki (I think Phil tried this already?)
+# Port the wiki
 # Port/rehost open tickets to new platform, and/or host closed tickets somewhere in static form. For example, this could take the form of a re-skinned static screen-scrape hosted at portaudio.com.
 # Put Assembla site into some kind of reduced/stub state.
-
-h2. Merge Requests
-
-Phil and Ross have reviewed the open merge requests and merged the few that made sense. The rest of the merge requests will be left open and ported across manually (or automatically) once the GitHub migration is complete.
 
 h2. How to Port Repository
 
@@ -43,3 +39,57 @@ h2. How to Port Wiki
 
 h2. How to Port Tickets
 
+h2. Goals, Priorities and Requirements
+
+Goals: 
+* Lose as little data as possible.
+* Automate as much as possible
+* Do one or more draft migrations to test/verify
+* No manual edits until after the final automated migration
+
+h3. Git Import
+
+Strong Desire: 
+* transfer/translate user names on commits. use GitHub Importer to assign email/user names. Will need each committer’s GitHub user name [GitHub importer will map users with same email address automatically, otherwise: if commits have email addresses, github will match them later if user adds that email address to their account. If we have GitHub user names, can do matching during import. Phil is going to try to make a list of user names that we need based on a test import.]
+    
+
+h3. Project Commiters/Collaborators
+
+* Committers/Collaborators [deal with manually after automated migration]
+
+h3. Merge Requests
+
+Phil and Ross have reviewed the open merge requests and merged the few that made sense to merge now. The rest of the merge requests will be left open and ported across manually once the GitHub migration is complete.
+
+h3. Wiki
+
+Minimum requirements:
+
+* all wiki pages [current revision] migrated
+* all images on wiki pages migrated
+
+Extra:
+
+* older page revisions
+
+
+h3. Tickets
+
+Minimum requirements:
+
+* Ticket numbers: Retain ticket numbers -- needed because existing tickets and commit messages reference ticket numbers with # notation. [August 8: seems to be an issue with git ticket numbers being out of sync with our ticket numbers e.g. https://github.com/illuusio/test_portaudio_export/issues/288 is Assembla ticket #289 -- got out of sync on/after number 223.  This angle bracket text in #223 might have confused the parser: handle Unicode -> UTF-8 encoding. or maybe not.]
+Don’t need assembla ticket numbers in ticket name e.g. "[#123]" at start of name if we can get github ticket numbers to line up.
+* Assignee
+* Attachments
+* Milestones [DONE?]
+* Status {New, Open, Closed, etc.} [DONE?]
+* Include commenter name in ticket comments somehow [e.g. next to date]
+* Retain ticket fields {Priority, Component, Keywords, Tags}, ideally as labels: https://docs.github.com/en/github/managing-your-work-on-github/applying-labels-to-issues-and-pull-requests
+
+Important:
+* Create tickets either with original user name or special "PortAudio GitHub Import" user that we create
+* Event Dates [especially creation date/close date]
+
+Nice to have:
+* Remove first "[#123] -" from ticket name
+* Fix milestone names e.g. "[#951063] - V19-M3" --> "V19-M3"
