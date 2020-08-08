@@ -24,6 +24,19 @@ h2. How to Port Repository
 
 GitHub provides a [[url:https://docs.github.com/en/github/importing-your-projects-to-github/importing-source-code-to-github|GitHub Importer]] that can also match and modify authors.
 
+# Visit [[url:https://github.com/portaudio|https://github.com/portaudio]]
+# Click "Create a new repository"
+# Click"Import a repository"
+# Enter "https://git.assembla.com/portaudio.git" as the old clone URL
+# Enter a name="test-migration-1" and click "Begin Import"
+# Waited two minutes and got:  [[url:https://github.com/philburk/test-migration-1|https://github.com/philburk/test-migration-1]]
+
+The new repo has 12 release tags. The 35 branches were preserved so it would be easy to finish the pending merge requests. Compare these
+* [[url:https://github.com/philburk/test-migration-1/compare/unixmutex|diff on GitHub]]
+* [[url:https://app.assembla.com/spaces/portaudio/git/merge_requests/4022683?section=files|Merge Request on Assembla]]
+
+Ownership for RossBencina, philburk, dmitrykos, dechamps, nickappleton were associated with GitHub accounts by matching emails. One commit from DaShun to add ASIO lib on April 16, 2018 was not matched.  Commits before April 10, 2016 have names but they are not matched. That is when we switched from SVN to Git. They probably cannot be matched but at least the original names are on the commits. There are no unmatched commits after April 10, 2016.
+
 OR, here are manual steps provided by Svein Seldal
 
 <pre><code>git clone --mirror git@git.assembla.com:portaudio.git
