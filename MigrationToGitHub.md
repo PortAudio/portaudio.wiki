@@ -37,12 +37,13 @@ The new repo has 12 release tags. The 35 branches were preserved so it would be 
 
 Ownership for RossBencina, philburk, dmitrykos, dechamps, nickappleton were associated with GitHub accounts by matching emails. One commit from DaShun to add ASIO lib on April 16, 2018 was not matched.  Commits before April 10, 2016 have names but they are not matched. That is when we switched from SVN to Git. They probably cannot be matched but at least the original names are on the commits. There are no unmatched commits after April 10, 2016.
 
-.h3 How to map old names from SVN
+.h3 How to Map Old Names from SVN
 
 This hack allows GitHub to match old names before 2016.  The email addresses from SVN are stored with a hash for the domain. Everyone has the same hash. For example:
 * rbencina@0f58301d-fd10-0410-b4af-bbb618454e57
 * philburk@0f58301d-fd10-0410-b4af-bbb618454e57
-By adding that email address to ones GitHub profile, GitHub will match those commits to your account.
+
+By adding that email address to your GitHub profile, GitHub will match those commits to your account.
 The email address cannot be verified because it is not real. I don't know if that will cause problems.
 
 OR, here are manual steps provided by Svein Seldal
