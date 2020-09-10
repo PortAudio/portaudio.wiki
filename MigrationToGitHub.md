@@ -59,9 +59,10 @@ git push github --tags
 
 Demo of this procedure at [[url:https://github.com/sveinse/sandbox4|https://github.com/sveinse/sandbox4]]
 
-h2. How to Port Wiki
+h2. How to Port Wiki and Tickets
 
-h2. How to Port Tickets
+Use the version of assembla2github extended for PortAudio by Svein Seldal. Full instructions are here: [[url:https://github.com/sveinse/assembla2github-portaudio#procedure|https://github.com/sveinse/assembla2github-portaudio#procedure|]]
+
 
 h2. Goals, Priorities and Requirements
 
