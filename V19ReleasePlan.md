@@ -1,16 +1,16 @@
-h1. V19 Development Status
+# V19 Development Status
 
 [ *note* this page needs fixing, the links to the ticket reports are broken right now due to our trac=>assembla migration ]
 
-V19 is the branch of PortAudio which was started some years ago to develop the 2.0 PortAudio API. This branch has been extensively developed and is now considered the main line of development by PortAudio developers. V19 is now developed on the svn trunk (the v19-devel branch is obsolete). The 2.0 API definition has been stable for several years, however some new V19 API features are not yet complete on all platforms/host APIs (most notably blocking i/o is not implemented everywhere, nor is the callback buffer time stamping). Version 2.0 API implementation status is documented here: [[url:http://www.portaudio.com/docs/proposals/status.html]]
+V19 is the branch of PortAudio which was started some years ago to develop the 2.0 PortAudio API. This branch has been extensively developed and is now considered the main line of development by PortAudio developers. V19 is now developed on the svn trunk (the v19-devel branch is obsolete). The 2.0 API definition has been stable for several years, however some new V19 API features are not yet complete on all platforms/host APIs (most notably blocking i/o is not implemented everywhere, nor is the callback buffer time stamping). Version 2.0 API implementation status is documented here: http://www.portaudio.com/docs/proposals/status.html
 
 In spite of lack of complete support for some version 2.0 features, the current (V19) trunk is used in a number of commercial and open source projects and is considered by most PortAudio developers to be more consistent and usable than the V18-patch branch. It implements a number of features which were not available in the version 1.0 API (support for multiple host-APIs in a single build, support for non-interleaved buffers, blocking i/o with some host APIs).
 
-h2. V19 Stable Snapshot
+## V19 Stable Snapshot
 
 A stable V19 snapshot release was made on March 26, 2011. It was designated as milestone:V19-SS2. Its main new feature was support for Windows WASAPI.
 
-h2. Roadmap to a Final V19 Release
+## Roadmap to a Final V19 Release
 
 The TRAC report {1} lists open tickets by Milestone.
 
@@ -24,18 +24,18 @@ We need to set some more intermediate milestones between M1 and the final releas
 Support for WaveRT is in the works and may or may not be part of the final V19 depending on when it is completed.
 
 
-h2. You Can Help
+## You Can Help
 
 We'd love to accept contributions from new developers. 
 
-- There are main areas for contributors listed here: [[url:http://www.portaudio.com/volunteer.html]]
+- There are main areas for contributors listed here: http://www.portaudio.com/volunteer.html
 
 - We've proposed some tickets that might be good for new developers here {3}
 
 If you'd like to help out, please join the mailing list and let us know.
 
 
-h2. Outstanding Tickets
+## Outstanding Tickets
 
 A list of outstanding tickets sorted by milestone can be viewed here: {1}
 
@@ -46,7 +46,7 @@ We have set up a work flow that separates out tickets that need review: {15} (LI
 
 
 
-h3. Notes from mailing list discussions
+### Notes from mailing list discussions
 
 '''BUGS:''' Here are some bugs that should be fixed before V-19-Final:
 
@@ -85,7 +85,7 @@ The following tasks will be deferred to V20:
 In general, "new features" are unlikely to be included in V19 unless someone contributes a fully functional patch that works on all platforms. The core developers will be focusing on completing outstanding work.
 
 
-h3. Task assignment
+### Task assignment
 
 Please add/remove yourself from this as needed
 

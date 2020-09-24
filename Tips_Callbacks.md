@@ -1,6 +1,6 @@
-h1. Tips - Callbacks
+# Tips - Callbacks
 
-h2. What is permissible in a PortAudio callback function?
+## What is permissible in a PortAudio callback function?
 
 (This page is a summary of discussions from the mailing list.)
 
@@ -23,12 +23,12 @@ On some platforms (i.e. OS X) Apple has explicitly made stipulations about what 
 
 PortAudio often uses a very high priority thread for the audio callback -- it's usually not appropriate to make some calls on such a thread (forgetting real-time appropriateness) such as GUI drawing, because this will reduce the overall responsiveness of your machine and potentially starve out other tasks.
 
-h2. Transferring data to/from your application
+## Transferring data to/from your application
 
 Transferring data between PortAudio and your application is typically accomplished using a ring buffer. A buffer is set up to hold approximately one-half second of audio data. During the callback function PortAudio reads data from or writes data to this buffer and keeps track of how much data has been read or written. A separate thread containing a timer "wakes up" at intervals of approximately 10 to 100 milliseconds and reads or writes this data from/to disk, performs graphics operations, memory allocation, etc. which involve calls to the operating system. The program pa_ringbuffer.c, available with the PortAudio source code, can be used for this purpose.
 
 If you are simply capturing audio and writing it to disk or reading audio from disk and playing it to a sound card or audio interface, the blocking interface is suitable. If you are also doing low-latency processing or monitoring then you should use the callback interface. In the callback, read or write your data from/to a ring buffer and then use another thread to perform the file I/O.
 
-h2. Regarding crossing language boundaries such as calling Java or Lua
+## Regarding crossing language boundaries such as calling Java or Lua
 
 In general it should be avoided. But, in fact, Lua has a bounded time GC (except in rare circumstances involving huge tables, and that's well documented) so, like the Supercollider language, it could be used in a PortAudio callback so long as you make sure it doesn't violate the points I made above: i.e. avoid calling the OS level memory allocator, file I/O, or doing other things which violate the above in your Lua user functions. (Lua AV used to run audio processing in the callback). That said, running Lua in a PortAudio callback is definitely at the experimental end of the spectrum. 

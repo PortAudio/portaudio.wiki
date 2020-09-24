@@ -1,8 +1,8 @@
-h1. Test Plan and QA Strategy for PortAudio
+# Test Plan and QA Strategy for PortAudio
 
 Our goal is to have a set of tests that can be used to quickly verify PortAudio on multiple platforms.
 
-Please see our [[TestStatus current| test status for each platform]].
+Please see our [[test status for each platform|TestStatus current]].
 
 We have two kinds of tests.
 
@@ -12,7 +12,7 @@ We have two kinds of tests.
 
 We recommend that developers periodically run the Self Checking Unit Tests and a few selected Listening Tests before checking in changes to PortAudio.
 
-h2. Self Checking Unit Tests
+## Self Checking Unit Tests
 
 These tests can be run from the command line. They have a return code of zero if they pass, non-zero if they fail. This allows them to be run as part of an automated test suite.
 
@@ -24,9 +24,9 @@ These tests can be run from the command line. They have a return code of zero if
 
 *Loopback Test* - This test listens to its own output using a loopback cable. It plays sine waves then analyzes the audio input. It can detect pops, noise and phase errors. The loopback tests will ultimately be able to replace most of the Listening Tests. The loopback test can be built on Linux and Mac using "make loopback".
 
-Please see this file for loopback instructions: [[url:http://www.assembla.com/code/portaudio/subversion/nodes/portaudio/trunk/qa/loopback/README.txt]]
+Please see this file for loopback instructions: http://www.assembla.com/code/portaudio/subversion/nodes/portaudio/trunk/qa/loopback/README.txt
 
-h2. Listening Tests
+## Listening Tests
 
 We highly recommend that the following tests and examples be run before checking in changes to portaudio.
 
@@ -40,17 +40,17 @@ We highly recommend that the following tests and examples be run before checking
 * test/patest_stop_playout.c - Tests stopping of a stream in various ways.
 * test/patest_wire.c - Test full duplex input and output on one stream. You should hear the audio input passed to the output.
 
-A list of additional tests can be found here: [[url:http://www.portaudio.com/docs/v19-doxydocs-dev/group__test__src.html]]
+A list of additional tests can be found here: http://www.portaudio.com/docs/v19-doxydocs-dev/group__test__src.html
 
 Most of those additional tests are useful and are expected to build and run. But the following tests have problems.
 
-h3. Broken Build Tests
+### Broken Build Tests
 
 These tests do not build. They should be reviewed and probably deleted.
 
 * patest_converters.c - Link error with PaUtil_SelectConverter.
 
-h3. Failing Tests
+### Failing Tests
 
 
 * patest_in_overflow.c - Good test. But on a fast computer it takes too long to load up the CPU.
@@ -63,7 +63,7 @@ h3. Failing Tests
 * patest_stop.c - Sounds does not get cut short on Mac. Test relies on 3 second latency. Not possible on Mac.
 * patest_write_sine_nonint.c - Test of blocking write with non-interleaved buffers. Broken on Mac.
 
-h3. Pointless Tests
+### Pointless Tests
 
 These programs are either redundant or unnecessary as tests. We should delete them instead of maintaining them. This is only a partial list.
 
@@ -71,9 +71,9 @@ These programs are either redundant or unnecessary as tests. We should delete th
 * patest_ringmix.c - Cute audio hack but pointless.
 * patest_toomanysines.c - Redundant because of patest_out_overflow.c
 
-h2. Platform Specific Tests
+## Platform Specific Tests
 
-h3. Windows
+### Windows
 
 * patest_dsound_surround.c
 * patest_jack_wasapi.c
@@ -82,9 +82,9 @@ h3. Windows
 * patest_wmme_low_level_latency_params.c
 * patest_wmme_surround.c
 
-h3. Linux
+### Linux
 
-h3. Macintosh
+### Macintosh
 
 * patest_sine_channelmaps.c
 

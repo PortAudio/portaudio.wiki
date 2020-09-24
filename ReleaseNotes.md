@@ -1,4 +1,4 @@
-h1. Release Notes
+# Release Notes
 
 Change logs are linked below, most recent first.
 
@@ -8,6 +8,6 @@ Change logs are linked below, most recent first.
 * [[pa_stable_v19_20110326]] (March 26, 2011, SVN rev 1647) 
 * pa_stable_v19_20071207 (December 7, 2007)
 
-You can review the Git commit history here: [[url:https://app.assembla.com/spaces/portaudio/git/commits/list]]
+You can review the Git commit history here: https://github.com/PortAudio/portaudio/commits
 
-In April 2016 we switched from SVN to Git. The SVN repo has been retained for reference. You can review the SVN commit history here: [[url:https://app.assembla.com/spaces/portaudio/subversion/commits/list]].
+In April 2016 we switched from SVN to Git. The SVN repo has been retained for reference. You can review the SVN commit history here: https://app.assembla.com/spaces/portaudio/subversion/commits/list.

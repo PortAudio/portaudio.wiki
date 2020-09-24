@@ -1,6 +1,6 @@
-h1. Current Status of PortAudio Tests
+# Current Status of PortAudio Tests
 
-Here are the results of the PortAudio Test Suite on various platforms. Please see the [[TestPlan |Test Plan]].
+Here are the results of the PortAudio Test Suite on various platforms. Please see the [[Test Plan|TestPlan ]].
 
 The core Test Suite consists of the following tests. They are placed in the "bin" directory when built using 'make':
 
@@ -13,7 +13,7 @@ The core Test Suite consists of the following tests. They are placed in the "bin
 * patest_wire
 * patest_write_sine
 
-h2. Last Result by Platform
+## Last Result by Platform
 
 For status, please use:
 * "pass" if all tests pass.
@@ -21,7 +21,8 @@ For status, please use:
 
 When you add a test result, please copy the old result to an Archive table below.
 
-|_. OS |_. Device |_. API |_. Status |_. Failures |_. Test Date |_. Revision |_. Tester  |
+| OS | Device | API | Status | Failures | Test Date | Revision | Tester |
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | Mac 10.6 | Built-In | Core Audio | FAIL | pops in paloopback | 2011-02-26 | 1609 | Phil Burk |
 | Mac 10.6 | Firewire | Core Audio | ? |  |  |  |  |
 | Linux | Built-In | ALSA | FAIL | massive pops in paloopback, missing blip in patest_stop_playout | 2011-03-02 | 1626 | Phil Burk |
@@ -34,20 +35,23 @@ When you add a test result, please copy the old result to an Archive table below
 | Windows 7 | USB | ASIO | ? |  |  |  |  |
 | Windows 7 | Firewire | ASIO | ? |  |  |  |  |
 
-h2. Archive of Test Results
+## Archive of Test Results
 
 Please put newest results first.
 
-h3. Macintosh
+### Macintosh
 
-|_. OS |_. Device |_. API |_. Status |_. Failures |_. Test Date |_. Revision |_. Tester  |
+| OS | Device | API | Status | Failures | Test Date | Revision | Tester |
+| --- | --- | --- | --- | --- | --- | --- | --- |
 
 
-h3. Unix
+### Unix
 
-|_. OS |_. Device |_. API |_. Status |_. Failures |_. Test Date |_. Revision |_. Tester  |
+| OS | Device | API | Status | Failures | Test Date | Revision | Tester |
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | Linux | Built-In | ALSA | FAIL | massive pops in paloopback, missing blip in patest_stop_playout | 2011-03-02 | 1626 | Phil Burk |
 
-h3. Windows
+### Windows
 
-|_. OS |_. Device |_. API |_. Status |_. Failures |_. Test Date |_. Revision |_. Tester  |
+| OS | Device | API | Status | Failures | Test Date | Revision | Tester |
+| --- | --- | --- | --- | --- | --- | --- | --- |

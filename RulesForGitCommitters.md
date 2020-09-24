@@ -1,14 +1,14 @@
-h1. Rules For Git Committers
+# Rules For Git Committers
 
-This page is for people with Git commit access. "Committers" are listed as Owner or Member [[url:https://www.assembla.com/spaces/portaudio/team|here]].
+This page is for people with Git commit access. "Committers" are listed as Owner or Member [here](https://www.assembla.com/spaces/portaudio/team).
 
 We also have [[DeveloperGuidelines]] with general guidelines for development methodology.
 
-h2. Background
+## Background
 
 People depend on PortAudio. We don't hand out commit access lightly. New contributors are expected to submit patches for review. Once we trust you, and we think that there is utility in giving you commit access, then you may be offered commit access. Usually commit access is granted for a specific purpose, such as maintaining a particular module or host API. That said, if we trust you with commit access, we trust you to do the right thing by PortAudio and to help out wherever you can. Just follow the rules.
 
-h2. THE RULES
+## THE RULES
 
 These are *RULES*. Rules help us all stay on the same page. Problems have occurred when the rules were not followed.
 
@@ -25,11 +25,11 @@ These are *RULES*. Rules help us all stay on the same page. Problems have occurr
 * Some modules don't have an owner, or the owner may be too busy to be useful. The above rules should not prevent obvious fixes from being checked in. Resolve these situations through discussion on the mailing list.
 
 
-h3. Rough guide to module ownership
+### Rough guide to module ownership
 
 Below is an overview of module maintainership/ownership. It was updated on 10 Sept, 2016. It could be out of date by the time that you read this. If anything is incorrect or missing please let us know. A reasonable way to keep track of this is to check who has been committing to a module lately. 
 
-<pre>
+```
 src/common - Ross and Phil
 src/os/unix - Alan, Bjorn, ???
 src/os/win - Ross, Rob
@@ -59,4 +59,4 @@ Key:
 Note:
  This list does not imply anything about module authorship. Most modules have had multiple contributors. 
  Many modules were developed by someone other than the current maintainer(s).
-</pre>
+```

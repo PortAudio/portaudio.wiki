@@ -10,11 +10,12 @@ Also the author information was not completely preserved. We have names on the c
 
 Here are the steps I followed to upload the repo to Assembla.
 
-<pre><code>git clone https://github.com/philburk/portaudio-xfer.git portaudio
+```
+git clone https://github.com/philburk/portaudio-xfer.git portaudio
 cd portaudio/
 git remote rename origin github
 git remote add origin git@git.assembla.com:portaudio.git
 git config --local user.email "burkphil@gmail.com"
 ssh-keygen -t rsa -C "burkphil@gmail.com"
 git push --all -u origin
-</code></pre>
+```

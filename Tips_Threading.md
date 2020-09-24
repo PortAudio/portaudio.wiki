@@ -1,4 +1,4 @@
-h1. Tips - Threading
+# Tips - Threading
 
 At the moment, the thread safety of PortAudio is technically unspecified and hence platform/implementation dependent.
 

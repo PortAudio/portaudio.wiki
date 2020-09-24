@@ -3,7 +3,7 @@ HotPlug refers to the capability to detect newly connected devices once PortAudi
 The feature was originally discussed in ticket #11.
 
 The feature has a work-in-progress implementation on the *hotplug* branch, now available in the git repo here:
-[https://app.assembla.com/spaces/portaudio/git/source/hotplug?type=branch](https://app.assembla.com/spaces/portaudio/git/source/hotplug?type=branch)
+https://github.com/PortAudio/portaudio/tree/hotplug
 
 API Design
 -----------------
@@ -38,7 +38,7 @@ Current Proposed API, From GIT Hotplug Branch
 (Updated September 19, 2016)
 
 This section describes the current proposed API that is available in the hotplug branch in GIT here:
-[https://app.assembla.com/spaces/portaudio/git/source/hotplug?type=branch](https://app.assembla.com/spaces/portaudio/git/source/hotplug?type=branch)
+https://github.com/PortAudio/portaudio/tree/hotplug
 
 ### Public API
 
@@ -329,11 +329,11 @@ At the time of writing, testing is very ad-hoc. We need to write more tests, and
 ### Scenarios That We Can (At Least Partially) Test Today
 
 
-* Test that the `PaDevicesChanged` callback is invoked, and that `Pa_RefreshDeviceList() `adds/removes devices. [hotplug:patest_refresh_device_list.c](https://app.assembla.com/spaces/portaudio/git/source/hotplug/test/patest_refresh_device_list.c)
+* Test that the `PaDevicesChanged` callback is invoked, and that `Pa_RefreshDeviceList() `adds/removes devices. [hotplug:patest_refresh_device_list.c](https://github.com/PortAudio/portaudio/tree/hotplug/test/patest_refresh_device_list.c)
 
-* Test that streams do not hang when the stream's device(s) are unplugged (callback, `Pa_ReadStream()`, `Pa_WriteStream()`. [hotplug:patest_unplug.c](https://app.assembla.com/spaces/portaudio/git/source/hotplug/test/patest_unplug.c) [rb-hotplug-wmme:patest_unplug.c](https://app.assembla.com/spaces/portaudio/git/source/rb-hotplug-wmme/test/patest_unplug.c) [rb-hotplug-wmme:patest_unplug_readwrite.c](https://app.assembla.com/spaces/portaudio/git/source/rb-hotplug-wmme/test/patest_unplug_readwrite.c) 
+* Test that streams do not hang when the stream's device(s) are unplugged (callback, `Pa_ReadStream()`, `Pa_WriteStream()`. [hotplug:patest_unplug.c](https://github.com/PortAudio/portaudio/tree/hotplug/test/patest_unplug.c) [rb-hotplug-wmme:patest_unplug.c](https://github.com/PortAudio/portaudio/tree/rb-hotplug-wmme/test/patest_unplug.c) [rb-hotplug-wmme:patest_unplug_readwrite.c](https://github.com/PortAudio/portaudio/tree/rb-hotplug-wmme/test/patest_unplug_readwrite.c) 
 
-* Test that streams can be aborted, stopped and/or closed without hanging after a streaming device is disconnected. [rb-hotplug-wmme:patest_unplug.c](https://app.assembla.com/spaces/portaudio/git/source/rb-hotplug-wmme/test/patest_unplug.c) [rb-hotplug-wmme:patest_unplug_readwrite.c](https://app.assembla.com/spaces/portaudio/git/source/rb-hotplug-wmme/test/patest_unplug_readwrite.c)  (Test is very preliminary, requires manual manipulation of `#if` to test the stop and abort cases.)
+* Test that streams can be aborted, stopped and/or closed without hanging after a streaming device is disconnected. [rb-hotplug-wmme:patest_unplug.c](https://github.com/PortAudio/portaudio/tree/rb-hotplug-wmme/test/patest_unplug.c) [rb-hotplug-wmme:patest_unplug_readwrite.c](https://github.com/PortAudio/portaudio/tree/rb-hotplug-wmme/test/patest_unplug_readwrite.c)  (Test is very preliminary, requires manual manipulation of `#if` to test the stop and abort cases.)
 
 
 ### Scenarious That Need New Tests
@@ -375,15 +375,15 @@ Earlier Hotplug Work and Patches
 -----------------
 
 Work prior to August 2016 was stored in the hotplug branch in SVN (now merged to git, see link above). Old SVN link:
-[https://app.assembla.com/spaces/portaudio/subversion/source/HEAD/portaudio/branches/hotplug](https://app.assembla.com/spaces/portaudio/subversion/source/HEAD/portaudio/branches/hotplug) For reference, there is an annotated version of the SVN log for the hotplug branch here: [HotPlug_SVN_Log](https://app.assembla.com/spaces/portaudio/wiki/HotPlug_SVN_Log). It includes links to the individual commits.
+https://app.assembla.com/spaces/portaudio/subversion/source/HEAD/portaudio/branches/hotplug For reference, there is an annotated version of the SVN log for the hotplug branch here: [HotPlug_SVN_Log]([[HotPlug_SVN_Log]]). It includes links to the individual commits.
 
 There are also two other hotplug contributions that may be useful:
 
 David Stuart’s 2010 patch for DirectSound and CoreAudio, last known CoreAudio version, written prior to 2-phase commit. (click “expand all diffs”)
-[https://app.assembla.com/spaces/portaudio/git/commits/7fcdfbf5dfbd43ee042bfbc72de7136ed5895c64](https://app.assembla.com/spaces/portaudio/git/commits/7fcdfbf5dfbd43ee042bfbc72de7136ed5895c64)
+7fcdfbf5dfbd43ee042bfbc72de7136ed5895c64
 
 Erik Bunce’s 2007 patch, CoreAudio, includes notifications (download the patch)
-[https://app.assembla.com/spaces/portaudio/tickets/11/details?comment=65652633](https://app.assembla.com/spaces/portaudio/tickets/11/details?comment=65652633)
+https://app.assembla.com/spaces/portaudio/tickets/11/details?comment=65652633
 
 
 Open Questions
@@ -425,7 +425,7 @@ Sqweek raised the issue of “Default output device” transparently switching b
 It is possible that `PaDevicesChangedCallback` could return additional information, for example: it could specify which APIs were affected, and whether it is a connection, disconnection, or unknown event. Adding this functionality only makes sense if we can reliably source this information -- until we have more implementation experience that's not clear. For now we have the lowest common denominator: "something changed".
 
 (Sept. 19) On the mailing list we discussed the idea that the `PaDevicesChangedCallback` could have a parameter to indicate whether the notification involved a device list change, or a default device change. This could be done by adding a flags parameter to the callback, with values such as `{ paDeviceAdded, paDeviceRemoved, paDefaultDeviceChanged }`. This is only practical if such granularity can be implemented on all platforms. See the mailing list thread for further discussion:
-[https://lists.columbia.edu/pipermail/portaudio/2016-September/000761.html](https://lists.columbia.edu/pipermail/portaudio/2016-September/000761.html)
+https://lists.columbia.edu/pipermail/portaudio/2016-September/000761.html
 
 There are two ways to generate an updated device list: (1) do a full rescan and then cross-correlate to the old device list to synchronise connectionIds, (2) only scan new devices, reuse device info records from previous scan (requires reference counting device records). Different host APIs may use different schemes, but scheme 2 (partial/minimal rescan) is preferred.
 
@@ -494,7 +494,7 @@ Although it is not proposed to implement this feature in the public API, similar
 ### Select Which Host APIs to Initialize, Allow Initializing/Terminating Specific host APIs While PA is Running.
 
 The following ticket covers selecting which host API to initialize:
-[https://app.assembla.com/spaces/portaudio/tickets/10](https://app.assembla.com/spaces/portaudio/tickets/10)
+[#10](../issues/10)
 
 There is now also a draft implementation in the *ticket-10-select-host-apis* branch.
 

@@ -1,8 +1,8 @@
-h1. Tasks for New and Casual Contributors
+# Tasks for New and Casual Contributors
 
 We've tagged tasks that we think are suitable for new and casual PortAudio contributors with the STARTER or  STARTER-PLUS keywords. You can get a list of active starter tasks here:
 
-[[url:http://www.assembla.com/spaces/arhHGeUuSr4k70eJe4gwI3/tickets/report/u165783| Active STARTER tickets]]
+[Active STARTER tickets](http://www.assembla.com/spaces/arhHGeUuSr4k70eJe4gwI3/tickets/report/u165783)
 
 * *STARTER* tickets involve a small code or documentation change, or a number of repeated similar code changes. They may also be QA type tasks such as compiling and running a set of tests against a particular host API.
 
@@ -12,11 +12,11 @@ If you'd like to work on one of these tickets let us know on the mailing list so
 
 We've tried to annotate each starter ticket with enough information to make it clear what needs to be done. Please ask for more info on the mailing list if a ticket doesn't make sense to you, or doesn't have enough detail for you to act on.
 
-h2. Time estimates with the TIME keyword
+## Time estimates with the TIME keyword
 
 These tickets also have a TIME keyword to indicate how long we think it might take you to finish the task. (TIME-1H means one hour, TIME-2D means two full days). These are very rough estimates but should give you a quick idea about the relative complexity of the tasks -- if you think we're way off let us know.
 
-h2. Guidelines for developers tagging new STARTER tickets
+## Guidelines for developers tagging new STARTER tickets
 
 If you find other tasks that belong here please tag them or post to the mailing list to discuss.
 

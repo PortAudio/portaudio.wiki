@@ -1,8 +1,8 @@
-h1. PortAudio on Linux
+# PortAudio on Linux
 
 Documentation for PortAudio on Linux is at:
 
-    [[url:http://portaudio.com/docs/v19-doxydocs/compile_linux.html|http://portaudio.com/docs/v19-doxydocs/compile_linux.html]]
+http://portaudio.com/docs/v19-doxydocs/compile_linux.html
 
 
 Note that if you are cross compiling for another Linux platform then there may be an issue finding the Jack libraries.

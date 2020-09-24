@@ -1,13 +1,13 @@
-h1. Struct Packing and API Calling Convention
+# Struct Packing and API Calling Convention
 
 Ticket #58 is a patch requesting that portaudio.h include explicit calling convention and structure packing #pragmas (on Windows). Since PA is cross-platform we need to make a cross-platform decision. This page documents the considerations relating to accepting/modifying/rejecting this patch.
 
-We are discussing this issue in the "[LIST-REVIEW] #58 API calling convention and pack" mailing list thread, started here: [[url:http://music.columbia.edu/pipermail/portaudio/2011-February/011534.html]]
+We are discussing this issue in the "[LIST-REVIEW] #58 API calling convention and pack" mailing list thread, started here: http://music.columbia.edu/pipermail/portaudio/2011-February/011534.html
 
 The goal is to definitively choose a position for V19 and beyond.
 
 
-h2. Executive Summary
+## Executive Summary
 
 Currently portaudio.h doesn't specify explicit struct packing or calling convention. This means that a DLL or shared library will be built according to prevailing compiler settings and defaults. It also means that a user of the DLL or shared library needs to use the same calling conventions and struct packing settings used when the DLL was built. This is usually OK if the DLL is built by the same developer who uses the DLL, but not ideal if the consumer of the DLL is a third party, especially if the user in a different language or environment where the native C compiler defaults may be unsupported.
 
@@ -22,7 +22,7 @@ These are addressed separately below.
 It has been noted that these are completely separate issues. They are related in that they are both compiler settings that can get out of sync between DLLs and dependent executables, and they would both be configured in portaudio.h
 
 
-h2. Known Issues with Current PA Situation
+## Known Issues with Current PA Situation
 
 * Ticket #58 notes that for DLLs calling convention and pack needs to be specified in the header file if clients want or need to use different default settings in their projects.
 
@@ -34,13 +34,13 @@ Thomas Blom notes that much of the controversy arises from providing or supporti
 Thus there is a subtext to this discussion that we may provide binary DLLs on Windows in the future.
 
 
-h2. Choice of Structure Packing
+## Choice of Structure Packing
 
-h3. Background Reading, facts, options and opinions
+### Background Reading, facts, options and opinions
 
 Phil writes:
 > Very good discussion of packing pragmas, padding and alignment here:
-> [[url:http://en.wikipedia.org/wiki/Data_structure_alignment]]
+> http://en.wikipedia.org/wiki/Data_structure_alignment
 
 VisualBasic/COM type libraries assumes 4 byte packing. MSVC default packing is 8 bytes. Default on Linux x86 is 4 bytes.
 
@@ -69,7 +69,7 @@ Phil notes:
 Note that manual padding is only legitimate if the size of all types is known. The PA API currently uses ints (for example), which may be 2, 4, or 8 bytes in size depending on compiler settings. We would need to update the PortAudio API to use types that have known size (ie PaInt32) for this to work.
 
 Peter thinks that using #pragma pack is better than manual padding and notes that Delphi and Lazarus provides the $Align directive for this purpose:
-[[url:http://www.delphibasics.co.uk/RTL.asp?Name=$Align]]
+http://www.delphibasics.co.uk/RTL.asp?Name=$Align
 
 Chris and Phil determined that for PureBasic it is possible to manually pad the struct definitions to conform alignment (either on the PA side or the PB side).
 
@@ -103,11 +103,12 @@ Thomas adds some analysis:
 > I suppose PortAudio in particular may be precisely the kind of library that folks with ancient hardware/software want to use in the realm of "retro" music synthesis etc...so my rant may be off base.  But you can always fork PA and mod it yourself if you're going to geek out with your old amiga.  ;)
 
 
-h3. Informal Survey of Other Libs
+### Informal Survey of Other Libs
 
 Looking at other libs we would not be alone to leave structure pack unspecified in our header files:
 
-|_. **library** |_. **Specifies pragma pack** |_. **pads/sorts to align data** |_. **notes** |
+| **library** | **Specifies pragma pack** | **pads/sorts to align data** | **notes** |
+| --- | --- | --- | --- |
 |GLFW | NO | ? | |
 |freetype | NO | ? | |
 |freeimage | pragma pack(1) | | |
@@ -122,21 +123,21 @@ Looking at other libs we would not be alone to leave structure pack unspecified 
 Side note: Boost provides a BOOST_DISABLE_ABI_HEADERS macro to turn off enforcing pack.
 
 Ross writes: 
-> [[url:http://www.zlib.net/DLL_FAQ.txt]]
+> http://www.zlib.net/DLL_FAQ.txt
 > 
 > zlib is very widely used (in libpng for example).
 > 
 > Interestingly zlib doesn't appear to specify any packing in the header 
 > files, and their data structures include unsorted fields with layout like 
 > this:
-> {{{
+> ```
 > typedef struct z_stream_s {
 >     Bytef    *next_in;  /* next input byte */
 >     uInt     avail_in;  /* number of bytes available at next_in */
 >     uLong    total_in;  /* total nb of input bytes read so far */
-> }}}
+> ```
 
-h3. Impact
+### Impact
 
 It has been noted that any change to structure packing will break binary compatibility with clients. Some bindings can be updated with a simple change to set alignment. Others may require manual padding.
 
@@ -144,48 +145,49 @@ Reordering fields would break bindings a lot more (they would need to also re-do
 
 The following PA structs contain 8 byte doubles that would not be 8-byte aligned with pack(4):
 
-* PaDeviceInfo [[url:http://portaudio.com/docs/v19-doxydocs/structPaDeviceInfo.html]]
-* PaStreamInfo [[url:http://portaudio.com/docs/v19-doxydocs/structPaStreamInfo.html]]
-* PaStreamParameters [[url:http://portaudio.com/docs/v19-doxydocs/structPaStreamParameters.html]]
+* PaDeviceInfo http://portaudio.com/docs/v19-doxydocs/structPaDeviceInfo.html
+* PaStreamInfo http://portaudio.com/docs/v19-doxydocs/structPaStreamInfo.html
+* PaStreamParameters http://portaudio.com/docs/v19-doxydocs/structPaStreamParameters.html
 
 Note that structVersion fields are slated for removal under ticket #78 so only PaDeviceInfo may end up needing explicit padding.
 
 
 
-h3. Pros / Cons
+### Pros / Cons
 
-|_. **Pros** |_. **Cons** |
+| **Pros** | **Cons** |
+| --- | --- |
 |\2. **Document current status quo (ie canonicalise dominant 'C' platform defaults)** |
 | * No source code change. | * Sensitive to user changing compiler settings.  |
 | * Don't have to decide on specifics, just use defaults. | * Windows default of pack(8) not directly compatible with some non-C environments. |
-|||
+||
 |\2. **#pragma pack() enforced status quo (ie pack(8) on Windows, pack(4) on Linux x86)** |
 | | * pack(8) can be broken by /Zp4 on Windows -- so no real benefit, also risks confusion. |
-|||
+||
 |\2. **#pragma pack(4)** |
 | * Makes things clear. | * 8 byte doubles are not perfectly aligned given current struct layouts. |
 | * Compatible with VisualBasic, PureBasic etc. |  |
 | * Enforces consistency with both Windows and Linux | |
-|||
+||
 |\2. **Manual padding** |
 | * Gives tight as possible padding and correct alignment of doubles. | * Requires switching to known size types (e.g. defining PaInt32) to be meaningful on ia64 |
 | * Shouldn't require #pragma pack() | * adds extra fields to current structs (won't break binary compatibilty with pack(8) users though. |
 | * Compatible with VisualBasic, PureBasic etc. | * ugly. at least 50% of devs think it's a hack. |
 | | * if fields are marked "reserved" and are expected to be zero, client code would need to change to init them to zero. |
-|||
+||
 |\2. **Re-sorting fields by size** |
 | * doesn't require #pragma pack() | * Guarantees natural alignment. |
 | * Compatible with VisualBasic, PureBasic etc.  | * Requires non-C bindings structure definitions to be re-written. |
 
-h2. Choice of Calling Convention
+## Choice of Calling Convention
 
 So far this is a less contentious topic than structure alignment. It also seems more common for calling convention to be specified in library headers.
 
-h3. Background Reading
+### Background Reading
 
-On Windows, calling convention not only affects the actual calling convention mechanics, but also how exported function names are "decorated" (ie name mangling rules). Each compiler treats things differently as documented here: [[url:http://wyw.dcweb.cn/stdcall.htm]]
+On Windows, calling convention not only affects the actual calling convention mechanics, but also how exported function names are "decorated" (ie name mangling rules). Each compiler treats things differently as documented here: http://wyw.dcweb.cn/stdcall.htm
 
-The zlib FAQ provides extensive discussion of the calling convention choices they made: [[url:http://www.zlib.net/DLL_FAQ.txt]]
+The zlib FAQ provides extensive discussion of the calling convention choices they made: http://www.zlib.net/DLL_FAQ.txt
 
 Zlib provides multiple options for calling convention. By default it 
 specifies none ( _ _cedecl on Windows) but provides an option to use WINAPI 
@@ -201,8 +203,8 @@ Ross notes:
 > In addition to calling convention I was also thinking that on Windows we 
 > want to give the option to use _ _declspec(dllimport) in the header for 
 > clients using the dll:
-> - [[url:http://msdn.microsoft.com/en-us/library/8fskxacy(VS.80).aspx]]
-> - [[url:http://msdn.microsoft.com/en-us/library/ys435b3s(VS.80).aspx]]
+> - http://msdn.microsoft.com/en-us/library/8fskxacy(VS.80).aspx
+> - http://msdn.microsoft.com/en-us/library/ys435b3s(VS.80).aspx
 > 
 > This goes before the return value specification like this:
 > 
@@ -217,6 +219,6 @@ Ross notes:
 > PA_API_FUNC(int) Pa_GetVersion( void );
 > 
 > e.g. Python's PyAPI_FUNC macro:
-> [[url:http://svn.python.org/projects/python/branches/release25-maint/Include/pyport.h]]
+> http://svn.python.org/projects/python/branches/release25-maint/Include/pyport.h
 
 

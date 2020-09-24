@@ -1,20 +1,20 @@
-h1. Changes to the public PortAudio API for V19-M1 development milestone
+# Changes to the public PortAudio API for V19-M1 development milestone
 
 The V19-M1 development milestone (which is now under way) will include a number of minor changes to the public PortAudio API and binary interface. This page documents those changes.
 
 Our intention is to make source-level compatibility API changes in the V19-M1 iteration, ABI changes (breaking binary compatibility) in the V19-M2 iteration and then, after that, to only make internal changes until the final V19 release.
 
 You can review all tickets scheduled for V19-M2 here:
-[[url:http://www.assembla.com/spaces/portaudio/tickets]]
+https://github.com/PortAudio/portaudio/issues
 
 
-h2. Changes made
+## Changes made
 
 * One ASIO-specific function will be renamed:
  . #111 rename PaAsio_GetAvailableLatencyValues => PaAsio_GetAvailableBufferSizes
 
 
-h2. Changes planned 
+## Changes planned 
 
 The following public-visible changes are planned during the V19-M2 development iteration:
 

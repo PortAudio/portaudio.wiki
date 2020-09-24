@@ -1,4 +1,4 @@
-h1. Guidelines for implementing PortAudio buffering, latency and timing
+# Guidelines for implementing PortAudio buffering, latency and timing
 
 **UNDER CONSTRUCTION**
 
@@ -16,9 +16,9 @@ This document is primarily intended for PortAudio host API implementors. It prov
 
 PortAudio latency and timing parameters can be considered from either the perspective of the user or the implementor. We first consider the user model as context for understanding the implementation model. We then consider the implementation model, which supports the user model and unifies PortAudio's behavior across a diverse range of Host API buffering and latency schemes.
 
-h2. The User Model
+## The User Model
 
-h3. User Model: Latency fields and parameters
+### User Model: Latency fields and parameters
 
 PortAudio uses a high-level latency model designed to be usable accross all host APIs. It is based on the principle of specifying latencies in seconds (using double precision floating point values).
 
@@ -36,11 +36,11 @@ A user opening a half-duplex stream specifying a default*Latency parameter, defa
 (3) After a stream is opened PortAudio reports the actual latency of the stream via Pa_GetStreamInfo(), PaStreamInfo::inputLatency and PaStreamInfo::outputLatency. As discussed below, for input PortAudio reports the minimum input latency (callback invocation may be delayed, increasing effective latency), whereas for output, PortAudio reports the maximum output latency (callbacks may be delayed, reducing effective latency). Some PortAudio host API implementations are not able to determine the total latency of a stream. In such cases PortAudio reports the known latencies. (In future PA may seek to model unknown latencies but at present it does not.)
 
 
-h4. Default high and low latency semantics
+#### Default high and low latency semantics
 
 PortAudio reports two default latencies for each direction (input and output) of each device. The defaults are named "low" and "high" and loosely relate to the two use-cases described below.
 
-h5. defaultLowOutputLatency & defaultLowInputLatency
+##### defaultLowOutputLatency & defaultLowInputLatency
 
 A recommended value for Pa_OpenStream() suggestedLatency for use in interactive low latency software (audio effects, instruments, etc.) 
 
@@ -52,14 +52,14 @@ Some host APIs do not provide a true "low latency" mode, for example only offeri
 
 Low latency operation may also have power-consumption implications due to the high frequency of audio callbacks.
 
-h5. defaultHighOutputLatency & defaultHighInputLatency
+##### defaultHighOutputLatency & defaultHighInputLatency
 
 A recommended value for Pa_OpenStream() suggestedLatency for use in software where latency is not critical (e.g. playing sound files). This is a "safe" value that should mask all expected sources of glitch-inducing jitter and transient delay in most systems. Note that if the host API doesn't support a high latency mode this value may be the same as defaultLow*Latency. 
 
 Using high latency values may in some cases reduce power-consumption due to a lower frequency of audio callbacks.
 
 
-h4. User Pa_OpenStream parameters that affect latency
+#### User Pa_OpenStream parameters that affect latency
 
 PaStreamParameters::suggestedLatency is intended to be a useful user tunable parameter. From the user's perspective, the final actual output latency of the stream should closely match the suggested output latency parameter to Pa_OpenStream(). Where possible the host API should configure internal buffering as close to but no lower than suggestedLatency. In practice this is not always possible. The user should anticipate that in some cases there may be significant difference between the suggested and configured latency and buffering due to constraints imposed by individual devices and host APIs. For example, it is possible for the output latency to be lower than requested if the device or host API limits the maximum host buffer size, or constrains the buffer to a fixed value. Similarly for input the host may constrain the amount of buffering PortAudio can introduce.
 
@@ -68,13 +68,13 @@ The following user-supplied parameters to Pa_OpenStream() may affect actual late
 The details of how the Pa_OpenStream parameters are mapped to host API specific values are private to each host API implementation and should not be relevant to the user. Later sections of this document describe unifying principles to align the behavior of individual implementations where possible.
 
 
-h4. Basic buffering/timing model
+#### Basic buffering/timing model
 
 The user's view of PortAudio buffering is relatively opaque. PortAudio arranges for the host API to invoke a user callback function to process audio in "callback buffers." The callback buffer size is often fixed, in which case the callbacks are (ideally, in principle) periodic. In cases where the callback buffer size may vary (paFramesPerBufferUnspecified) the callbacks may be aperiodic but time aligned to the number of sample frames elapsed since the last callback. (In practice, callback periodicity is often violated due to host API specific constraints, but it is assumed to hold for the purposes of the timing model.)
 
 In the output case the user fills the callback buffer which is then passed via the host API to the audio driver and hardware. Some time later the DAC outputs the samples. PortAudio defines the time from the idealised callback time, to when the first sample of the callback buffer appears at the analog output of the DAC as the "actual output latency." The actual output latency corresponds to the distance between the two orange samples highlighted in the diagram below, which shows a snapshot of buffer state at a moment in time. The callback fills the buffer ahead of the location where the DAC reads:
 
-!http://rossbencina.com/static/portaudio/Output_snapshot_of_state_at_callback%20invocation_time_general_case.png!
+![Output_snapshot_of_state_at_callback%20invocation_time_general_case.png](http://rossbencina.com/static/portaudio/Output_snapshot_of_state_at_callback%20invocation_time_general_case.png)
 
 As suggested by the diagram above, some portion of the latency may be unknown. The accuracy of PortAudio's latency reporting is dependent on the host API. PortAudio provides access to the known input and output latencies in the PaStreamInfo::inputLatency and PaStreamInfo::outputLatency fields returned by Pa_GetStreamInfo(). Often we treat the known latency as synonymous with the true actual latency.
 
@@ -86,17 +86,17 @@ Two reasons the actual callback invocation time may deviate from ideal are (1) p
 
 With regard to overhead, PortAudio may need to perform some processing prior to invoking the user callback. This is illustrated on the timeline below:
 
-!http://rossbencina.com/static/portaudio/Output_timeline_for_simplified_double-buffer_model.png!
+![Output_timeline_for_simplified_double-buffer_model.png](http://rossbencina.com/static/portaudio/Output_timeline_for_simplified_double-buffer_model.png)
 
 The timeline illustrates idealised callback invocation events and callback execution duration over time. The coloured bar indicates the maximum theoretical timespan of a host callback for a single callback buffer. The light blue/green segment is the portion spent by the PortAudio user callback. The dark blue segments indicate time consumed by PortAudio prior to and following the user callback. 
 
-h5. "100% CPU utilisation" assumption
+##### "100% CPU utilisation" assumption
 
 As implied by the previous diagram, PortAudio weakly assumes that internal buffering is configured so that the user callback may consume most of the available CPU time during a callback period. Put another way: the time taken to process N samples is allowed to approach the time taken to play or record N samples. The user should understand that this is a hypothetical limit. PortAudio and system processing and scheduling overhead reduces this number in stream-, device-, and system-dependent ways. 
 
 In addition to processing overhead, system scheduling jitter is another major contributor to the difference between idealised and actual callback invocation time.
 
-!http://rossbencina.com/static/portaudio/Output_timeline_for_simplified_double-buffer_model_including_scheduling_jitter.png!
+![Output_timeline_for_simplified_double-buffer_model_including_scheduling_jitter.png](http://rossbencina.com/static/portaudio/Output_timeline_for_simplified_double-buffer_model_including_scheduling_jitter.png)
 
 The diagram above shows how scheduling jitter and processing overhead both delay the callback invocation time and reduce available callback execution duration. In some cases PortAudio or the host API may compensate for scheduling jitter by adding extra buffering allowing the callback to complete later.
 
@@ -109,7 +109,7 @@ Strict conformance to CPU utilisation and latency constraint assumptions is not 
 Even ignoring jitter potentially introduced by PortAudio host/user buffer size adaption, different host APIs have radically different scheduling and jitter behavior. This is one reason why it is often preferable to use paFramesPerBufferUnspecified for low latency operation as it gives PortAudio maximum flexibility in scheduling and dimensioning host buffers.
 
 
-h4. Asymmetry in definition of output and input latency
+#### Asymmetry in definition of output and input latency
 
 Thus far we have defined output latency as:
 
@@ -122,7 +122,7 @@ It is the maximum in the sense that it represents the idealised amount of buffer
 
 The situation is different for input. In this case we are interested in receiving samples as soon as they are available. No matter how much buffering we introduce, samples will always become available after some minimum time period.
 
-	!http://rossbencina.com/static/portaudio/Input_snapshot_of_state_at_callback%20invocation_time_general_case.png!
+![Input_snapshot_of_state_at_callback%20invocation_time_general_case.png](http://rossbencina.com/static/portaudio/Input_snapshot_of_state_at_callback%20invocation_time_general_case.png)
 
 Thus the PortAudio reported actual input latency represents the earliest or minimum latency: 
 
@@ -135,7 +135,7 @@ In spite of this definition of input latency, extra buffering is often added to 
 	**In the case of input latency, (1) the PaDeviceInfo::default*InputLatency and (2) Pa_OpenStream() suggested input latency refer to maximum input latency before overflow. (3) PaStreamInfo::inputLatency refers to the minimum input latency.**
 
 
-h3. User Model: Timing
+### User Model: Timing
 
 As described in the previous section, PaStreamCallbackTimeInfo fields correlate the first samples in the input and output callback buffers to a monotonic clock time returned by Pa_GetStreamTime(). This provides a means to synchronise non-audio events with the audio sample stream.
 
@@ -150,19 +150,19 @@ In future we may wish to document actual timing behavior of each native audio AP
 
 
 See also:
-	[[http://portaudio.com/docs/v19-doxydocs/structPaStreamCallbackTimeInfo.html| PaStreamCallbackTimeInfo Struct Reference]]
+[PaStreamCallbackTimeInfo Struct Reference](http://portaudio.com/docs/v19-doxydocs/structPaStreamCallbackTimeInfo.html)
 
-	[[http://portaudio.com/docs/v19-doxydocs/portaudio_8h.html#2b3fb60e6949f37f7f134105ff425749| Pa_GetStreamTime() Reference]]
+[Pa_GetStreamTime() Reference](http://portaudio.com/docs/v19-doxydocs/portaudio_8h.html#2b3fb60e6949f37f7f134105ff425749)
 
 
-h2. Implementation
+## Implementation
 
 We now turn our attention to the implementation. Here we consider the meaning of public PortAudio parameters from the perspective of host API implementations. We also consider mechanisms of specific native audio APIs and how they interact with PortAudio parameters.
 
 We are mainly concerned with the implementation of PortAudio default, suggested and actual latency values as described above. Interpretation of these values also requires consideration of sample rates, buffer sizes and native audio API buffering models.
 
 
-h3. Known Latencies
+### Known Latencies
 
 Before considering how to interpret and generate user-visible latency parameters it is important to note that total known latency of a stream is the sum of many smaller latencies, including:
 
@@ -197,14 +197,14 @@ There is one fact that is used as the basis of much of the discussion below:
 	** Usually only "User-space native audio API buffering latencies" are directly adjustable by the host API implementation. **
 
 
-h3. Unknown latencies
+### Unknown latencies
 
 Some native audio APIs do not provide a comprehensive latency reporting model. In these cases PortAudio may not know the actual latency. The current PortAudio policy is to underreport these latencies by only reporting known components of the latency. No attempt is made to estimate unknown latencies, although in future it may make sense to do this.
 
 Some native audio APIs or drivers do not directly support synchronised full-duplex streams. In these cases it may be difficult for PortAudio to provide deterministic alignment between input and output streams in full-duplex operation. This may manifest as non-deterministic round-trip latency.
 
 
-h3. Use of sample rates when converting from frames to seconds
+### Use of sample rates when converting from frames to seconds
 
 Some latency values are represented in frames, while others are represented in seconds. Conversion between these two units of measure requires multiplication or division by a sampling rate (in Hertz). 
 
@@ -221,7 +221,7 @@ The following rules should be used to determine the correct sample rate to use w
 * For Pa_GetStreamInfo() computations such as reporting actual latency, the nominal actual sample rate (PaStreamInfo::sampleRate) should always be used.
 
 
-h3. Some issues with buffering models and buffering parameters
+### Some issues with buffering models and buffering parameters
 
 Later we describe the different native audio API buffering models in detail. These include: 
 
@@ -236,21 +236,21 @@ Native audio APIs may place soft or hard constraints on buffering parameter valu
 
 For a given native audio API buffering model, native audio API buffering parameters determine the user-space native audio API buffering latency by applying some function:
 
-<pre><code>
+```
 nativeAudioApiBufferingLatency = computeNativeAudioApiBufferingLatencyFromBufferingParameters(nativeAudioApiBufferingParameters)
-</code></pre>
+```
 
 Note that in general there is no inverse mapping:
 
-<pre><code>
+```
 // doesn't exist:
 nativeAudioApiBufferingParameters  - computeNativeAudioApiBufferingParametersFromBufferingLatency(nativeAudioApiBufferingLatency)
-</code></pre>
+```
 
 One reason is that buffering parameters may be multi-valued (e.g. a size and a count). As a result, multiple buffering parameter values may represent the same latency. It is not desirable to force an (arbitrary) bijective mapping because buffer sizes interact with user framesPerBuffer, and it is desirable to select the best buffering parameters in consideration of framesPerBuffer (and other constraints). In general the choice of the best native audio API buffer parameters depends on Pa_OpenStream() parameters, particularly framesPerBuffer and sampleRate, but also potentially other parameters such as host-API-specific flags.
 
 
-h3. General guidelines for computing PaDeviceInfo::default*Latency values
+### General guidelines for computing PaDeviceInfo::default*Latency values
 
 In the interests of a logical treatment we now consider PaDeviceInfo::default*Latency values. Note that a full understanding of default latency implementation requires understanding of the way PortAudio interprets suggestedLatency. Therefore you may wish to revisit this section after reading about suggestedLatency below.
 
@@ -260,11 +260,11 @@ Some native audio APIs expose "default," "preferred," or fixed buffering paramet
 
 Individual native audio APIs are considered in more detail below during the discussion suggestedLatency. For now we can state a general formula:
 
-<pre><code>
+```
 nativeAudioApiBufferingLatency = computeNativeAudioApiBufferingLatencyFromBufferingParameters(defaultNativeAudioApiBufferingParameters)
 
 defaultLatency = nativeAudioApiBufferingLatency + fixedKnownDeviceAndSystemLatencies
-</code></pre>
+```
 
 Where defaultNativeAudioApiBufferingParameters are usually provided by the native audio API and fixedKnownDeviceAndSystemLatencies are computed or derived in a host-API specific manner (but see above and later for lists of possible latency sources).
 
@@ -285,7 +285,7 @@ At the time PaDeviceInfo::default*Latency values are computed, PortAudio doesn't
 In cases where the native audio API supplies no default or preferred values, a suitable heuristic should be used both for choosing host API buffer parameters, and determining defaults. The heuristic may take into account, for example: anticipated scheduling jitter, known system buffering behavior, documented or experimentally established timing bounds.
 
 
-h4. Relation of defaultLatency to suggestedLatency and actualLatency
+#### Relation of defaultLatency to suggestedLatency and actualLatency
 
 As noted above, a number of parameters to Pa_OpenStream() can affect how the suggestedLatency parameter is interpreted. This makes it impossible to define how defaultLatency will be interpreted in all cases (without reference to all internal details and inputs to Pa_OpenStream().) The only strictly testable behavior is:
 
@@ -294,20 +294,20 @@ As noted above, a number of parameters to Pa_OpenStream() can affect how the sug
 Other scenarios such as full-duplex streams, user specified framesPerBuffer, non-default sample rates, or host API-specific modes may result in actual latency values that differ from the supplied suggestedLatency parameter. This may be due to host API implementation or device-specific behavior related to the process of selecting native buffer parameters and/or required adaption latencies.
 
 
-h3. General guidelines for interpreting suggestedLatency
+### General guidelines for interpreting suggestedLatency
 
 We now turn to the task of deriving native audio API buffering parameters from user supplied suggestedLatency and other Pa_OpenStream() parameters.
 
 We can consider the interpretation of suggestedLatency at three levels. At the most general level there is commonality in the way that suggestedLatency is interpreted by all host API implementations. At the level of different buffering models we can define specific formulas that should be used by all host API implementations using a particular buffering model. At the lowest level, individual host API implementations may need to employ specific heuristics to resolve buffering parameter constraints, suggested latency and user framesPerBuffer. Here we consider the most general level, later sections consider buffering models and host-API specific details.
 
 
-h4. Computing targetNativeAudioApiBufferingLatency to factor out known constant latencies
+#### Computing targetNativeAudioApiBufferingLatency to factor out known constant latencies
 
 PaStreamParameters::suggestedLatency values represent the latency the user would like. The actual latency will be a combination of latencies that PA can affect and latencies that are dictated by the Host API, platform, and sometimes PA itself. Prior to computing host API buffering parameters such as buffer sizes and count, implementations should should subtract all unchanging or computable minimum latencies from the user's suggestedLatency as follows:
 
-<pre><code>
+```
 targetNativeAudioApiBufferingLatency = suggestedLatency - fixedDeviceAndSystemLatencies - minimumKnownAdaptionLatencies;
-</code></pre>
+```
 
 targetNativeAudioApiBufferingLatency is then used to choose native audio API buffering parameters. To compute the actual stream latency, the latency resulting from the chosen buffering parameters is added to the device, system and actual adaption latencies.
 
@@ -318,7 +318,7 @@ minimumKnownAdaptionLatencies is the lower bound on adaption latencies introduce
 Some system or adaption latencies may not be computable until after the buffer parameters have been chosen. However, implementations should seek to factor out as many known fixed latencies as possible in the computation of targetNativeAudioApiBufferingLatency. The more accurate this value is, the closer the final actual latency will be to the user's suggestedLatency.
 
 
-h4. Mapping suggestedLatency/targetNativeAudioApiBufferingLatency to native audio API buffer parameters
+#### Mapping suggestedLatency/targetNativeAudioApiBufferingLatency to native audio API buffer parameters
 
 When interpreting targetNativeAudioApiBufferingLatency (as derived from suggestedLatency in the previous section) there are two main cases to consider. The cases depend on the value of framesPerBuffer passed to Pa_OpenStream():
 	1. paFramesPerBufferUnspecified
@@ -326,27 +326,27 @@ When interpreting targetNativeAudioApiBufferingLatency (as derived from suggeste
 
 (1) As noted above, with paFramesPerBufferUnspecified a half duplex stream with suggestedLatency of PaDeviceInfo::default*Latency should result in a stream with actual latency of PaDeviceInfo::default*Latency, modulo any variation in the requested and nominal actual sample rate. A full-duplex stream may vary from the suggested values due to adaption latencies. In practice this means that the following assertion should hold:
 
-<pre><code>
+```
 // assuming paFramesPerBufferUnspecified and default sample rate...
 targetNativeAudioApiBufferingLatency defaultLatency - fixedDeviceAndSystemLatencies - minimumKnownAdaptionLatencies;
 targetNativeAudioApiBufferParameters computeBufferParameters( targetNativeAudioApiBufferingLatency )
 assert( targetNativeAudioApiBufferParameters defaultOrPreferredNativeAudioApiBufferParameters )
-</code></pre>
+```
 
 (2) When a user specifies a framesPerBuffer value, the actual latency depends on the method used to select the native audio API buffering parameters. As we've already seen this may result in an actual latency that is greater, equal or less than the suggested value. The buffering model or the native audio API may constrain buffer sizes in certain ways. At the extreme, a fixed required host buffer size will result in variations in actual latency being due only to changes in PortAudio buffer adaption latency for different userFramesPerBuffer. 
 
 As implied earlier in the user model section, when userFramesPerBuffer is specified there is an expected lower bound on latency of:
 
-<pre><code>
+```
 expectedLowestLatency = userFramesPerBuffer + fixedDeviceAndSystemLatencies + minimumKnownAdaptionLatencies
-</code></pre>
+```
 
 Except in cases where native audio API buffer constraints dictate otherwise.
 
 We consider variations due to native audio API buffering models next.
 
 
-h2. User-space native audio API buffering model latency
+## User-space native audio API buffering model latency
 
 Native audio APIs employ a variety of user-space buffering models to communicate data between client program and the host driver and hardware.
 
@@ -370,7 +370,7 @@ We review each buffering model below and state general formulas for computing bu
 **(Since this is a draft document, it is possible there are bugs in these formulas. Please report discrepancies or potential errors on the mailing list.)**
 
 
-h3. Opaque host managed callback buffers
+### Opaque host managed callback buffers
 
 **Host APIs:** CoreAudio (but see notes later)
 
@@ -380,42 +380,42 @@ In the opaque buffer model, the host callback buffer size is the only degree of 
 
 We assume here a kind of pseudo-double-buffer latency model, where the size of the host buffer defines the host buffering latency based on the assumption that while one buffer fills, the other plays.
 
-<pre><code>
+```
 actualNativeAudioApiBufferingLatency = hostFramesPerBuffer
-</code></pre>
+```
 
 This is illustrated as "known buffering latency" in the figure below. 
 
-!http://rossbencina.com/static/portaudio/Output_double_buffer.png!
+![Output_double_buffer.png](http://rossbencina.com/static/portaudio/Output_double_buffer.png)
 
 In practice it is possible that hostFramesPerBuffer latency is pre-factored into fixedDeviceAndSystemLatencies. Therefore it is important to understand the native audio API latency model to determine exactly how to structure the formulas below.
 
 
-h5. paFramesPerBufferUnspecified (opaque host managed callback buffers)
+##### paFramesPerBufferUnspecified (opaque host managed callback buffers)
 
 When the user requests paFramesPerBufferUnspecified, choose the closest available host buffer size to targetNativeAudioApiBufferingLatency. Consider breaking ties or snapping to native audio API "default" or "preferred" values.
 
 
-h5. specified userFramesPerBuffer (opaque host managed callback buffers)
+##### specified userFramesPerBuffer (opaque host managed callback buffers)
 
 When userFramesPerBuffer is specified, ideally the host callback buffer size should be the smallest integer multiple of userFramesPerBuffer equal or greater than targetNativeAudioApiBufferingLatency. Computed as follows:
 
-<pre><code>
+```
 targetNativeAudioApiBufferingLatency = suggestedLatency - fixedDeviceAndSystemLatencies - minimumKnownAdaptionLatencies;
 
 hostFramesPerBuffer = conformToNativeAudioApiBufferingModelConstraints( userFramesPerBuffer, targetNativeAudioApiBufferingLatency )
-</code></pre>
+```
 
 Where fixedDeviceAndSystemLatencies and minimumKnownAdaptionLatencies are defined above.
 
 The implementation of conformToNativeAudioApiBufferingModelConstraints() is ideally expressed as:
 
-<pre><code>
+```
 conformToNativeAudioApiBufferingModelConstraints( userFramesPerBuffer, targetNativeAudioApiBufferingLatency ){
 	// adding (userFramesPerBuffer - 1) then dividing by userFramesPerBuffer rounds up to the next highest multiple
 	return ( (targetNativeAudioApiBufferingLatency + userFramesPerBuffer - 1) / userFramesPerBuffer ) * userFramesPerBuffer;
 }
-</code></pre>
+```
 
 This method adheres to the general principles that: (1) when there is a trade off, honouring userFramesPerBuffer should be given priority over honouring suggestedLatency, and (2) that userFramesPerBuffer is expected to impose a lower bound on latency.
 
@@ -423,38 +423,38 @@ In cases where hostFramesPerBuffer is constrained to incompatible values by the 
 
 When the hostFramesPerBuffer is not an integer multiple of userFramesPerBuffer, PortAudio may introduce additional buffer adaption latencies that were not subtracted from suggestedLatency when computing targetNativeAudioApiBufferingLatency. Theses adaption latencies must be added when computing the final actual latency:
 
-<pre><code>
+```
 actualLatency = actualNativeAudioApiBufferingLatency + fixedDeviceAndSystemLatencies + totalAdaptionLatencies;
-</code></pre>
+```
 
 Note that depending on the host API there may be additional system or device latencies that only crystalise once hostFramesPerBuffer is chosen. These should also be added when computing the actual latency.
 
 
-h3. Fixed size opaque host managed callback buffer
+### Fixed size opaque host managed callback buffer
 
 **Host APIs:** JACK, ASIO with some devices
 
 This is a special case of the previous opaque host managed buffer model where the device enforces a fixed host buffer size. We mention this here as a simplified case:
 
-<pre><code>
+```
 hostFramesPerBuffer = hostDefinedValue;
 actualNativeAudioApiBufferingLatency = hostFramesPerBuffer;
 actualLatency = actualNativeAudioApiBufferingLatency + fixedDeviceAndSystemLatencies + totalAdaptionLatencies;
-</code></pre>
+```
 
 As above, depending on the host API, hostFramesPerBuffer may already be factored into fixedDeviceAndSystemLatencies.
 
 
-h3. Explicit double buffer
+### Explicit double buffer
 
 **Host APIs:** ASIO, WDM/WaveRT
 
-!http://rossbencina.com/static/portaudio/Output_double_buffer.png!
+![Output_double_buffer.png](http://rossbencina.com/static/portaudio/Output_double_buffer.png)
 
 The double buffer model operates in the same way as the opaque host managed callback buffers model described earlier.
 
 
-h3. N-buffer scatter gather or callback-synchronous ring buffer
+### N-buffer scatter gather or callback-synchronous ring buffer
 
 **Host APIs:** WMME, WDM/WaveCyclic, WDM/WavePci
 
@@ -462,20 +462,20 @@ N-buffer scatter gather is an extension of double-buffering with more than two b
 
 The actual buffering latency is given by:
 
-<pre><code>
+```
 actualNativeAudioApiBufferingLatency = hostFramesPerBuffer * (hostBufferCount - 1)
-</code></pre>
+```
 
 As indicated in the figure below:
 
-!http://rossbencina.com/static/portaudio/Output_N-buffer_scatter-gather_or_callback-synchronous_ringbuffer.png!
+![Output_N-buffer_scatter-gather_or_callback-synchronous_ringbuffer.png](http://rossbencina.com/static/portaudio/Output_N-buffer_scatter-gather_or_callback-synchronous_ringbuffer.png)
 
 Calculation of buffering parameters is similar to the ring buffer case. We would like the value of hostFramesPerBuffer * (hostBufferCount - 1) to be the smallest value equal or greater than targetNativeAudioApiBufferingLatency. When userFramesPerBuffer is specified hostFramesPerBuffer should always be a multiple of userFramesPerBuffer.
 
 We propose methods for calculating buffer parameters for the N-buffer scatter gather model below.
 
 
-h5. paFramesPerBufferUnspecified (N-buffer scatter gather)
+##### paFramesPerBufferUnspecified (N-buffer scatter gather)
 
 With paFramesPerBufferUnspecified the host API needs to choose both hostFramesPerBuffer and hostBufferCount.
 
@@ -483,17 +483,17 @@ There is no generic formula for deriving the parameters from targetNativeAudioAp
 
 A. Set hostBufferCount to some small integer and divide targetNativeAudioApiBufferingLatency by hostBufferCount:
 
-<pre><code>
+```
 hostFramesPerBuffer = targetNativeAudioApiBufferingLatency / (hostBufferCount-1)
-</code></pre>
+```
 
 Three scatter-gather buffers are usually more desirable than two on Windows. It may be desirable to round hostFramesPerBuffer to a multiple of 4, 8 or 16 to ensure good alignment for vectorising accelleration. Other platform-specific factors should also be considered where appropriate.
 
 B. Set hostFramesPerBuffer to a fixed value and then compute hostBufferCount.
 
-<pre><code>
+```
 hostBufferCount = ((targetNativeAudioApiBufferingLatency + hostFramesPerBuffer - 1) / hostFramesPerBuffer) + 1
-</code></pre>
+```
 
 Another alternative is to ensure that hostFramesPerBuffer is a power of two and adjust both hostFramesPerBuffer and  hostBufferCount to best match targetNativeAudioApiBufferingLatency according to some accuracy requirement.
 
@@ -502,34 +502,34 @@ Windows XP KMixer is said to use 10ms buffers. In this case it may be desirable 
 As you can see, considerations of the host, and host-specific heuristics are needed here.
 
 
-h5. specified userFramesPerBuffer (N-buffer scatter gather)
+##### specified userFramesPerBuffer (N-buffer scatter gather)
 
 The simplest method here is to use userFramesPerBuffer as the hostFramesPerBuffer, giving:
 
-<pre><code>
+```
 hostFramesPerBuffer = userFramesPerBuffer
 hostBufferCount = ((targetNativeAudioApiBufferingLatency + hostFramesPerBuffer - 1) / hostFramesPerBuffer) + 1
-</code></pre>
+```
 
 A more flexible formula to consider is:
 
-<pre><code>
+```
 hostFramesPerBuffer = userFramesPerBuffer * M
 hostBufferCount = ((targetNativeAudioApiBufferingLatency + hostFramesPerBuffer - 1) / hostFramesPerBuffer) + 1
-</code></pre>
+```
 
 Where M is chosen either to conform hostFramesPerBuffer to a reasonable range (say 5-15ms) or to limit hostBufferCount to a reasonable maximum (say 8 buffers).
 
 Finally, in all cases the actual latency is given by:
 
-<pre><code>
+```
 totalAdaptionLatencies = 0; // should be zero since we're ensuring the host buffers are a multiple of hostFramesPerBuffer
 actualNativeAudioApiBufferingLatency = hostFramesPerBuffer * (hostBufferCount - 1)
 actualLatency = actualNativeAudioApiBufferingLatency + fixedDeviceAndSystemLatencies + totalAdaptionLatencies;
-</code></pre>
+```
 
 
-h3. Callback-asynchronous ringbuffer
+### Callback-asynchronous ringbuffer
 
 **Host APIs:** DirectSound, WASPI
 
@@ -537,36 +537,36 @@ The callback-asynchronous ringbuffer is a large contiguous ring buffer. The host
 
 Given hostFramesPerBuffer as the total ringbuffer length, the ringbuffer latency can be defined as:
 
-<pre><code>
+```
 actualNativeAudioApiBufferingLatency = hostFramesPerBuffer - userFramesPerBuffer - pollingTimerJitterMargin
-</code></pre>
+```
 
 Where pollingTimerJitterMargin is intended to mask the jitter associated with the timer polling the ring buffer (on the order of a few milliseconds.)
 
-!http://rossbencina.com/static/portaudio/Output_callback-asynchronous_ringbuffer.png!
+![Output_callback-asynchronous_ringbuffer.png](http://rossbencina.com/static/portaudio/Output_callback-asynchronous_ringbuffer.png)
 
 
-h5. paFramesPerBufferUnspecified (callback-asynchronous ringbuffer)
+##### paFramesPerBufferUnspecified (callback-asynchronous ringbuffer)
 
 With paFramesPerBufferUnspecified hostFramesPerBuffer can be computed similarly to the specified userFramesPerBuffer below.
 
-<pre><code>
+```
 pollingPeriod ?
 hostFramesPerBuffer = pollingPeriod + max( pollingPeriod + pollingTimerJitter, targetNativeAudioApiBufferingLatency )
-</code></pre>
+```
 
 pollingPeriod will necessarily be a host API specific value based on power consumption requirements and timer granularities. For example, on Windows, high resolution polling requires calling timeBeginPeriod(1) which alters the scheduling behavior for the entire system, therefore it is not desireable to select a high-frequency polling period when the targetNativeAudioApiBufferingLatency is high.
 
 
-h5. specified userFramesPerBuffer (callback-asynchronous ringbuffer)
+##### specified userFramesPerBuffer (callback-asynchronous ringbuffer)
 
-<pre><code>
+```
 hostFramesPerBuffer = userFramesPerBuffer + max( userFramesPerBuffer + pollingTimerJitter, targetNativeAudioApiBufferingLatency )
 pollingPeriod = userFramesPerBuffer
-</code></pre>
+```
 
 
-h3. Additional buffering parameter selection heuristics and guidelines
+### Additional buffering parameter selection heuristics and guidelines
 
 As discussed above, there are a number of factors to consider when faced with freedom to choose certain buffering parameters. Some of them are enumerated below.
 
@@ -590,7 +590,7 @@ The priority should be to support a specified userFramesPerBuffer value without 
 
 **Please suggest other considerations or heuristics for discussion on the mailing list.**
 
-h3. Unknown Latencies
+### Unknown Latencies
 
 Currently PortAudio treats all latencies not reported by the native audio API as "unknown." It is possible that PortAudio could model these latencies. A model might include:
 
@@ -602,10 +602,12 @@ Currently PortAudio treats all latencies not reported by the native audio API as
 It may be better to include a conservative estimate of these latencies than to omit them entirely. Especially if we can validate the model across a range of hardware.
 
 
-h2. Specific Host API Implementations
+## Specific Host API Implementations
 
-h3. ALSA
+### ALSA
 
+| | |
+| --- | --- |
 |Buffering model:| ? |
 |Buffering latency:| ? |
 |Buffer size constraints/restrictions:| ? |
@@ -621,13 +623,15 @@ h3. ALSA
 |May introduce SRC latency:| ? |
 
 
-h3. ASIHPI
+### ASIHPI
 
 FEED ME
 
 
-h3. ASIO
+### ASIO
 
+| | |
+| --- | --- |
 |Buffering model:| double buffer |
 |Buffering latency:| ASIOCreateBuffers(bufferSize) |
 |Buffer size constraints/restrictions:| device dependent (fixed, range, power of two or multiplier granularity ) |
@@ -667,8 +671,10 @@ targetBufferingLatencyFrames, the highest buffer size conforming to
 See the following functions in pa_asio.cpp for details:| SelectHostBufferSize, SelectHostBufferSizeForSpecifiedUserFramesPerBuffer, SelectHostBufferSizeForUnspecifiedUserFramesPerBuffer
 
 
-h3. CoreAudio
+### CoreAudio
 
+| | |
+| --- | --- |
 |Buffering model:| opaque host buffer |
 |Buffering latency:| kAudioDevicePropertyBufferFrameSize |
 |Buffer size constraints/restrictions:| must be within a range (min,max) |
@@ -693,8 +699,10 @@ CoreAudio may not implement the latency model very well at the moment. This need
 See also callback time info related tickets #144, #149
 
 
-h3. DirectSound
+### DirectSound
 
+| | |
+| --- | --- |
 |Buffering model:| callback asynchronous ringbuffer |
 |Buffering latency:| (bufferSize - userFramesPerBuffer) or (bufferSize - pollingPeriod) |
 |Buffer size constraints/restrictions:| DSBSIZE_MIN (4) to DSBSIZE_MAX (0xFFFFFFFF) |
@@ -718,8 +726,10 @@ Full duplex streams created without PAWIN_USE_DIRECTSOUNDFULLDUPLEXCREATE have u
 On Windows XP DirectSound can apparently bypass KMixer by talking to a hardware pin if one is available. Otherwise it incurs KMixer latency (30ms?). On later Windows versions other smaller system mixer latencies are involved. See our notes here:| [wiki:Win32AudioBackgroundInfo]
 
 
-h3. JACK
+### JACK
 
+| | |
+| --- | --- |
 |Buffering model:| Opaque host managed |
 |Buffering latency:| bufferSize |
 |Buffer size constraints/restrictions:| fixed buffer size |
@@ -736,19 +746,21 @@ h3. JACK
 
 The latency at a JACK port is a function of the delay introduced by all nodes connected to that port plus the -I or -O user-configured hardware latencies as illustrated below:
 
-!http://jackaudio.org/files/jack-latency.png!
+![jack-latency.png](http://jackaudio.org/files/jack-latency.png)
 
--I and -O are configured by the user, after being measured using a physical loopback cable and jack_iodelay(1) see the man page for details:| [[url:http://trac.jackaudio.org/browser/jack2/trunk/jackmp/man/jack_iodelay.0]]
+-I and -O are configured by the user, after being measured using a physical loopback cable and jack_iodelay(1) see the man page for details:| http://trac.jackaudio.org/browser/jack2/trunk/jackmp/man/jack_iodelay.0
 
 
 
-h3. OSS
+### OSS
 
 FEED ME
 
 
-h3. WMME
+### WMME
 
+| | |
+| --- | --- |
 |Buffering model:| N-buffer scatter-gather |
 |Buffering latency:| (bufferSize * (bufferCount - 1)) |
 |Buffer size constraints/restrictions:| PA limits buffers to 32k since there is a comment indicating some drivers crashed with larger buffers |
@@ -774,8 +786,10 @@ A survey of workable WMME buffer sizes was conducted on the mailing list using t
 Full duplex streams have unsynchronised input/output buffers and hence indeterminate loopback latency. The latency is bounded by the size of one host buffer. PA usually sizes input and output buffers to the same size, and allocates one extra input buffer to accomodate any possible phase relationship between input and output buffering.
 
 
-h3. WASAPI
+### WASAPI
 
+| | |
+| --- | --- |
 |Buffering model:| callback asynchronous ringbuffer |
 |Buffering latency: |
 |Buffer size constraints/restrictions:| ??? |
@@ -792,7 +806,7 @@ h3. WASAPI
 
 Dmitry has indicated that PA/WASAPI uses the following formula:
 
-<pre><code>
+```
 static PaUint32 PaUtil_GetFramesPerHostBuffer(PaUint32 userFramesPerBuffer, 
 PaTime suggestedLatency, double sampleRate, PaUint32 TimerJitterMs)
 {
@@ -801,13 +815,15 @@ PaTime suggestedLatency, double sampleRate, PaUint32 TimerJitterMs)
     frames += (PaUint32)((sampleRate * 0.001) * TimerJitterMs);
     return frames;
 }
-</code></pre>
-[[url:http://music.columbia.edu/pipermail/portaudio/2010-July/010681.html| Mailing list email July 14 2010]]
+```
+[Mailing list email July 14 2010](http://music.columbia.edu/pipermail/portaudio/2010-July/010681.html)
 
 
 
-h3. WDM/KS (WaveCyclic & WavePci)
+### WDM/KS (WaveCyclic & WavePci)
 
+| | |
+| --- | --- |
 |Buffering model:| N-buffer scatter-gather |
 |Buffering latency:| (bufferSize * (bufferCount - 1)) |
 |Buffer size constraints/restrictions:| ??? |
@@ -823,8 +839,10 @@ h3. WDM/KS (WaveCyclic & WavePci)
 |May introduce SRC latency:| ??? |
 
 
-h3. WDM/KS (WaveRt)
+### WDM/KS (WaveRt)
 
+| | |
+| --- | --- |
 |Buffering model:| double buffer |
 |Buffering latency:| buffer size / 2 |
 |Buffer size constraints/restrictions:| ??? |

@@ -2,7 +2,7 @@
 
 September 2014
 
-h2. Summary
+## Summary
 
 This page is about changes to the version API. We are in the process of revising this API for PA V20. See the References section at the end for links to mailing list discussions and tickets.
 
@@ -15,16 +15,16 @@ There are at least two important ML threads on this topic:
 "trying to create Assembla merge request (Feb 2014)":http://music.columbia.edu/pipermail/portaudio/2014-February/015824.html
 
 
-h2. Existing V19 version interfaces
+## Existing V19 version interfaces
 
 The current public "official" PA V19 source version numbering is based on the timestamp of the stable or nightly tarball, e.g. pa_stable_v19_20140130.tgz
 
 V19 API provides the following two functions to query the API version (see "portaudio.h":http://portaudio.com/docs/v19-doxydocs/portaudio_8h.html, originally added via "this proposal":http://www.portaudio.com/docs/proposals/018-VersionInformationInterface.html):
 
-<pre><code>
+```
 int 	Pa_GetVersion (void)
 const char * Pa_GetVersionText (void)
-</code></pre>
+```
 
 Note: Pa_GetVersion has so far always returned 1899 and is hence not very useful. The content of Pa_GetVersionText() is not strictly specified and could be changed or improved.
 
@@ -51,11 +51,11 @@ TODO: review other host-API specific structs.
 Removal of struct version fields is covered in issue #172.
 
 
-h2. Requirements (in no particular order)
+## Requirements (in no particular order)
 
 This section lists requirements and uses-cases for version API features. It is intended to be *exhaustive* so that we can assess interactions between requirements. Some of these requirements need-not be addressed immediately.
 
-h3. A regular release schedule with actual releases (not just snapshots).
+### A regular release schedule with actual releases (not just snapshots).
 
 "Graham Goode explains a number of points in this post":http://music.columbia.edu/pipermail/portaudio/2014-January/015588.html
 
@@ -68,16 +68,16 @@ The main points are:
 * Announcing a release version would allow package managers of the various Linux Distributions to package the latest code.
 * Provide a framework for regular releases (e.g. bug fixes can be rolled into a minor release every 6 months, major release when things are 'complete'.)
 
-h3. Version numbers should be harmonised across all media
+### Version numbers should be harmonised across all media
 
 The version number on the tarball should be the same as the one in the code.
 
-h3. Use "19" to refer to the current API revision (as of start 2014)
+### Use "19" to refer to the current API revision (as of start 2014)
 
 "Phil starts the discussion about exactly how to number the current releases here":http://music.columbia.edu/pipermail/portaudio/2014-February/015720.html (this is also the beginning of the discussion about the actual version number format to use)
 
 
-h3. Use sane version number format that we can use to refer to releases. 
+### Use sane version number format that we can use to refer to releases. 
 
 e.g. "20.0.1"
 
@@ -86,12 +86,12 @@ It is desirable to also use this version number for code-based checks, i.e. _com
 Question: we could also encode whether a tarball is an RC or a final release in this version number (or at least in the version info string).
 
 
-h3. Have a single increasing number that can be used for comparisons in the code. 
+### Have a single increasing number that can be used for comparisons in the code. 
 
 e.g. 20.0.1 might be encoded as 200001
 
 
-h3. An API for retrieving the version number of the current executing PortAudio
+### An API for retrieving the version number of the current executing PortAudio
 
 Allows the user of a program to report running version for debugging [must-have]
 
@@ -102,7 +102,7 @@ This may take three forms, possibly only the first is critical
 * A string
 
 
-h3. Provide a policy and a run-time mechanism that allows the client program to determine API/ABI compatibility when loading a shared library
+### Provide a policy and a run-time mechanism that allows the client program to determine API/ABI compatibility when loading a shared library
 
 Allow the client program to detect whether the API/ABI version is compatible at runtime. This may simply mean matching ABI versions, or we may provide backward compatibility within a major version. We need to specify what guarantees we make regarding API/ABI breakage. We could adopt the Linux model "as described by Alan here":http://music.columbia.edu/pipermail/portaudio/2014-February/015728.html
 
@@ -110,7 +110,7 @@ Allows client code to answer the following question(s):
 * Can I use this version of the library?
 
 
-h3. Provide a policy and a run-time mechanism that allows the client program to determine API/ABI availability when loading a shared library
+### Provide a policy and a run-time mechanism that allows the client program to determine API/ABI availability when loading a shared library
 
 Answers questions: 
 * does this struct have the expected format? 
@@ -122,7 +122,7 @@ Considerations:
  * availability of fields in structs
 
 
-h3. Compile-time macros for testing the version number
+### Compile-time macros for testing the version number
 
 Allows conditional compilation of client code so that it uses PA features only if they are available and/or allows conditional compilation of clients against multiple incompatible PA APIs.
 
@@ -131,19 +131,19 @@ Allows conditional compilation of client code so that it uses PA features only i
 More discussion here in ticket #173
 
  
-h3. SVN version number should be queryable at runtime
+### SVN version number should be queryable at runtime
 
 Assists with PA developers debugging.
 
 Alan notes: "A date tag is OK, but it is a problem  that the svn version is not also available in the compiled library, and this discussion has already taken place, but without resolution.  I would like to see it always there as the master record of the code.": http://music.columbia.edu/pipermail/portaudio/2014-February/015728.html
 
 
-h3. Releases should have SVN revision numbers associated with them and be tagged in the repository
+### Releases should have SVN revision numbers associated with them and be tagged in the repository
 
 A requirement on the release process (possibly already in place)
 
 
-h2. Policy Considerations
+## Policy Considerations
 
 We need to establish a revision controlled document that documents ABI changes when they are made (ABICHANGES.txt ?)
 
@@ -152,14 +152,14 @@ We need a policy about when ABI changes will be made (major/minor version number
 We need a clear version migration path. At what point do we call this V20 (probably when the ABI breaks, see below).
 
 
-h2. Decisions that have already been made
+## Decisions that have already been made
 
 As soon as we change the ABI we bump the major version number to 20. We won't be supporting v19 after that.
 
 
-h2. Proposals (Unconfirmed)
+## Proposals (Unconfirmed)
 
-h3. V19 to V20 transition
+### V19 to V20 transition
 
 The current API and ABI should be frozen as-is and called major version "19." When we break the ABI or API we'll change to V20. To be specific: no breaking changes will be made at all for V19, not even "simple" or "minimal" changes.
 
@@ -170,11 +170,11 @@ We will make a branch for maintaining V19, but we don't have any plans to suppor
 "Transition discussion starts here":http://music.columbia.edu/pipermail/portaudio/2014-February/015799.html
 
 
-h3. Version number scheme
+### Version number scheme
 
 Phil's proposal:http://music.columbia.edu/pipermail/portaudio/2014-February/015720.html
 
-<pre><code>
+```
 I think we should use a common version number scheme based on major, 
 minor and revision numbering.
 
@@ -199,7 +199,7 @@ wait for perfect code because it will never happen.
 Are you OK with this compound version number?
 
 #define VERSION ((MAJOR<<16) + (MINOR<<8) + REVISION)
-</code></pre>
+```
 
 
 "Alan's summary of the Linux version number landscape *very important information*, also one of the summing-up emails in that thread":http://music.columbia.edu/pipermail/portaudio/2014-February/015728.html
@@ -207,7 +207,7 @@ Are you OK with this compound version number?
 We need to decide exactly what policy we adopt regarding the meaning of the version numbers.
 
 
-h3. Version number API
+### Version number API
 
 Retain Pa_GetVersion() as a minimal single version number API. Don't deprecate it (was previously suggested).
 
@@ -215,7 +215,7 @@ Add new API in V20 that supports split numbers and SVN revision (what happens if
 
 "Back in 2008 Ross proposed":http://music.columbia.edu/pipermail/portaudio/2008-February/008347.html
 
-<pre><code>
+```
 PaVersionInfo{
     int majorVersion;
     int minorVersion;
@@ -225,22 +225,22 @@ PaVersionInfo{
 };
 
 const PaVersionInfo* Pa_GetVersionInfo();
-</code></pre>
+```
 
 We need to keep Pa_GetVersion() to have a single number for comparison, and also because it's the only way to version the PaVersionInfo struct.
 
 
-h3. Have only a single ABI version, not per-struct version info.
+### Have only a single ABI version, not per-struct version info.
 
 Remove version numbers from structs:
-https://www.assembla.com/spaces/portaudio/tickets/172
+[#172](../issues/172)
 
 The proposal is not to add struct length fields, but I think this needs to at least be considered -- RB
 
 bq. "I can see the value in having struct sizes too. Should we consider that? The main down side I see is that it will force *everyone* to update their code, for the benefit of us /maybe/ adding fields to the end. It kind of gives us two revision mechanisms: (1) increase struct length to add optional fields, (2) bump major version number to break ABI any way we like (also supports adding fields if clients know about the ABI changes). Do we need 2 mechanisms?"
 
 
-h2. Proposed Immediate action (subject to review)
+## Proposed Immediate action (subject to review)
 
 "Phil drew the following conclusions (Ross agrees)": http://music.columbia.edu/pipermail/portaudio/2014-February/015810.html
 
@@ -257,7 +257,7 @@ Phil proposed these steps:
 
 (Alternatively we could add the version number changes, then do one last V19 release.)
 
-h3. The repo needs to be structured to support merge requests (remove redundant/old top level repos).
+### The repo needs to be structured to support merge requests (remove redundant/old top level repos).
 
 We have 3 projects in one.
 
@@ -269,13 +269,13 @@ Not sure what to do about that. I tried the suggested workaround and it seems to
 
 
 
-h2. References
+## References
 
-* #173 "Improved API library version API":https://www.assembla.com/spaces/portaudio/tickets/173
+* #173 "Improved API library version API":[#173](../issues/173)
 
-* #172 "Remove structVersion field from PaHostApiInfo, PaDeviceInfo and PaStreamInfo":https://www.assembla.com/spaces/portaudio/tickets/172
+* #172 "Remove structVersion field from PaHostApiInfo, PaDeviceInfo and PaStreamInfo":[#172](../issues/172)
 
-* #174 "[META] ABI/API changes before V19 final release":https://www.assembla.com/spaces/portaudio/tickets/174
+* #174 "[META] ABI/API changes before V19 final release":[#174](../issues/174)
 - #58 API calling convention and pack
 - #169 Portaudio should expose host API specific stream information
 - #172 Remove structVersion field from PaHostApiInfo, PaDeviceInfo and PaStreamInfo

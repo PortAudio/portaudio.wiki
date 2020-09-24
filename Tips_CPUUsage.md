@@ -1,4 +1,4 @@
-h1. Tips - CPU Usage
+# Tips - CPU Usage
 
 In many applications, it is important to keep the CPU usage to a minimum. Minimizing CPU usage may conflict with other objectives, such as minimizing latency, so it is up to you to decide which of these suggestions to use.
 
