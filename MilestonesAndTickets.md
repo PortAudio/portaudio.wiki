@@ -4,7 +4,7 @@ The list of all open PortAudio development tickets, grouped by milestone is here
 
 Tickets that might be good for new contributing developers to tackle are tickets tagged with ["good first issue"](https://github.com/PortAudio/portaudio/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). See [[TasksForNewContributors]] for details.
 
-Tickets that need discussion and/or review by the mailing list are tagged with the LIST-REVIEW keyword. See [[AboutListReviewTickets]] for more details.
+Tickets that need discussion and/or review by the mailing list are tagged with the [LIST-REVIEW](https://github.com/PortAudio/portaudio/issues?q=is%3Aissue+is%3Aopen+label%3ALIST-REVIEW) keyword. See [[AboutListReviewTickets]] for more details.
 
 ## Milestones
 
