@@ -15,7 +15,7 @@
   * [[Platforms_RaspberryPi]]
   * [[Platforms_BeagleBoard]]
   * [[Platforms_Linux]]
-* [[MilestonesAndTickets]]
+* [[TicketsLabelsAndMilestones]]
 * [[AboutListReviewTickets]]
 * [[V19ReleasePlan]]
   * [[V19ConvertersStatus]]

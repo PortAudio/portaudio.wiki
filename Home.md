@@ -35,7 +35,7 @@ This is our Wiki. We use it to share information about development and use of Po
 
 * [[Tasks for New and Casual Contributors|TasksForNewContributors]] -- please help out
 
-* Information about our development process: [[MilestonesAndTickets]] and [[AboutListReviewTickets]]
+* Information about our development process: [[TicketsLabelsAndMilestones]] and [[AboutListReviewTickets]]
 
 * [[DeveloperGuidelines]] for using Tickets, SVN and Doxygen
 
