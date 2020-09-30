@@ -1,6 +1,6 @@
 # Tasks for New and Casual Contributors
 
-We've tagged tasks that we think are suitable for new and casual PortAudio contributors with the "good first issue" label. You can get a list of active "good first issue" tasks here:
+We'd be happy for you to contribute to PortAudio. We've tagged tasks that we think are suitable for new and casual PortAudio contributors with the "good first issue" label. You can get a list of active "good first issue" tasks here:
 
 [Open "good first issue" tickets](https://github.com/PortAudio/portaudio/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 
@@ -8,7 +8,7 @@ We've tagged tasks that we think are suitable for new and casual PortAudio contr
 
 * Some "good first issue" tickets are more substantial and may require study of the code to work out how to implement the ticket. Usually there's existing code in another host API that you can refer to.
 
-If you'd like to work on one of these tickets let us know on the mailing list, or in the ticket message stream, so we can assign the ticket to you, help you out and answer your questions, review your work and commit the results.
+If you'd like to work on one of these tickets let us know on the mailing list, or in the ticket comments, so we can assign the ticket to you, help you out and answer your questions, review your work and commit the results.
 
 We've tried to annotate each "good first issue" ticket with enough information to make it clear what needs to be done. Please ask for more info on the mailing list if a ticket doesn't make sense to you, or doesn't have enough detail for you to act on.
 
