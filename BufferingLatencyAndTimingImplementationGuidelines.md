@@ -74,7 +74,7 @@ The user's view of PortAudio buffering is relatively opaque. PortAudio arranges 
 
 In the output case the user fills the callback buffer which is then passed via the host API to the audio driver and hardware. Some time later the DAC outputs the samples. PortAudio defines the time from the idealised callback time, to when the first sample of the callback buffer appears at the analog output of the DAC as the "actual output latency." The actual output latency corresponds to the distance between the two orange samples highlighted in the diagram below, which shows a snapshot of buffer state at a moment in time. The callback fills the buffer ahead of the location where the DAC reads:
 
-![Output_snapshot_of_state_at_callback%20invocation_time_general_case.png](http://rossbencina.com/static/portaudio/Output_snapshot_of_state_at_callback%20invocation_time_general_case.png)
+![Output_snapshot_of_state_at_callback%20invocation_time_general_case.png](BufferingLatencyAndTimingImplementationGuidelines_files/Output_snapshot_of_state_at_callback%20invocation_time_general_case.png)
 
 As suggested by the diagram above, some portion of the latency may be unknown. The accuracy of PortAudio's latency reporting is dependent on the host API. PortAudio provides access to the known input and output latencies in the PaStreamInfo::inputLatency and PaStreamInfo::outputLatency fields returned by Pa_GetStreamInfo(). Often we treat the known latency as synonymous with the true actual latency.
 
@@ -86,7 +86,7 @@ Two reasons the actual callback invocation time may deviate from ideal are (1) p
 
 With regard to overhead, PortAudio may need to perform some processing prior to invoking the user callback. This is illustrated on the timeline below:
 
-![Output_timeline_for_simplified_double-buffer_model.png](http://rossbencina.com/static/portaudio/Output_timeline_for_simplified_double-buffer_model.png)
+![Output_timeline_for_simplified_double-buffer_model.png](BufferingLatencyAndTimingImplementationGuidelines_files/Output_timeline_for_simplified_double-buffer_model.png)
 
 The timeline illustrates idealised callback invocation events and callback execution duration over time. The coloured bar indicates the maximum theoretical timespan of a host callback for a single callback buffer. The light blue/green segment is the portion spent by the PortAudio user callback. The dark blue segments indicate time consumed by PortAudio prior to and following the user callback. 
 
@@ -96,7 +96,7 @@ As implied by the previous diagram, PortAudio weakly assumes that internal buffe
 
 In addition to processing overhead, system scheduling jitter is another major contributor to the difference between idealised and actual callback invocation time.
 
-![Output_timeline_for_simplified_double-buffer_model_including_scheduling_jitter.png](http://rossbencina.com/static/portaudio/Output_timeline_for_simplified_double-buffer_model_including_scheduling_jitter.png)
+![Output_timeline_for_simplified_double-buffer_model_including_scheduling_jitter.png](BufferingLatencyAndTimingImplementationGuidelines_files/Output_timeline_for_simplified_double-buffer_model_including_scheduling_jitter.png)
 
 The diagram above shows how scheduling jitter and processing overhead both delay the callback invocation time and reduce available callback execution duration. In some cases PortAudio or the host API may compensate for scheduling jitter by adding extra buffering allowing the callback to complete later.
 
@@ -122,7 +122,7 @@ It is the maximum in the sense that it represents the idealised amount of buffer
 
 The situation is different for input. In this case we are interested in receiving samples as soon as they are available. No matter how much buffering we introduce, samples will always become available after some minimum time period.
 
-![Input_snapshot_of_state_at_callback%20invocation_time_general_case.png](http://rossbencina.com/static/portaudio/Input_snapshot_of_state_at_callback%20invocation_time_general_case.png)
+![Input_snapshot_of_state_at_callback%20invocation_time_general_case.png](BufferingLatencyAndTimingImplementationGuidelines_files/Input_snapshot_of_state_at_callback%20invocation_time_general_case.png)
 
 Thus the PortAudio reported actual input latency represents the earliest or minimum latency: 
 
@@ -386,7 +386,7 @@ actualNativeAudioApiBufferingLatency = hostFramesPerBuffer
 
 This is illustrated as "known buffering latency" in the figure below. 
 
-![Output_double_buffer.png](http://rossbencina.com/static/portaudio/Output_double_buffer.png)
+![Output_double_buffer.png](BufferingLatencyAndTimingImplementationGuidelines_files/Output_double_buffer.png)
 
 In practice it is possible that hostFramesPerBuffer latency is pre-factored into fixedDeviceAndSystemLatencies. Therefore it is important to understand the native audio API latency model to determine exactly how to structure the formulas below.
 
@@ -449,7 +449,7 @@ As above, depending on the host API, hostFramesPerBuffer may already be factored
 
 **Host APIs:** ASIO, WDM/WaveRT
 
-![Output_double_buffer.png](http://rossbencina.com/static/portaudio/Output_double_buffer.png)
+![Output_double_buffer.png](BufferingLatencyAndTimingImplementationGuidelines_files/Output_double_buffer.png)
 
 The double buffer model operates in the same way as the opaque host managed callback buffers model described earlier.
 
@@ -468,7 +468,7 @@ actualNativeAudioApiBufferingLatency = hostFramesPerBuffer * (hostBufferCount - 
 
 As indicated in the figure below:
 
-![Output_N-buffer_scatter-gather_or_callback-synchronous_ringbuffer.png](http://rossbencina.com/static/portaudio/Output_N-buffer_scatter-gather_or_callback-synchronous_ringbuffer.png)
+![Output_N-buffer_scatter-gather_or_callback-synchronous_ringbuffer.png](BufferingLatencyAndTimingImplementationGuidelines_files/Output_N-buffer_scatter-gather_or_callback-synchronous_ringbuffer.png)
 
 Calculation of buffering parameters is similar to the ring buffer case. We would like the value of hostFramesPerBuffer * (hostBufferCount - 1) to be the smallest value equal or greater than targetNativeAudioApiBufferingLatency. When userFramesPerBuffer is specified hostFramesPerBuffer should always be a multiple of userFramesPerBuffer.
 
@@ -543,7 +543,7 @@ actualNativeAudioApiBufferingLatency = hostFramesPerBuffer - userFramesPerBuffer
 
 Where pollingTimerJitterMargin is intended to mask the jitter associated with the timer polling the ring buffer (on the order of a few milliseconds.)
 
-![Output_callback-asynchronous_ringbuffer.png](http://rossbencina.com/static/portaudio/Output_callback-asynchronous_ringbuffer.png)
+![Output_callback-asynchronous_ringbuffer.png](BufferingLatencyAndTimingImplementationGuidelines_files/Output_callback-asynchronous_ringbuffer.png)
 
 
 ##### paFramesPerBufferUnspecified (callback-asynchronous ringbuffer)
