@@ -11,7 +11,7 @@ This page has brief instructions for using Git. Git is extremely powerful so it 
 Here are the basic steps. We will go into more detail below.
 
 1. Make a private "fork" of the main PortAudio repository.
-1. Work on your fork and create a commit.
+1. Working on your fork, create a branch and make your changes in one or more commits.
 1. When your work is ready you can "push" your changes to GitHub.
 1. Create a "Pull Request" and ask for a review.
 1. After it is approved your changes will be rebased and merged.
