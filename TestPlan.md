@@ -24,7 +24,7 @@ These tests can be run from the command line. They have a return code of zero if
 
 *Loopback Test* - This test listens to its own output using a loopback cable. It plays sine waves then analyzes the audio input. It can detect pops, noise and phase errors. The loopback tests will ultimately be able to replace most of the Listening Tests. The loopback test can be built on Linux and Mac using "make loopback".
 
-Please see this file for loopback instructions: http://www.assembla.com/code/portaudio/subversion/nodes/portaudio/trunk/qa/loopback/README.txt
+Please see this file for loopback instructions: https://github.com/PortAudio/portaudio/blob/master/qa/loopback/README.txt
 
 ## Listening Tests
 
