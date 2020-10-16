@@ -18,7 +18,7 @@ Every ticket should be labeled according to the code area that it applies to. Th
 
 ![Code Area Labels](TicketsLabelsAndMilestones_files/github_labels_code_area.png)
 
-### Platforms
+### Affected Platforms
 
 Tickets may also be labeled with platform. Some maintainers only work on a single platform.
 
