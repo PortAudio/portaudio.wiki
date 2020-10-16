@@ -24,6 +24,16 @@ Tickets are assigned priorities to help organise our work. "P0" is the highest p
 
 ![Priority Labels](TicketsLabelsAndMilestones_files/github_labels_priority.png)
 
+Open issues at each priority level:
+* [P0 - Critical/Showstopper](https://github.com/PortAudio/portaudio/issues?q=is%3Aissue+is%3Aopen+label%3AP0)
+* [P1 - Highest](https://github.com/PortAudio/portaudio/issues?q=is%3Aissue+is%3Aopen+label%3AP1)
+* [P2 - High](https://github.com/PortAudio/portaudio/issues?q=is%3Aissue+is%3Aopen+label%3AP2)
+* [P3 - Normal](https://github.com/PortAudio/portaudio/issues?q=is%3Aissue+is%3Aopen+label%3AP3)
+* [P4 - Low](https://github.com/PortAudio/portaudio/issues?q=is%3Aissue+is%3Aopen+label%3AP4)
+* [P5 - Lowest](https://github.com/PortAudio/portaudio/issues?q=is%3Aissue+is%3Aopen+label%3AP5)
+
+[Open issues with no assigned priority](https://github.com/PortAudio/portaudio/issues?q=is%3Aissue+is%3Aopen+-label%3AP0+-label%3AP1+-label%3AP2+-label%3AP3+-label%3AP4+-label%3AP5)
+
 Add annotations to help people see key information at a glance. "good first issue" is discussed at [[TasksForNewContributors]]. "QA" and "audit" relate to reviewing the quality of our implementation.
 
 ![Annotation Labels](TicketsLabelsAndMilestones_files/github_labels_annotation.png)
@@ -40,6 +50,8 @@ Use one of the following close reasons to indicate why an issue was closed:
 ## Milestones
 
 Each milestone has a specific goal, listed in the descriptions here: https://github.com/PortAudio/portaudio/milestones
+
+[Open issues with no assigned milestone](https://github.com/PortAudio/portaudio/issues?q=is%3Aissue+is%3Aopen+no%3Amilestone)
 
 The milestone names can be interpreted according to the following guidelines:
 
