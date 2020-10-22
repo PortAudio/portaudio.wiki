@@ -18,7 +18,8 @@ The following formatting conventions should be adhered to in all PortAudio code:
 
  * TABs should NOT be used in .c and .h files; instead 4 spaces should be used. Makefiles should continue to use TABs since this is required by Make.
  * Line-end characters will be consistent with the platform on which the source has been checked out of SVN (SVN handles this).
- * Brace placement will follow ANSI style:
+ * Brace placement will follow ANSI style.
+For example:
 ```
 if( aCondition )
 {
@@ -28,6 +29,23 @@ else
 {
     DoSomethingElse();
 }
+```
+ * Functions and typedefs will start with zero indentation.
+ * Function prototypes will fit on one line if they are not too long.
+ * Lines will not exceed 100 characters in length. 
+ * Long lines may be continued across multiple lines. 
+ * Continuation lines should either be indented by 8 spaces, or aligned with the first parameter.
+For example:
+```
+PaError PaXyz_ThumpStream( PaStream *stream );
+
+PaError PaXyz_FillBuffer( PaStream *stream,
+                          float *buffer,
+                          int numThings );
+
+PaError PaXyz_DoSomethingVerbose( PaStream *stream,
+        int quality,
+        int numThings );
 ```
  * C-Style comments should be used:
 ```
@@ -55,17 +73,17 @@ The following coding guidelines should be followed in order to establish a quali
 
  * All code should be written in C++-compatible plain ANSI C89. We suggest that all implementations should compile silently with both "`gcc -ansi -pedantic -Wall`" and "`g++ -ansi -pedantic -Wall`". An exception is host-api modules that must be written in C++ (e.g. pa_asio.cpp). In this case a maximally compatible dialect of C++98 should be used.
  * Always code defensively. Where necessary, think of PortAudio as a heavyweight library rather than a lightweight wrapper. Efficiency is important where it matters (e.g. in real-time callbacks) but safety is important everywhere.
- * All parameters passed to PortAudio by the user should be validated, and error codes returned where necessary. All reasonable efforts should be made to minimise the risk of a crash resulting from passing incorrect parameters to PortAudio.
+ * All parameters passed to PortAudio by the user should be validated, and error codes returned where necessary. All reasonable efforts should be made to minimize the risk of a crash resulting from passing incorrect parameters to PortAudio.
  * Error handling should be complete. Every host function that can return an error condition should have its status checked. PortAudio may attempt to recover from errors in some cases, but generally error codes should be returned to the client.
  * In almost all cases, a PortAudio error code should be preferred to returning `paHostError`. If a new PortAudio error code is needed it should be discussed on the mailing list to coordinate updating portaudio.h
  * PortAudio code should not leak resources. After `Pa_Terminate()` is called, implementations should ensure that all dynamically allocated resources have been freed.
- * The definition of the PortAudio API should minimise "implementation defined behavior". For example, calling functions such as `Pa_Initialize()` after PortAudio is initialized, or `Pa_Terminate()` after PortAudio has been terminated has well defined behavior.
- * Minimise dependence on ANSI C runtime on platforms where it would have to be loaded separately (e.g. on Win32 prefer Win32 API functions such as `GlobalAlloc()` to ANSI C functions such as `malloc()`).
+ * The definition of the PortAudio API should minimize "implementation defined behavior". For example, calling functions such as `Pa_Initialize()` after PortAudio is initialized, or `Pa_Terminate()` after PortAudio has been terminated has well defined behavior.
+ * Minimize dependence on ANSI C runtime on platforms where it would have to be loaded separately (e.g. on Win32 prefer Win32 API functions such as `GlobalAlloc()` to ANSI C functions such as `malloc()`).
 
-It has been suggested that we make an effort to minimise the use of global and static data in PortAudio implementations. Another related goal is to reduce name pollution in the global scope. Some provisional guidelines are:
+It has been suggested that we make an effort to minimize the use of global and static data in PortAudio implementations. Another related goal is to reduce name pollution in the global scope. Some provisional guidelines are:
 
  * Implementations should avoid exporting any symbols except where absolutely necessary. Specifically, global data must be declared statically. The next section documents naming conventions for all PortAudio symbols.
- * Implementations should minimise their use of static data.
+ * Implementations should minimize their use of static data.
 
 When in doubt, discuss it on the mailing list.
 
