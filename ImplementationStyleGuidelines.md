@@ -43,7 +43,8 @@ PaError PaXyz_FillBuffer( PaStream *stream,
                           float *buffer,
                           int numThings );
 
-PaError PaXyz_DoSomethingVerbose( PaStream *stream,
+PaError PaXyz_DoSomethingWithLongName(
+        PaStream *stream,
         int quality,
         int numThings );
 ```
