@@ -1,6 +1,6 @@
 # Rules For Git Committers
 
-This page is for people with Git commit access. "Committers" are listed as Owner or Member [here](https://www.assembla.com/spaces/portaudio/team).
+This page is for people with direct Git commit access. (This is different from being able to submit a pull request. If you don't know whether you have access, you don't.)
 
 We also have [[DeveloperGuidelines]] with general guidelines for development methodology.
 
@@ -14,7 +14,7 @@ These are *RULES*. Rules help us all stay on the same page. Problems have occurr
 
 * Rule 0: communicate. The PortAudio Git repo is not your private playground. Before you commit something to Git make sure that you are confident that other committers would approve. When in doubt, communicate. Email the mailing list, or failing that, email Ross or Phil privately.
 
-* PortAudio follows a trunk stable methodology. Don't check in untested code. Do your work in a Git branch and then submit a MergeRequest. Review contributed patches before merging them. Have someone else from the PA team review your code. Assembla has great code review tools, use them.
+* PortAudio follows a trunk stable methodology. Don't check in untested code. Do your work in a Git branch and then submit a MergeRequest. Review contributed patches before merging them. Have someone else from the PA team review your code. GitHub has great code review tools, use them.
 
 * PortAudio follows the module ownership principle. We like modules to have an owner, a default maintainer or a group of maintainers. No one is an expert in all native APIs, but the module maintainers have the best idea about their modules. They are most likely working on things behind the scenes. If you're not a maintainer, discuss changes with a module maintainer before making non-trivial changes to a module. Discussions on the mailing list are best. If you are unsure about who maintains a module, please ask (see below for a rough guide at the time of writing). Committing to a module does not bless you as exclusive maintainer of a module.
 
