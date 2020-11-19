@@ -6,7 +6,6 @@
 * [[TasksForNewContributors]]
 * [[DeveloperGuidelines]]
   * [[RulesForGitCommitters]]
-  * [[HowToUseCodeReview]]
   * [[ImplementationStyleGuidelines]]
 * [[TestPlan]]
 * [[TestStatus]]
