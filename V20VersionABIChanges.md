@@ -10,9 +10,9 @@ We will move to a "traditional" dotted version number scheme with real releases.
 
 There are at least two important ML threads on this topic:
 
-"New stable release? (Jan-Feb 2014)":http://music.columbia.edu/pipermail/portaudio/2014-January/015570.html
+"New stable release? (Jan-Feb 2014)": http://music.columbia.edu/pipermail/portaudio/2014-January/015570.html
 
-"trying to create Assembla merge request (Feb 2014)":http://music.columbia.edu/pipermail/portaudio/2014-February/015824.html
+"trying to create Assembla merge request (Feb 2014)": http://music.columbia.edu/pipermail/portaudio/2014-February/015824.html
 
 
 ## Existing V19 version interfaces
@@ -256,17 +256,6 @@ Phil proposed these steps:
 #4 Create a stable snapshot of "V20.0.x". 
 
 (Alternatively we could add the version number changes, then do one last V19 release.)
-
-### The repo needs to be structured to support merge requests (remove redundant/old top level repos).
-
-We have 3 projects in one.
-
-https://www.assembla.com/code/portaudio/subversion/nodes
-
-I guess we should have had a trunk and branches at the root and put our projects under trunk.
-
-Not sure what to do about that. I tried the suggested workaround and it seems to work but is clunky. Maybe some svn moves...
-
 
 
 ## References
