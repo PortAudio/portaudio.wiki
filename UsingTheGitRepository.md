@@ -62,6 +62,8 @@ git fetch upstream
 git merge upstream/master
 ```
 
+Now you have the latest code and you are ready to make a change.
+
 ## Making a Change
 
 Before making a change, you should start a new branch. Usually your branch will branch off of `master`. So start by checking out `master`.
