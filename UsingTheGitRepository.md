@@ -46,12 +46,34 @@ git remote add upstream https://github.com/PortAudio/portaudio.git
 git remote -v
 ```
 
+## Getting the Latest Code
+
+Before you make any changes, make sure that your local repository is synchronised with your own remote and with the PortAudio upstream remote. First, pull down changes from your own remote fork (usually called `origin`).
+
+```
+git checkout master
+git pull origin
+```
+
+Then merge any recent updates from the upstream repo. (If you followed the instructions above, `upstream` will be set to the public PortAudio project repository.)
+
+```
+git fetch upstream
+git merge upstream/master
+```
+
 ## Making a Change
 
-Before making a change, you should start a new branch. You should never work in the master branch. If you are working on fixing a ticketed bug, eg. #123,  you could name the branch fix123-glitches. To start a branch named "fix123-glitches", enter:
+Before making a change, you should start a new branch. Usually your branch will branch off of `master`. So start by checking out `master`.
 
 ```
 cd portaudio
+git checkout master
+```
+
+But you should never work in the master branch. If you are working on fixing a ticketed bug, eg. #123,  you could name the branch fix123-glitches. To start a branch named "fix123-glitches", enter:
+
+```
 git checkout -b fix123-glitches
 ```
 
