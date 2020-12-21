@@ -58,7 +58,7 @@ git pull origin
 Then merge any recent updates from the upstream repo. (If you followed the instructions above, `upstream` will be set to the public PortAudio project repository.)
 
 ```
-git fetch upstream
+git fetch upstream master
 git merge upstream/master
 ```
 
