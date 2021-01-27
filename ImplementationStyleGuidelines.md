@@ -32,7 +32,7 @@ else
 ```
  * Functions and typedefs will start with zero indentation.
  * Function prototypes will fit on one line if they are not too long.
- * Lines will not exceed 100 characters in length. 
+ * Lines should not exceed 120 characters in length. 
  * Long lines may be continued across multiple lines. 
  * Continuation lines should either be indented by 8 spaces, or aligned with the first parameter.
 For example:
