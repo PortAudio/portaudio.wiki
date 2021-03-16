@@ -11,6 +11,7 @@
 * [Migrating from Assembla to GitHub](https://www.codeproject.com/Articles/5247083/Migrating-from-Assembla-to-Github-using-Automation)
 * [SVein's Wiki Migration script](https://github.com/sveinse/assembla2github-portaudio)
 * [Ross page of backups from Assembla](http://www.rossbencina.com/static/portaudio/assembla-backup-20200731/)
+* [The old repository on Assembla](https://app.assembla.com/spaces/portaudio/wiki)
 
 ## Original High Level Plan by Ross Bencina from September 2019 email
 
