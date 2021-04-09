@@ -7,8 +7,12 @@
   * [[Using GitHub for PA|UsingTheGitRepository]]
   * [[Rules for Git Committers|RulesForGitCommitters]]
   * [[Implementation Style Guidelines|ImplementationStyleGuidelines]]
-* [[TestPlan]]
-* [[TestStatus]]
+* People
+  * [[Who Does What|WhoDoesWhat]]
+  * [[V19Contributors]]
+* Testing
+  * [[TestPlan]]
+  * [[TestStatus]]
 * [[Platforms]]
   * [[Mac OS X|Platforms_Mac_OS_X]]
   * [[Raspberry Pi|Platforms_RaspberryPi]]
@@ -29,7 +33,6 @@
   * [[pa_stable_v19_20111121]]
   * [[pa_stable_v190600_20161030]]
   * [[pa_stable_v190700_20210307]]
-* [[V19Contributors]]
 * [[Tips]]
   * [[Audio Files|Tips_AudioFiles]]
   * [[Callbacks|Tips_Callbacks]]
