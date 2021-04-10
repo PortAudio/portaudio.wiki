@@ -22,7 +22,7 @@ If you would like to volunteer for an area, please contact Ross or Phil.
 | common | API, shared code | Ross Bencina ([RossBencina](https://github.com/RossBencina)), Phil Burk ([philburk](https://github.com/philburk)) | ? |
 | jack | Linux | ? | ? |
 | oss | Linux | ? | ? |
-| pulseaudio | Linux | ? | Ron Patton |
+| pulseaudio | Linux | Tuukka Pasanen ([illuusio](https://github.com/illuusio)) | Ron Patton |
 | qa | pass/fail tests | Phil Burk ([philburk](https://github.com/philburk)) | ? |
 | skeleton | sample host | ? | ? |
 | test | tests and debug | ? | ? |
