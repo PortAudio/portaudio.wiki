@@ -2,7 +2,7 @@
 
 Our goal is to have a set of tests that can be used to quickly verify PortAudio on multiple platforms.
 
-Please see our [[test status for each platform|TestStatus current]].
+Please see our [[test status for each platform|TestStatus]].
 
 We have two kinds of tests.
 
