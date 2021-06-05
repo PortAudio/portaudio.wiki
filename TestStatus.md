@@ -8,10 +8,10 @@ The core Test Suite consists of the following tests. They are placed in the "bin
 * paqa_errs
 * patest_multi_sine
 * patest_leftright
-* patest_record
+* paex_record
 * patest_stop_playout
 * patest_wire
-* patest_write_sine
+* paex_write_sine
 
 ## Last Result by Platform
 
@@ -23,8 +23,7 @@ When you add a test result, please copy the old result to an Archive table below
 
 | OS | Device | API | Status | Failures | Test Date | Revision | Tester |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Mac 10.6 | Built-In | Core Audio | FAIL | pops in paloopback | 2011-02-26 | 1609 | Phil Burk |
-| Mac 10.6 | Firewire | Core Audio | ? |  |  |  |  |
+| Mac 11.2.3 | Headphones | Core Audio | FAIL | paex_record invalid channels | 2021-06-05 | 19.7.0 | Phil Burk |
 | Linux | Built-In | ALSA | FAIL | massive pops in paloopback, missing blip in patest_stop_playout | 2011-03-02 | 1626 | Phil Burk |
 | Linux | USB | ALSA | ? |  |  |  |  |
 | Linux | Firewire | ALSA | ? |  |  |  |  |
@@ -43,7 +42,7 @@ Please put newest results first.
 
 | OS | Device | API | Status | Failures | Test Date | Revision | Tester |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-
+| Mac 10.6 | Built-In | Core Audio | FAIL | pops in paloopback | 2011-02-26 | 1609 | Phil Burk |
 
 ### Unix
 
