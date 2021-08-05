@@ -412,6 +412,7 @@ Options discussed so far:
 * Could introduce a policy parameter to Pa_RefreshDevices() `enum { paFailFast, paSkipOnHostApiError }`
 * Add a new API function: `Pa_RefreshHostApiDevices(hostApiIndex)` that allows for initializing individual host APIs. This would allow the client to implement the “fail fast” policy. It would *not* allow the client to implement the current “global rollback on first error” policy, as the rollback mechanism would not be exposed in the API.
 
+(August 2021) Ticket #615 discusses sensing default device changes. The system default device can change either in response to device connection/disconnection, or due to user manipulation of a system control panel. So far we acknowledge that Pa_RefreshDevices() may change the PA default devices, but we do not necessarily notify when the default device changes if there are no other device changes -- we may want to issue such a notification. We could consider passing a flag to the notification callback to indicate whether devices and/or defaults have changed.
 
 
 ### Questions requiring implementation experience
