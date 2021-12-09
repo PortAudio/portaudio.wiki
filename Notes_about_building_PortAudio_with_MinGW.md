@@ -12,8 +12,7 @@ Before you can use the MinGW compiler you need to install it. You'll also need t
 
 MinGW recommends using their automated gui installer _mingw-get-setup.exe_ . Check out the [MinGW Getting Started page](http://www.mingw.org/wiki/Getting_Started) for details.
 
-Once MinGW and  MSYS  are installed you need to run the command shell. You can do this by manually running bash from a Windows command prompt, or by setting up a shortcut or batch file to do the same. If you install the GUI version of MSYS you may even get a separate command shell GUI that you can run. (NOTE: If you installed the GUI version of MSYS, make sure you're running MSYS2 MinGW and not MSYS2 MSYS.
-) Whatever you do you need to make sure that you have the MSYS and MinGW tools in your path. One way to do this temporarily, at a Windows command prompt is the following:
+Once MinGW and  MSYS  are installed you need to run the command shell. You can do this by manually running bash from a Windows command prompt, or by setting up a shortcut or batch file to do the same. If you install the GUI version of MSYS you may even get a separate command shell GUI that you can run. (NOTE: If you installed the GUI version of MSYS, make sure you're running MSYS2 MinGW and not MSYS2 MSYS.) Whatever you do you need to make sure that you have the MSYS and MinGW tools in your path. One way to do this temporarily, at a Windows command prompt is the following:
 
 First open a Windows command prompt, then (temporarily) add MinGW and MSYS binary directories to your path. (Important: MinGW recommends that you do not edit your global path). Note that I add the directories to the start of the search path here to avoid conflict with other commands in my path:
 
