@@ -88,6 +88,15 @@ It has been suggested that we make an effort to minimize the use of global and s
 
 When in doubt, discuss it on the mailing list.
 
+## Use of `assert()`
+
+The `assert()` macro should be avoided. In particular `assert()` must not be used to handle failures in external APIs.
+
+Assertions should only be used to verify invariants of code that is under full PortAudio control. e,g, both a caller and callee are PortAudio code, and the callee is responsible for maintaining the invariant. Even then, we'd prefer retuning paInternalError whenever possible.
+
+Assertions should not be used to check return values of code that is not under PortAudio control (external code), such as operating system functions or native host audio API functions. Unexpected problems caused by external code can be handled by returning paUnanticipatedHostError.
+
+
 ## Naming conventions
 
  * All `#defines` begin with `PA_`
