@@ -6,7 +6,7 @@ PortAudio is a portable API for audio I/O. It allows people writing audio progra
 
 To download PortAudio or for more information visit http://www.portaudio.com
 
-This is our Wiki. We use it to share information about development and use of PortAudio. You're welcome to contribute. If you'd like an account, please ask on the mailing list.
+This is our Wiki. We use it to share information about development and use of PortAudio. You're welcome to contribute. If you'd like access, please ask on the mailing list.
 
 ## Links for everyone
 
