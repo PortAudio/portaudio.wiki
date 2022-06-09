@@ -9,7 +9,7 @@
   * [[Implementation Style Guidelines|ImplementationStyleGuidelines]]
 * People
   * [[Who Does What|WhoDoesWhat]]
-  * [[Developer-Resource-Allocation-2022]]
+  * [[Developer Resource Allocation 2022|Developer-Resource-Allocation-2022]]
   * [[V19Contributors]]
 * Testing
   * [[TestPlan]]
