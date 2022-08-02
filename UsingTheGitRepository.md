@@ -118,6 +118,18 @@ git diff HEAD^
 git push origin fix123-glitches
 ```
 
+Instead of the previous command, you may wish to use the `--set-upstream` flag to set the remote as upstream:
+
+```
+git push --set-upstream origin fix123-glitches
+```
+
+If you do it that way, you can push further commits to upstream with the simple command:
+
+```
+git push origin
+```
+
 ## Creating a Pull Request
 
 Now go to GitHub and create a Pull Request for your branch into master by visiting [https://github.com/PortAudio/portaudio/pulls](https://github.com/PortAudio/portaudio/pulls)
