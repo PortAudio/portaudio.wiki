@@ -27,6 +27,7 @@ For status, please use:
 | paex_record | MacOS | 20221017 | philburk | PASS |
 | patest_stop_playout | MacOS | 20221017 | philburk | PASS |
 | paex_write_sine  | MacOS | 20221017 | philburk | PASS |
+| paloopback  | MacOS | 20221017 | philburk | PASS using ZoomAudioDevice! |
 
 ## Software Status
 
