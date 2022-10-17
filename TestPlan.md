@@ -4,9 +4,11 @@ Our goal is to have a set of tests that can be used to quickly verify PortAudio 
 
 Please see our [[test status for each platform|TestStatus]].
 
-We have two kinds of tests.
+We have several kinds of tests.
 
-* Self Checking Unit Tests - These do not require a human to verify the results.
+* Self Checking Unit Tests - These do not require a human to verify the results. They return a clear PASS or FAIL.
+
+* Semi-Automated Loopback tests - These require a human to setup an audio interface with audio loopback cables. The test then outputs audio signals and analyses the recorded result. They return a clear PASS or FAIL.
 
 * Listening Tests - These require a human to run a program and listen to the results. We are converting these to unit tests.
 
@@ -41,50 +43,4 @@ We highly recommend that the following tests and examples be run before checking
 * test/patest_wire.c - Test full duplex input and output on one stream. You should hear the audio input passed to the output.
 
 A list of additional tests can be found here: http://www.portaudio.com/docs/v19-doxydocs-dev/group__test__src.html
-
-Most of those additional tests are useful and are expected to build and run. But the following tests have problems.
-
-### Broken Build Tests
-
-These tests do not build. They should be reviewed and probably deleted.
-
-* patest_converters.c - Link error with PaUtil_SelectConverter.
-
-### Failing Tests
-
-
-* patest_in_overflow.c - Good test. But on a fast computer it takes too long to load up the CPU.
-* patest_out_underflow.c - Good test. But on a fast computer it has trouble causing underflows.
-* patest_clip.c - Test expects over-range sound to wrap and sound nasty. But Mac uses floats at device level so it does its own clipping. It does not sound nasty. It just works.
-* patest_latency.c - Does not respond to key presses on Mac.
-* patest_prime.c - Latency is never high enough on Mac to hear the difference between primed and non-primed.
-* patest_read_write_wire.c - Use blocking read/write in full duplex mode. Fails quickly on Mac with input overflow so I had to disable the error checks. Needs redesign with priming of out output buffers.
-* patest_sine_channelmaps.c - No sound heard on Mac.
-* patest_stop.c - Sounds does not get cut short on Mac. Test relies on 3 second latency. Not possible on Mac.
-* patest_write_sine_nonint.c - Test of blocking write with non-interleaved buffers. Broken on Mac.
-
-### Pointless Tests
-
-These programs are either redundant or unnecessary as tests. We should delete them instead of maintaining them. This is only a partial list.
-
-* patest_pink.c - Nice demonstration of algorithm but not relevant as a PA test.
-* patest_ringmix.c - Cute audio hack but pointless.
-* patest_toomanysines.c - Redundant because of patest_out_overflow.c
-
-## Platform Specific Tests
-
-### Windows
-
-* patest_dsound_surround.c
-* patest_jack_wasapi.c
-* patest_mono_asio_channel_select.c
-* patest_wmme_ac3.c
-* patest_wmme_low_level_latency_params.c
-* patest_wmme_surround.c
-
-### Linux
-
-### Macintosh
-
-* patest_sine_channelmaps.c
 
