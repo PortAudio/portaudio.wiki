@@ -2,7 +2,7 @@
 
 This page has brief instructions for using Git. Git is extremely powerful so it is worth learning more about Git. Here are some links to more information.
 
-* [Atlassion Git Tutorial](https://www.atlassian.com/git/tutorials/)
+* [Atlassian Git Tutorial](https://www.atlassian.com/git/tutorials/)
 * [Interactive Git Tutorial on GitHub](https://try.github.io/levels/1/challenges/1)
 * [Git Reference](http://gitref.org/index.html)
 
