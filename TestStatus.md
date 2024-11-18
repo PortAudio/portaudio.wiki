@@ -6,6 +6,7 @@ The core Test Suite consists of the following tests. They are placed in the "bin
 
 * paloopback
 * paqa_errs
+* paqa_devs
 * patest_multi_sine
 * patest_leftright
 * paex_record
@@ -16,18 +17,19 @@ The core Test Suite consists of the following tests. They are placed in the "bin
 ## Latest Results
 
 For status, please use:
-* "pass" if all tests pass.
+* "PASS" if all tests pass.
 * "FAIL" if any tests fail. List failing tests. Assume any test not listed has passed.
 
 | Test Name | Host API | Date | Tester | Status |
 | --- | --- | --- | --- | --- |
-| paqa_errs | MacOS | 20221017 | philburk | PASS |
+| paqa_errs | MacOS | 20241117 | philburk | PASS |
 | paqa_latency | MacOS | 20221017 | philburk | FAIL on ZoomAudioDevice, Issue [#742](https://github.com/PortAudio/portaudio/issues/742) |
-| patest_leftright | MacOS | 20221017 | philburk | PASS |
-| paex_record | MacOS | 20221017 | philburk | PASS |
-| patest_stop_playout | MacOS | 20221017 | philburk | PASS |
-| paex_write_sine  | MacOS | 20221017 | philburk | PASS |
-| paloopback  | MacOS | 20221017 | philburk | PASS using ZoomAudioDevice! |
+| patest_leftright | MacOS | 20241117 | philburk | PASS |
+| paex_record | MacOS | 20241117 | philburk | PASS |
+| patest_stop_playout | MacOS | 20241117 | philburk | PASS |
+| paex_write_sine  | MacOS | 20241117 | philburk | PASS |
+| paloopback  | MacOS | 20241117 | philburk | PASS using ZoomAudioDevice! |
+| paqa_devs  | MacOS | 20241117 | philburk | FAIL on blocking non-interleaved |
 
 ## Software Status
 
