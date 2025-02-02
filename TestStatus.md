@@ -2,11 +2,16 @@
 
 Here are the results of the PortAudio Test Suite on various platforms. Please see the [[Test Plan|TestPlan ]].
 
-The core Test Suite consists of the following tests. They are placed in the "bin" directory when built using 'make':
+The core Test Suite consists of the following tests. They are placed in the "bin" directory when built using 'make'.
+
+These tests will return a zero exit code if they pass and can be used for automated testing.
 
 * paloopback
 * paqa_errs
 * paqa_devs
+
+These tests require a human to listen to the test to determine PASS/FAIL.
+
 * patest_multi_sine
 * patest_leftright
 * paex_record
@@ -22,14 +27,16 @@ For status, please use:
 
 | Test Name | Host API | Date | Tester | Status |
 | --- | --- | --- | --- | --- |
-| paqa_errs | MacOS | 20241117 | philburk | PASS |
-| paqa_latency | MacOS | 20221017 | philburk | FAIL on ZoomAudioDevice, Issue [#742](https://github.com/PortAudio/portaudio/issues/742) |
-| patest_leftright | MacOS | 20241117 | philburk | PASS |
 | paex_record | MacOS | 20241117 | philburk | PASS |
-| patest_stop_playout | MacOS | 20241117 | philburk | PASS |
 | paex_write_sine  | MacOS | 20241117 | philburk | PASS |
-| paloopback  | MacOS | 20241117 | philburk | PASS using ZoomAudioDevice! |
-| paqa_devs  | MacOS | 20241117 | philburk | FAIL on blocking non-interleaved |
+| paloopback  | MacOS | 20250201 | philburk | PASS using ZoomAudioDevice! |
+| patest_leftright | MacOS | 20241117 | philburk | PASS |
+| patest_multi_sine | MacOS | 20250201 | philburk | PASS |
+| patest_stop_playout | MacOS | 20241117 | philburk | PASS |
+| patest_wire  | MacOS | 20250201 | philburk | PASS, fixed channels in [#1000](https://github.com/PortAudio/portaudio/pull/1000) |
+| paqa_devs  | MacOS | 20250201 | philburk | FAIL on blocking non-interleaved |
+| paqa_errs | MacOS | 20250201 | philburk | PASS |
+| paqa_latency | MacOS | 20221017 | philburk | FAIL on ZoomAudioDevice, Issue [#742](https://github.com/PortAudio/portaudio/issues/742) |
 
 ## Software Status
 
@@ -48,7 +55,7 @@ These tests do not build. They should be reviewed and probably deleted.
 * patest_clip.c - Test expects over-range sound to wrap and sound nasty. But Mac uses floats at device level so it does its own clipping. It does not sound nasty. It just works.
 * patest_latency.c - Does not respond to key presses on Mac.
 * patest_prime.c - Latency is never high enough on Mac to hear the difference between primed and non-primed.
-* patest_read_write_wire.c - Use blocking read/write in full duplex mode. Fails quickly on Mac with input overflow so I had to disable the error checks. Needs redesign with priming of out output buffers.
+* patest_read_write_wire.c - Use blocking read/write in full duplex mode. Fails quickly on Mac with input overflow so I had to disable the error checks. Needs redesign with priming of the output buffers.
 * patest_sine_channelmaps.c - No sound heard on Mac.
 * patest_stop.c - Sounds does not get cut short on Mac. Test relies on 3 second latency. Not possible on Mac.
 * patest_write_sine_nonint.c - Test of blocking write with non-interleaved buffers. Broken on Mac.
@@ -57,7 +64,7 @@ These tests do not build. They should be reviewed and probably deleted.
 
 These programs are either redundant or unnecessary as tests. We should delete them instead of maintaining them. This is only a partial list.
 
-* patest_pink.c - Nice demonstration of algorithm but not relevant as a PA test.
+* patest_pink.c - Nice demonstration of algorithm but not relevant as a PA test. Make an example out of it?
 * patest_ringmix.c - Cute audio hack but pointless.
 * patest_toomanysines.c - Redundant because of patest_out_overflow.c
 
