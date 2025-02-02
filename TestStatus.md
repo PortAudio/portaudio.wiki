@@ -29,7 +29,7 @@ For status, please use:
 | --- | --- | --- | --- | --- |
 | paex_record | MacOS | 20241117 | philburk | PASS |
 | paex_write_sine  | MacOS | 20241117 | philburk | PASS |
-| paloopback  | MacOS | 20250201 | philburk | PASS using ZoomAudioDevice! |
+| paloopback  | MacOS | 20250201 | philburk | PASS using Zoom AMS-22 |
 | patest_leftright | MacOS | 20241117 | philburk | PASS |
 | patest_multi_sine | MacOS | 20250201 | philburk | PASS |
 | patest_stop_playout | MacOS | 20241117 | philburk | PASS |
