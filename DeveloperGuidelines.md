@@ -35,7 +35,7 @@ DO:
 - Use multiple commits to separate a series of code transformations that clarify the purpose of changes and/or simplify code review
 
 DON'T:
-- Submit a PR with your full development history. (Squash your changes locally prior to submitting the PR.)
+- Submit a PR with your full development history including fixups, false starts, etc. (Squash your changes locally prior to submitting the PR.)
 
 ## Do not force push to a PR that has received review feedback
 
