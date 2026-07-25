@@ -20,8 +20,6 @@ An important aspect of distributed development is having everyone know what ever
 
 Commits and pull requests should be focused, they should "do one thing" NOT "do this thing, and also this unrelated thing." This applies at both the commit and PR level. Small, focused pull requests are easy to review and approve (or reject!.) The more changes you try to squeeze into one PR, the more likelihood there is of a large uncontroversial change being held up by one small, inessential change.
 
-A PR may contain multiple commits, but each commit should leave the codebase in a stable production-ready state, and taken as a whole the PR should still "do one thing." If you intend a multi-commit PR to be squashed, or kept separate, please indicate that clearly in the PR description.
-
 Hint: if you make unrelated changes to the same file during your development you can use `git add -p` to interactively select which hunks to include in your local commits, and `git cherry-pick` to build up a PR branch out of selected commits from a working branch. There are various ways split and regroup your commits, for example `git cherry-pick --no-commit <commit>` pulls the change without committing, then you can use `git reset -p` to interactively unstage hunks prior to committing.
 
 
@@ -29,6 +27,19 @@ Hint: if you make unrelated changes to the same file during your development you
 
 If you write meaningful commit messages other people can see what you're working on.
 
+## You may submit multiple commits in a single PR
+
+A PR may contain multiple commits, but each commit should leave the codebase in a stable production-ready state, and taken as a whole the PR should still "do one thing." If you intend a multi-commit PR to be squashed, or kept separate, please indicate that clearly in the PR description.
+
+DO:
+- Use multiple commits to separate a series of code transformations that clarify the purpose of changes and/or simplify code review
+
+DON'T:
+- Submit a PR with your full development history. (Squash your changes locally prior to submitting the PR.)
+
+## Do not force push to a PR that has received review feedback
+
+Please retain the commit history of your code changes during PR review. Reviewers need to be able to see the diff between the old code and what you changed.
 
 ## Add all future tasks to the ticket system
 
