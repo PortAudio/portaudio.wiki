@@ -12,8 +12,18 @@ An important aspect of distributed development is having everyone know what ever
 
 ## Use Git responsibly
 
- * Follow the [[Rules For SVN Committers|RulesForSvnCommitters]]
+ * All changes should be made using GitHub pull requests. We require two reviewers to approve prior to merge.
+ * If you have commit/merge access, follow the [[Rules For Git Committers|RulesForGitCommitters]]
  * [[Create branches and use them for code review|HowToUseCodeReview]]
+
+## Keep commits and pull requests focused on a single purpose
+
+Commits and pull requests should be focused, they should "do one thing" NOT "do this thing, and also this unrelated thing." This applies at both the commit and PR level. Small, focused pull requests are easy to review and approve (or reject!.) The more changes you try to squeeze into one PR, the more likelihood there is of a large uncontroversial change being held up by one small, inessential change.
+
+A PR may contain multiple commits, but each commit should leave the codebase in a stable production-ready state, and taken as a whole the PR should still "do one thing." If you intend a multi-commit PR to be squashed, or kept separate, please indicate that clearly in the PR description.
+
+Hint: if you make unrelated changes to the same file during your development you can use `git add -p` to interactively select which hunks to include in your local commits, and `git cherry-pick` to build up a PR branch out of selected commits from a working branch. There are various ways split and regroup your commits, for example `git cherry-pick --no-commit <commit>` pulls the change without committing, then you can use `git reset -p` to interactively unstage hunks prior to committing.
+
 
 ## Write meaningful commit messages
 
