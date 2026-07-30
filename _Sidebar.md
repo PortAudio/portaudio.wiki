@@ -3,7 +3,8 @@
 * [[Home]]
 * [[WhatIsntInTheWiki]]
 * [[TasksForNewContributors]]
-* [[Rules and Guidelines|DeveloperGuidelines]]
+* Rules and Guidelines
+  * [[Developer/Contributor Guidelines|DeveloperGuidelines]]
   * [[Using GitHub for PA|UsingTheGitRepository]]
   * [[Rules for Git Committers|RulesForGitCommitters]]
   * [[Implementation Style Guidelines|ImplementationStyleGuidelines]]
