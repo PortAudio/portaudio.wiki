@@ -27,6 +27,10 @@ Hint: if you make unrelated changes to the same file during your development you
 
 If you write meaningful commit messages other people can see what you're working on.
 
+## Do not alter existing commits of a PR that has received review feedback
+
+Please preserve the commit history of your code changes during PR review. For example, do not squash commits, or force push an entirely new version of the PR once a review has started. Reviewers need to be able to see the diff between the old code that they requested changes against, and the changes that you made.
+
 ## You may submit multiple commits in a single PR
 
 A PR may contain multiple commits, but each commit should leave the codebase in a stable production-ready state, and taken as a whole the PR should still "do one thing." If you intend a multi-commit PR to be squashed, or kept separate, please indicate that clearly in the PR description.
@@ -35,11 +39,7 @@ DO:
 - Use multiple commits to separate a series of code transformations that clarify the purpose of changes and/or simplify code review
 
 DON'T:
-- Submit a PR with your full development history including fixups, false starts, etc. (Squash your changes locally prior to submitting the PR.)
-
-## Do not force push to a PR that has received review feedback
-
-Please retain the commit history of your code changes during PR review. Reviewers need to be able to see the diff between the old code and what you changed.
+- Submit a PR with your full development history including fixups, false starts, etc. (Squash your changes locally prior to submitting the PR.) [But see previous guideline: once the review starts do not alter existing commits.]
 
 ## Add all future tasks to the ticket system
 
